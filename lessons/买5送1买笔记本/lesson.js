@@ -1,569 +1,90 @@
-(function () {
-  const app = document.querySelector("[data-notebook-promotion-app]");
-  if (!app || !window.MathLabModels || !window.MathLab) return;
-
-  const stage = app.querySelector("[data-stage]");
-  const board = app.querySelector("[data-board]");
-  const progress = app.querySelector("[data-progress]");
-  const pageCount = app.querySelector("[data-page-count]");
-  const nextLabel = app.querySelector("[data-next-label]");
-  const prevButton = app.querySelector("[data-action='prev']");
-  const settingsDialog = app.querySelector("[data-settings-dialog]");
-  const settingsError = app.querySelector("[data-settings-error]");
-
-  const state = { studentCount: "34", unitPrice: "6", buyCount: "5" };
-  let slideIndex = 0;
-
-  const copies = {
-    "zh-CN": {
-      labName: "小学数学互动课堂",
-      title: "买5送1买笔记本",
-      back: "返回课程目录",
-      edit: "编辑题目",
-      fullscreen: "全屏讲解",
-      parameters: "题目参数",
-      classmates: "同学",
-      peopleUnit: "名",
-      booksUnit: "本",
-      yuanUnit: "元",
-      yuanPerBook: "元/本",
-      buyLead: "买",
-      getOne: "送1",
-      summaryTask: "求：最少付费本数和总价",
-      prev: "上一页",
-      next: "下一页",
-      replay: "重新播放",
-      settingsTitle: "编辑买赠问题",
-      settingsLead: "应用后会重新计算，并从第1页重新讲解。",
-      studentLabel: "需要笔记本的同学",
-      priceLabel: "每本价格",
-      buyCountLabel: "买满多少本送1本",
-      validityTitle: "有效题目需要满足",
-      validityWhole: "同学人数、价格和买满本数都是正整数",
-      validityBuy: "买满本数至少是2本，每组固定赠送1本",
-      validityRange: "同学人数不超过300，便于课堂清楚展示",
-      cancel: "取消",
-      apply: "应用并重新讲解",
-      close: "关闭",
-      pageCount: "第 {current} 页 / 共 {total} 页",
-      currentQuestion: "本页问题",
-      blackboard: "本页板书",
-      paidShort: "付",
-      freeShort: "赠",
-      paidLegend: "付钱购买",
-      freeLegend: "商店赠送",
-      fullGroup: "完整促销组",
-      remainderBooks: "剩下的本数",
-      noRemainder: "没有剩余，正好分完",
-      moreGroups: "另外 {count} 组",
-      orderTitle: "班级采购单",
-      promoTitle: "文具店促销",
-      orderNeed: "每人1本，共需要 {count} 本",
-      orderTask: "至少付钱买多少本？一共付多少元？",
-      priceTag: "每本 {price} 元",
-      promoTag: "买 {buy} 本，送 1 本",
-      groupCaption: "付 {buy} 本的钱，拿到 {group} 本",
-      completeCaption: "{groups} 个完整组",
-      paidCountCaption: "完整组共付 {count} 本的钱",
-      remainderCaption: "还差 {count} 本",
-      directPaidCaption: "这 {count} 本也要付钱购买",
-      extraGiftCaption: "买满 {count} 本，又会多送1本",
-      receiptTitle: "文具店结账单",
-      receiptPaid: "付费本数",
-      receiptUnitPrice: "每本价格",
-      receiptTotal: "应付合计",
-      enough: "够用",
-      notEnough: "少1本不够",
-      finalAnswer: "答：至少付钱买 {paid} 本，一共需要 {cost} 元。",
-      invalidStudent: "同学人数必须是1到300之间的整数。",
-      invalidPrice: "每本价格必须是1到999之间的整数。",
-      invalidBuy: "买满本数必须是2到10之间的整数。",
-      genericError: "请输入符合范围的整数。"
-    },
-    "en-US": {
-      labName: "Elementary Math Interactive Classroom",
-      title: "Buy 5, Get 1 Notebook Deal",
-      back: "Back to catalog",
-      edit: "Edit problem",
-      fullscreen: "Fullscreen",
-      parameters: "Problem values",
-      classmates: "Students",
-      peopleUnit: "students",
-      booksUnit: "notebooks",
-      yuanUnit: "yuan",
-      yuanPerBook: "yuan each",
-      buyLead: "Buy ",
-      getOne: ", get 1",
-      summaryTask: "Find: least paid count and total cost",
-      prev: "Previous",
-      next: "Next",
-      replay: "Replay",
-      settingsTitle: "Edit the notebook deal",
-      settingsLead: "The lesson recalculates and restarts at page 1.",
-      studentLabel: "Students needing notebooks",
-      priceLabel: "Price per notebook",
-      buyCountLabel: "Paid notebooks needed for 1 free",
-      validityTitle: "Valid values",
-      validityWhole: "Students, price, and paid group size are positive whole numbers",
-      validityBuy: "The paid group size is at least 2, with 1 free notebook per group",
-      validityRange: "No more than 300 students so the classroom view stays clear",
-      cancel: "Cancel",
-      apply: "Apply and restart",
-      close: "Close",
-      pageCount: "Page {current} of {total}",
-      currentQuestion: "Question",
-      blackboard: "Board work",
-      paidShort: "PAY",
-      freeShort: "FREE",
-      paidLegend: "Paid notebook",
-      freeLegend: "Free notebook",
-      fullGroup: "Complete deal group",
-      remainderBooks: "Notebooks left over",
-      noRemainder: "No remainder — the groups are exact",
-      moreGroups: "{count} more groups",
-      orderTitle: "Class order",
-      promoTitle: "Store deal",
-      orderNeed: "One each, so {count} notebooks are needed",
-      orderTask: "How many must be paid for, and what is the total cost?",
-      priceTag: "{price} yuan each",
-      promoTag: "Buy {buy}, get 1 free",
-      groupCaption: "Pay for {buy} and receive {group}",
-      completeCaption: "{groups} complete groups",
-      paidCountCaption: "Pay for {count} notebooks in the complete groups",
-      remainderCaption: "{count} notebooks still needed",
-      directPaidCaption: "These {count} notebooks must also be paid for",
-      extraGiftCaption: "Paying for {count} triggers one more free notebook",
-      receiptTitle: "Store receipt",
-      receiptPaid: "Paid notebooks",
-      receiptUnitPrice: "Price each",
-      receiptTotal: "Total due",
-      enough: "Enough",
-      notEnough: "One fewer is not enough",
-      finalAnswer: "Answer: Pay for at least {paid} notebooks. The total cost is {cost} yuan.",
-      invalidStudent: "The student count must be a whole number from 1 to 300.",
-      invalidPrice: "The price must be a whole number from 1 to 999.",
-      invalidBuy: "The paid group size must be a whole number from 2 to 10.",
-      genericError: "Enter whole numbers within the allowed ranges."
+appliedLesson({
+  fields:[['studentCount',34,'人数','Students'],['unitPrice',6,'单价（元）','Price (yuan)'],['buyCount',5,'买几本送一本','Buy how many for one free?']],
+  solve(values,{models,t}) {
+    const m = models.notebookPromotionState(...values);
+    if (!m.valid || ![m.totalCost,m.receivedCount,m.groupSize].every(Number.isSafeInteger)) {
+      return {error:t('人数和单价须为正整数，买满的本数至少是 2。请用能准确计算的整数。','Enter positive whole numbers. The offer starts at 2 or more paid notebooks. Use values within exact integer range.')};
     }
-  };
-
-  function language() {
-    return MathLab.getLanguage();
-  }
-
-  function copy(key, values = {}) {
-    const template = copies[language()]?.[key] ?? copies["zh-CN"][key] ?? key;
-    return template.replace(/\{(\w+)\}/g, (_, name) => String(values[name] ?? `{${name}}`));
-  }
-
-  function tr(zh, en) {
-    return language() === "zh-CN" ? zh : en;
-  }
-
-  function formatInteger(value) {
-    return new Intl.NumberFormat(language()).format(value);
-  }
-
-  function result(values = state) {
-    return MathLabModels.quantity.notebookPromotionState(values.studentCount, values.unitPrice, values.buyCount);
-  }
-
-  function buildFullProblem(problem) {
-    return tr(
-      `生活委员给${problem.studentCount}名同学每人买1本笔记本。商店每本${problem.unitPrice}元，买${problem.buyCount}本送1本。至少需要付钱买多少本？一共需要多少钱？`,
-      `A class monitor needs one notebook for each of ${problem.studentCount} students. Each notebook costs ${problem.unitPrice} yuan, and the store gives 1 free notebook for every ${problem.buyCount} paid notebooks. What is the least number to pay for, and what is the total cost?`
-    );
-  }
-
-  function buildSlides(problem) {
-    const paidRemainder = problem.paidCount % problem.buyCount;
-    const leftoverQuestion = problem.remainder === 0
-      ? tr("已经正好分完，还需要另外购买吗？", "The groups are exact. Do we need to buy any more?")
-      : problem.remainder === problem.buyCount
-        ? tr(`余下${problem.remainder}本买下来，还会发生什么？`, `What else happens when we pay for the last ${problem.remainder} notebooks?`)
-        : tr(`余下${problem.remainder}本，要付几本的钱？`, `How many of the last ${problem.remainder} notebooks must be paid for?`);
-    const leftoverLead = problem.remainder === 0
-      ? tr("没有余数，不需要再补买。", "There is no remainder, so no extra paid notebooks are needed.")
-      : problem.remainder === problem.buyCount
-        ? tr(`余下${problem.remainder}本都要付钱；它们又凑满一次“买${problem.buyCount}送1”，所以最后会多拿1本。`, `Pay for all ${problem.remainder}. They trigger one more “buy ${problem.buyCount}, get 1” deal, so one extra notebook is received.`)
-        : tr(`余下${problem.remainder}本还没有达到下一次赠送条件，所以这${problem.remainder}本都要付钱。`, `The last ${problem.remainder} do not reach another free-notebook threshold, so all ${problem.remainder} must be paid for.`);
-
-    return [
-      {
-        id: "intro",
-        label: tr("读题", "Read"),
-        title: tr("先弄清知道什么、要找什么", "Identify what is known and what must be found"),
-        question: tr("题目告诉了我们什么，要求什么？", "What information is given, and what are we finding?"),
-        lead: tr("先完整读题，不急着计算。", "Read the whole problem before choosing an operation."),
-        formula: [
-          tr(`需要：${problem.studentCount}本`, `Need: ${problem.studentCount} notebooks`),
-          tr(`价格：每本${problem.unitPrice}元`, `Price: ${problem.unitPrice} yuan each`),
-          tr(`活动：买${problem.buyCount}送1`, `Deal: buy ${problem.buyCount}, get 1`),
-          tr("求：最少付费本数、总价", "Find: least paid count and total cost")
-        ]
-      },
-      {
-        id: "promo",
-        label: tr("认促销", "Deal"),
-        title: tr("把买赠活动看成一组", "Build one complete deal group"),
-        question: tr(`付${problem.buyCount}本的钱，实际能拿到几本？`, `If we pay for ${problem.buyCount}, how many notebooks do we receive?`),
-        lead: tr("付费本和赠品放进同一个托盘，一组的总数就看清了。", "Put the paid notebooks and the free notebook in one tray to see the full group."),
-        formula: [tr(`${problem.buyCount}+1=${problem.groupSize}（本）`, `${problem.buyCount}+1=${problem.groupSize} notebooks`)]
-      },
-      {
-        id: "group",
-        label: tr("分组", "Group"),
-        title: tr(`把${problem.studentCount}本按每组${problem.groupSize}本来分`, `Group ${problem.studentCount} notebooks in sets of ${problem.groupSize}`),
-        question: tr("能分成几个完整组，还剩几本？", "How many complete groups are there, and how many remain?"),
-        lead: tr("除数是一组实际拿到的本数，不是付费本数。", "The divisor is the number received in one complete group, not just the paid count."),
-        formula: [tr(
-          `${problem.studentCount}÷${problem.groupSize}=${problem.fullGroups}（组）……${problem.remainder}（本）`,
-          `${problem.studentCount}÷${problem.groupSize}=${problem.fullGroups} remainder ${problem.remainder}`
-        )]
-      },
-      {
-        id: "complete",
-        label: tr("算整组", "Full groups"),
-        title: tr("完整促销组只付其中一部分", "Pay only for the paid notebooks in each complete group"),
-        question: tr(`${problem.fullGroups}个完整组，要付多少本的钱？`, `How many notebooks are paid for in ${problem.fullGroups} complete groups?`),
-        lead: tr(`每组只付${problem.buyCount}本的钱，赠品不收费。`, `Each group has ${problem.buyCount} paid notebooks; the free notebook costs nothing.`),
-        formula: [tr(
-          `${problem.fullGroups}×${problem.buyCount}=${problem.completeGroupPaid}（本）`,
-          `${problem.fullGroups}×${problem.buyCount}=${problem.completeGroupPaid} paid notebooks`
-        )]
-      },
-      {
-        id: "remainder",
-        label: tr("处理余数", "Remainder"),
-        title: tr("再处理没有装进完整组的本数", "Now handle the notebooks outside the complete groups"),
-        question: leftoverQuestion,
-        lead: leftoverLead,
-        formula: [tr(
-          `${problem.completeGroupPaid}+${problem.remainder}=${problem.paidCount}（本）`,
-          `${problem.completeGroupPaid}+${problem.remainder}=${problem.paidCount} paid notebooks`
-        )]
-      },
-      {
-        id: "cost",
-        label: tr("算总价", "Cost"),
-        title: tr("只给付费的笔记本算价钱", "Charge only for the paid notebooks"),
-        question: tr(`付${problem.paidCount}本的钱，每本${problem.unitPrice}元，共多少钱？`, `If ${problem.paidCount} notebooks are paid for at ${problem.unitPrice} yuan each, what is the cost?`),
-        lead: tr("赠送的笔记本不进入乘法算式。", "The free notebooks are not included in the multiplication."),
-        formula: [tr(
-          `${problem.paidCount}×${problem.unitPrice}=${problem.totalCost}（元）`,
-          `${problem.paidCount}×${problem.unitPrice}=${problem.totalCost} yuan`
-        )]
-      },
-      {
-        id: "verify",
-        label: tr("验算", "Verify"),
-        title: tr("够用，还不能再少买1本", "It is enough, and one fewer would fail"),
-        question: tr(`为什么付${problem.paidCount}本的钱就够，而且这是最少的？`, `Why is paying for ${problem.paidCount} enough, and why is it the least?`),
-        lead: tr(
-          problem.extraCount === 0
-            ? `付费${problem.paidCount}本得到${problem.giftCount}本赠品，正好${problem.receivedCount}本；少付1本只能得到${problem.previousReceivedCount}本。`
-            : `付费${problem.paidCount}本得到${problem.giftCount}本赠品，共${problem.receivedCount}本，多${problem.extraCount}本；少付1本只有${problem.previousReceivedCount}本，仍不够。`,
-          problem.extraCount === 0
-            ? `Paying for ${problem.paidCount} earns ${problem.giftCount} free notebooks, making exactly ${problem.receivedCount}. Paying for one fewer gives only ${problem.previousReceivedCount}.`
-            : `Paying for ${problem.paidCount} earns ${problem.giftCount} free notebooks, making ${problem.receivedCount}, which is ${problem.extraCount} extra. Paying for one fewer gives only ${problem.previousReceivedCount}.`
-        ),
-        formula: [
-          tr(`${problem.paidCount}÷${problem.buyCount}=${problem.giftCount}（组）……${paidRemainder}（本）`, `${problem.paidCount}÷${problem.buyCount}=${problem.giftCount} remainder ${paidRemainder}`),
-          `${problem.paidCount}+${problem.giftCount}=${problem.receivedCount}`,
-          `${problem.previousPaidCount}+${problem.previousGiftCount}=${problem.previousReceivedCount}<${problem.studentCount}`
-        ],
-        answer: copy("finalAnswer", { paid: problem.paidCount, cost: problem.totalCost })
-      }
+    return m;
+  },
+  build(m,{t,text,many,layer}) {
+    const { studentCount:n, unitPrice:price, buyCount:b, groupSize:size, fullGroups:groups, remainder:r,
+      completeGroupPaid:paidGroups, paidCount:paid, giftCount:gifts, receivedCount:received, extraCount:extra,
+      previousPaidCount:prev, previousGiftCount:prevGifts, previousReceivedCount:short, totalCost:total } = m;
+    const count = v => t(`${v} 本`,`${v} notebook${v===1?'':'s'}`);
+    const deal = t(`买 ${b} 送 1`,`Buy ${b}, get 1 free`);
+    const money = v => t(`${v} 元`,`${v} yuan`);
+    const steps = [
+      ['',t('每人都要拿到一本。','Each student needs a notebook.')],
+      [t('付钱买几本，才会得到第一份赠品？','How many do we pay for to earn the first gift?'),
+        t(`先给 ${count(b)}付钱。`,`Pay for ${count(b)} first.`),t('先试一组，再看班里需要多少组。','Try one offer first. Then work out how many we need.')],
+      [t('加上赠本，这一组能分给几个人？','How many students can one offer cover?'),
+        `<b>${b}</b> + <em>1</em> = ${count(size)}`,t('有丝带的一本也能分给同学。','The ribbon marks a free notebook. It goes to a student too.')],
+      [t('按拿到的本数分组，可以分成几整组？','How many complete groups fit the class order?'),
+        t(`${n} ÷ ${size} = ${groups}${r?'……'+r:''}`,`${n} ÷ ${size} = ${groups}${r?' remainder '+r:''}`),
+        groups ? t(`${groups} 组能分给 ${groups*size} 人。`,`${groups} complete groups cover ${groups*size} students.`) :
+          t('全班人数还不够一整组。','The class needs less than one full group.')],
+      [t('还没有领到本子的同学怎么办？','What about students outside the complete groups?'),
+        `${n} − ${groups*size} = ${t(r+' 人',r+' left')}`,
+        extra ? t(`再买 ${count(r)}，又能多得一本赠品。`,`Pay for ${r} more and earn another free notebook.`) :
+          r ? t(`还要买 ${count(r)}，这次没有赠品。`,`Buy ${r} more. That earns no further gift.`) :
+            t('整组刚好分完，不用补买。','Everyone is covered. No extras needed.')],
+      [t('只数付钱的本子，共几本？','How many notebooks have a price tag?'),
+        `<b>${groups} × ${b}</b> + <b>${r}</b> = ${count(paid)}`,t(`整组付费 ${count(paidGroups)}，另买 ${count(r)}。`,`Pay for ${paidGroups} in full groups and ${r} more.`)],
+      [t('少付一本的钱，还够分吗？','Could we pay for one fewer and still have enough?'),
+        `<b>${prev}</b> + <em>${prevGifts}</em> = ${short} &lt; ${n}`,
+        t(`只拿到 ${count(short)}，还缺 ${count(n-short)}。买得更少，赠品也不会增加。`,`We would be short by ${count(n-short)}. Paying for even fewer cannot earn more gifts.`)],
+      [t('按原订单核对，够分又最省钱吗？','Does the smallest possible purchase cover everyone?'),
+        `<b>${paid}</b> + <em>${gifts}</em> = ${count(received)}　·　<b>${paid}</b> × ${price} = ${money(total)}`,
+        t(`最少付钱买 ${count(paid)}，共付 ${money(total)}。${extra?'分完多一本。':'刚好分完。'}`,
+          `Pay for at least ${paid}, costing ${money(total)}. ${extra?'One notebook is left over.':'Everyone gets one, with none left over.'}`)]
     ];
-  }
-
-  function renderNotebook(type) {
-    const isFree = type === "free";
-    return `<span class="np-notebook ${isFree ? "is-free" : "is-paid"}" aria-hidden="true"><span>${copy(isFree ? "freeShort" : "paidShort")}</span></span>`;
-  }
-
-  function renderNotebookRow(count, type = "paid", compact = false) {
-    if (count <= 0) return "";
-    return `<span class="np-notebook-row ${compact ? "is-compact" : ""}" style="--notebook-count:${Math.min(count, 11)}">${Array.from({ length: count }, () => renderNotebook(type)).join("")}</span>`;
-  }
-
-  function renderPromoGroup(problem, index = 0, emphasized = false) {
-    return `<section class="np-deal-tray ${emphasized ? "is-emphasized" : ""}" aria-label="${copy("groupCaption", { buy: problem.buyCount, group: problem.groupSize })}">
-      <span class="np-tray-number">${index > 0 ? index : copy("fullGroup")}</span>
-      <div class="np-tray-books">${renderNotebookRow(problem.buyCount, "paid", true)}${renderNotebookRow(1, "free", true)}</div>
-    </section>`;
-  }
-
-  function renderLegend() {
-    return `<div class="np-legend"><span><i class="is-paid"></i>${copy("paidLegend")}</span><span><i class="is-free"></i>${copy("freeLegend")}</span></div>`;
-  }
-
-  function renderVisibleGroups(problem, emphasized = false) {
-    if (problem.fullGroups === 0) {
-      return `<div class="np-empty-groups">${tr("还没有完整促销组", "No complete deal groups yet")}</div>`;
+    const book = gift => `<g stroke-linejoin="round">
+      <path d="M4 5H65Q71 5 71 11V96Q71 100 65 100H4Z" fill="#fffdf3" stroke="#573e32" stroke-width="3"/>
+      <rect x="1" y="0" width="70" height="93" rx="6" fill="${gift?'#f4af45':'#3eacb6'}" stroke="${gift?'#934008':'#16556b'}" stroke-width="3"/>
+      <path d="M13 1V91" stroke="#163447" opacity=".42" stroke-width="4"/>
+      <rect x="23" y="22" width="38" height="25" rx="3" fill="#fff9df"/>
+      <path d="M29 30H55M29 38H49" stroke="#61564f" stroke-width="2"/>
+      ${gift?'<path d="M1 63H71M43 0V94" stroke="#b53e2d" stroke-width="9"/><path d="M42 63Q17 33 20 62Q20 75 42 63Q74 76 63 50Q57 43 42 63Z" stroke="#812e24" stroke-width="2" fill="#e9644a"/>':''}
+    </g>`;
+    const art = `<defs><g id="paidBook">${book(false)}</g><g id="freeBook">${book(true)}</g></defs>
+      <path d="M8 242h1204l-36 59H47Z" fill="#d5985c" stroke="#935a34" stroke-width="3"/>
+      <path d="M46 300H1175V318H46Z" fill="#b87945"/>
+      <g transform="translate(40 43)">
+          <path d="M45 181L104 29 166 181M95 159H120" stroke="#7d4b28" fill="none" stroke-width="15"/>
+        <rect width="210" height="151" fill="#174b4f" stroke="#985e32" stroke-width="9" rx="11"/>
+        ${text(105,54,deal,21,'#ffe7aa')}${text(105,107,money(price),29,'#fff')}
+      </g>
+      <g id="try"/><g id="gift"/><g id="bundles"/><g id="loose"/><g id="bill"/>`;
+    const books = (num,x,y,width,scale) => num>7 ?
+      `<use href="#paidBook" transform="translate(${x} ${y}) scale(${scale})"/>${text(x+width*.62,y+59*scale,'× '+num,25,'#00566a')}` :
+      many(num,k=>`<use href="#paidBook" transform="translate(${x+k*width/num} ${y}) scale(${scale})"/>`);
+    const gift = (x,y,scale) => `<use href="#freeBook" transform="translate(${x} ${y}) scale(${scale})"/>`;
+    const bundle = (x,y) => `<g transform="translate(${x} ${y})">
+      ${books(b,0,0,222,.43)}${gift(227,0,.43)}
+      <path d="M0 49v5h259v-5" fill="none" stroke="#98673f" stroke-width="3"/>
+    </g>`;
+    function draw(i) {
+      layer('try',i===0 ? books(1,386,69,125,1.5)+text(817,128,t('班级采购单','Class order'),24)+
+        text(817,183,t(`${n} 人，每人一本`,`${n} students · one each`),30,'#00566a') :
+        i<3 ? books(b,329,94,590,1.14)+text(603,65,t(`付费 ${count(b)}`,`Pay for ${b}`),25,'#00566a') : '');
+      layer('gift',i===2 ? gift(1005,94,1.14)+text(1047,65,t('赠 1 本','1 free'),25,'#873605')+
+        '<path d="M327 221v10h763v-10" fill="none" stroke="#835331" stroke-width="4"/>' : '');
+      const complete = groups>6 ? bundle(453,86)+text(580,190,t(`这样的组有 ${groups} 组`,`${groups} groups like this`),23) :
+        many(groups,k=>bundle(285+(k%2)*280,44+Math.floor(k/2)*67));
+      layer('bundles',i>=3 && i!==6 ?
+        text(548,28,t(`整组 · ${groups} 组`,`Full groups · ${groups}`),22)+complete : '');
+      layer('loose',i>=4 && i!==6 ? text(1017,28,t(`补买 ${count(r)}`,`Buy ${r} more`),23,'#00566a')+
+        books(r,868,98,286,.55)+(extra?gift(1152,98,.55):'') : '');
+      const receipt = (p,g) => text(565,281,t(`付费 ${count(p)}`,`Paid · ${p}`),24,'#16394b')+
+        text(997,281,t(`赠送 ${count(g)}`,`Free · ${g}`),24,'#502509');
+      layer('bill',i===6 ? books(prev,340,97,420,.8)+(prevGifts ? gift(954,97,.8)+text(1092,150,'× '+prevGifts,26,'#873605') : '')+
+        text(580,58,t('试试少买一本','Pay for one fewer'),24)+receipt(prev,prevGifts) :
+        i===5 || i===7 ? receipt(paid,gifts) : '');
     }
-    const visible = Math.min(problem.fullGroups, 5);
-    const groups = Array.from({ length: visible }, (_, index) => renderPromoGroup(problem, index + 1, emphasized)).join("");
-    const hiddenCount = problem.fullGroups - visible;
-    return `<div class="np-groups-grid">${groups}${hiddenCount > 0 ? `<div class="np-more-groups">+ ${copy("moreGroups", { count: hiddenCount })}</div>` : ""}</div>`;
+    return {title:t('文具店里的笔记本','Notebook Shopping'),topic:t('购物与分组','Grouping'),
+      problem:t(`要给 ${n} 名同学每人准备一本笔记本。每本 ${money(price)}，商店${deal}。最少要付钱买多少本，一共付多少钱？`,
+        `Each of ${n} students needs one notebook. A notebook costs ${money(price)}. ${deal}. What is the fewest we must pay for, and how much will that cost?`),
+      art,steps,draw};
   }
-
-  function renderSlideHeader(slide, index, total) {
-    return `<header class="np-slide-header">
-      <div><p class="np-slide-kicker">${slide.label}</p><h2>${slide.title}</h2></div>
-      <span class="np-slide-count">${index + 1} / ${total}</span>
-    </header>`;
-  }
-
-  function renderIntro(problem) {
-    return `<div class="np-intro-scene">
-      <section class="np-order-note">
-        <span class="np-paper-clip" aria-hidden="true"></span>
-        <p class="np-note-label">${copy("orderTitle")}</p>
-        <p class="np-full-problem">${buildFullProblem(problem)}</p>
-        <div class="np-order-lines">
-          <span>${copy("orderNeed", { count: problem.studentCount })}</span>
-          <strong>${copy("orderTask")}</strong>
-        </div>
-      </section>
-      <section class="np-shop-sign" aria-label="${copy("promoTitle")}">
-        <p>${copy("promoTitle")}</p>
-        <strong>${copy("promoTag", { buy: problem.buyCount })}</strong>
-        <span>${copy("priceTag", { price: problem.unitPrice })}</span>
-      </section>
-    </div>`;
-  }
-
-  function renderPromo(problem) {
-    return `<div class="np-promo-scene">
-      ${renderPromoGroup(problem, 0, true)}
-      <div class="np-promo-equation"><span>${problem.buyCount}</span><b>+</b><span class="is-free">1</span><b>=</b><strong>${problem.groupSize}</strong><small>${copy("booksUnit")}</small></div>
-      ${renderLegend()}
-    </div>`;
-  }
-
-  function renderGrouping(problem) {
-    return `<div class="np-grouping-scene">
-      <section class="np-group-zone"><p>${copy("completeCaption", { groups: problem.fullGroups })}</p>${renderVisibleGroups(problem)}</section>
-      <section class="np-remainder-zone ${problem.remainder === 0 ? "is-empty" : ""}">
-        <p>${copy("remainderBooks")}</p>
-        ${problem.remainder === 0 ? `<strong>${copy("noRemainder")}</strong>` : `<div>${renderNotebookRow(problem.remainder, "paid")}</div><strong>${problem.remainder} ${copy("booksUnit")}</strong>`}
-      </section>
-      ${renderLegend()}
-    </div>`;
-  }
-
-  function renderComplete(problem) {
-    return `<div class="np-complete-scene">
-      ${renderVisibleGroups(problem, true)}
-      <div class="np-tally-strip"><span>${copy("completeCaption", { groups: problem.fullGroups })}</span><strong>${copy("paidCountCaption", { count: problem.completeGroupPaid })}</strong></div>
-      ${renderLegend()}
-    </div>`;
-  }
-
-  function renderRemainder(problem) {
-    const remainderContent = problem.remainder === 0
-      ? `<div class="np-zero-remainder"><strong>0</strong><span>${copy("noRemainder")}</span></div>`
-      : `<div class="np-remainder-pile">${renderNotebookRow(problem.remainder, "paid")}<strong>${copy("remainderCaption", { count: problem.remainder })}</strong></div>`;
-    const note = problem.remainder === problem.buyCount
-      ? copy("extraGiftCaption", { count: problem.remainder })
-      : problem.remainder === 0
-        ? copy("noRemainder")
-        : copy("directPaidCaption", { count: problem.remainder });
-    return `<div class="np-remainder-scene">
-      <section class="np-paid-stack"><span>${copy("paidCountCaption", { count: problem.completeGroupPaid })}</span><strong>${problem.completeGroupPaid}</strong></section>
-      <span class="np-plus-sign" aria-hidden="true">+</span>
-      ${remainderContent}
-      <span class="np-equals-sign" aria-hidden="true">=</span>
-      <section class="np-paid-total"><span>${tr("最少付费本数", "Least paid count")}</span><strong>${problem.paidCount}</strong><small>${copy("booksUnit")}</small></section>
-      <p class="np-remainder-note">${note}</p>
-    </div>`;
-  }
-
-  function renderCost(problem) {
-    return `<div class="np-receipt-scene">
-      <section class="np-receipt">
-        <span class="np-receipt-tear" aria-hidden="true"></span>
-        <p class="np-note-label">${copy("receiptTitle")}</p>
-        <dl>
-          <div><dt>${copy("receiptPaid")}</dt><dd>${problem.paidCount} ${copy("booksUnit")}</dd></div>
-          <div><dt>${copy("receiptUnitPrice")}</dt><dd>${problem.unitPrice} ${copy("yuanUnit")}</dd></div>
-          <div class="is-total"><dt>${copy("receiptTotal")}</dt><dd>${problem.totalCost} ${copy("yuanUnit")}</dd></div>
-        </dl>
-      </section>
-      <div class="np-cost-equation"><span>${problem.paidCount}</span><b>×</b><span>${problem.unitPrice}</span><b>=</b><strong>${problem.totalCost}</strong><small>${copy("yuanUnit")}</small></div>
-    </div>`;
-  }
-
-  function renderVerify(problem) {
-    const exactText = problem.extraCount === 0
-      ? tr(`正好${problem.receivedCount}本`, `Exactly ${problem.receivedCount}`)
-      : tr(`${problem.receivedCount}本，多${problem.extraCount}本`, `${problem.receivedCount}, ${problem.extraCount} extra`);
-    return `<div class="np-verify-scene">
-      <section class="np-check-row is-success">
-        <span class="np-check-mark" aria-hidden="true">✓</span>
-        <div><p>${problem.paidCount} ${copy("booksUnit")} + ${problem.giftCount} ${tr("本赠品", "free")}</p><strong>${exactText}</strong></div>
-        <span>${copy("enough")}</span>
-      </section>
-      <section class="np-check-row is-fail">
-        <span class="np-check-mark" aria-hidden="true">×</span>
-        <div><p>${problem.previousPaidCount} ${copy("booksUnit")} + ${problem.previousGiftCount} ${tr("本赠品", "free")}</p><strong>${problem.previousReceivedCount} &lt; ${problem.studentCount}</strong></div>
-        <span>${copy("notEnough")}</span>
-      </section>
-      <p class="np-final-answer">${copy("finalAnswer", { paid: problem.paidCount, cost: problem.totalCost })}</p>
-    </div>`;
-  }
-
-  function renderStageBody(problem, slide) {
-    if (slide.id === "intro") return renderIntro(problem);
-    if (slide.id === "promo") return renderPromo(problem);
-    if (slide.id === "group") return renderGrouping(problem);
-    if (slide.id === "complete") return renderComplete(problem);
-    if (slide.id === "remainder") return renderRemainder(problem);
-    if (slide.id === "cost") return renderCost(problem);
-    return renderVerify(problem);
-  }
-
-  function renderBoard(slide) {
-    board.innerHTML = `<p class="np-board-label">${copy("currentQuestion")}</p>
-      <h2>${slide.question}</h2>
-      <p class="np-board-lead">${slide.lead}</p>
-      <div class="np-formula"><span class="np-board-label">${copy("blackboard")}</span>${slide.formula.map((line) => `<span class="np-formula-line">${line}</span>`).join("")}</div>
-      ${slide.answer ? `<p class="np-board-answer">${slide.answer}</p>` : ""}`;
-  }
-
-  function renderStaticCopy(problem) {
-    document.documentElement.lang = language();
-    document.title = `${copy("title")} - Math Motion Lab`;
-    app.querySelectorAll("[data-copy]").forEach((node) => {
-      node.textContent = copy(node.dataset.copy);
-    });
-    app.querySelector("[data-action='back']").setAttribute("aria-label", copy("back"));
-    app.querySelector("[data-action='close-settings']").setAttribute("aria-label", copy("close"));
-    app.querySelector("[data-student-summary]").textContent = formatInteger(problem.studentCount);
-    app.querySelector("[data-price-summary]").textContent = formatInteger(problem.unitPrice);
-    app.querySelector("[data-buy-summary]").textContent = formatInteger(problem.buyCount);
-  }
-
-  function renderProgress(slides) {
-    progress.style.setProperty("--step-count", slides.length);
-    progress.innerHTML = slides.map((slide, index) => `<button class="np-progress-step ${index < slideIndex ? "is-complete" : ""} ${index === slideIndex ? "is-current" : ""}" type="button" data-step="${index}" ${index === slideIndex ? 'aria-current="step"' : ""}>${index < slideIndex ? "✓ " : ""}${slide.label}</button>`).join("");
-  }
-
-  function renderControls(slides) {
-    prevButton.disabled = slideIndex === 0;
-    nextLabel.textContent = slideIndex === slides.length - 1 ? copy("replay") : copy("next");
-    pageCount.textContent = copy("pageCount", { current: slideIndex + 1, total: slides.length });
-  }
-
-  function render() {
-    const problem = result();
-    if (!problem.valid) return;
-    const slides = buildSlides(problem);
-    slideIndex = Math.max(0, Math.min(slideIndex, slides.length - 1));
-    const slide = slides[slideIndex];
-    renderStaticCopy(problem);
-    renderProgress(slides);
-    renderControls(slides);
-    stage.innerHTML = `<article class="np-slide">${renderSlideHeader(slide, slideIndex, slides.length)}<div class="np-stage-canvas">${renderStageBody(problem, slide)}</div></article>`;
-    renderBoard(slide);
-  }
-
-  function alignStageOnNarrowScreen() {
-    if (!window.matchMedia("(max-width: 820px)").matches) return;
-    const stageTop = stage.getBoundingClientRect().top + window.scrollY - 8;
-    window.scrollTo({ top: Math.max(0, stageTop), behavior: "auto" });
-  }
-
-  function goNext() {
-    const slides = buildSlides(result());
-    slideIndex = slideIndex === slides.length - 1 ? 0 : slideIndex + 1;
-    render();
-    alignStageOnNarrowScreen();
-  }
-
-  function goPrevious() {
-    if (slideIndex === 0) return;
-    slideIndex -= 1;
-    render();
-    alignStageOnNarrowScreen();
-  }
-
-  function openSettings() {
-    app.querySelector("[data-setting='studentCount']").value = state.studentCount;
-    app.querySelector("[data-setting='unitPrice']").value = state.unitPrice;
-    app.querySelector("[data-setting='buyCount']").value = state.buyCount;
-    settingsError.hidden = true;
-    settingsError.textContent = "";
-    settingsDialog.showModal();
-  }
-
-  function validateSettings(values) {
-    const studentCount = Number(values.studentCount);
-    const unitPrice = Number(values.unitPrice);
-    const buyCount = Number(values.buyCount);
-    if (!Number.isInteger(studentCount) || studentCount < 1 || studentCount > 300) return { valid: false, message: copy("invalidStudent") };
-    if (!Number.isInteger(unitPrice) || unitPrice < 1 || unitPrice > 999) return { valid: false, message: copy("invalidPrice") };
-    if (!Number.isInteger(buyCount) || buyCount < 2 || buyCount > 10) return { valid: false, message: copy("invalidBuy") };
-    const problem = result(values);
-    return problem.valid ? { valid: true, problem } : { valid: false, message: copy("genericError") };
-  }
-
-  function applySettings() {
-    const nextValues = {
-      studentCount: app.querySelector("[data-setting='studentCount']").value.trim(),
-      unitPrice: app.querySelector("[data-setting='unitPrice']").value.trim(),
-      buyCount: app.querySelector("[data-setting='buyCount']").value.trim()
-    };
-    const validation = validateSettings(nextValues);
-    if (!validation.valid) {
-      settingsError.textContent = validation.message;
-      settingsError.hidden = false;
-      return;
-    }
-    state.studentCount = String(validation.problem.studentCount);
-    state.unitPrice = String(validation.problem.unitPrice);
-    state.buyCount = String(validation.problem.buyCount);
-    slideIndex = 0;
-    settingsDialog.close();
-    render();
-    window.scrollTo({ top: 0, behavior: "auto" });
-  }
-
-  app.addEventListener("click", (event) => {
-    const stepButton = event.target.closest("[data-step]");
-    if (stepButton) {
-      slideIndex = Number(stepButton.dataset.step);
-      render();
-      alignStageOnNarrowScreen();
-      return;
-    }
-    const button = event.target.closest("[data-action]");
-    if (!button) return;
-    const action = button.dataset.action;
-    if (action === "prev") goPrevious();
-    if (action === "next") goNext();
-    if (action === "edit") openSettings();
-    if (action === "apply-settings") applySettings();
-    if (action === "close-settings" || action === "cancel-settings") settingsDialog.close();
-    if (action === "fullscreen") {
-      const request = document.fullscreenElement ? document.exitFullscreen?.() : document.documentElement.requestFullscreen?.();
-      request?.catch?.(() => {});
-    }
-  });
-
-  document.addEventListener("keydown", (event) => {
-    if (settingsDialog.open || /INPUT|SELECT|TEXTAREA|BUTTON/.test(document.activeElement?.tagName || "")) return;
-    if (event.key === "ArrowLeft") {
-      event.preventDefault();
-      goPrevious();
-    }
-    if (event.key === "ArrowRight" || event.key === " ") {
-      event.preventDefault();
-      goNext();
-    }
-  });
-
-  MathLab.bindLanguageToggle(render);
-  render();
-})();
+});

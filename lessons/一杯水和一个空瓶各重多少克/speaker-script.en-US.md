@@ -1,190 +1,209 @@
-# How Much Do One Cup of Water and the Empty Bottle Weigh? — Speaker Script
+# Water and the Empty Bottle
 
-- Grade: 3
-- Lesson path: `lessons/一杯水和一个空瓶各重多少克/index.html`
-- Suggested duration: 10–12 minutes
-- Default values: 3 cups with the bottle weigh 440 g; 5 cups with the bottle weigh 600 g
-- Teacher cue: Do not read the **Action** notes aloud. After each click, let the visual change finish before continuing.
+`lessons/一杯水和一个空瓶各重多少克/index.html`
 
-## Parameter branches
+Grade 3. Allow 10–12 minutes. The bottle weighs 440 g with 3 cups of water and 600 g with 5.
 
-- **Default branch:** Use 3 cups and 440 g, then 5 cups and 600 g. One cup of water weighs 80 g, and the empty bottle weighs 200 g.
-- **Other valid values:** The page places the weighing with fewer cups on the left and the weighing with more cups on the right. Read only the values and equations currently shown.
-- **Reversed input order:** If the first weighing has more cups, the left label says “Second weighing: fewer cups,” while the right label says “First weighing: more cups.” The reasoning stays the same.
-- **Invalid branch:** The settings window remains open and explains the problem when the cup counts match, more cups do not give more weight, the weight difference cannot be shared evenly, or the calculated bottle weight is not positive. Do not teach from an invalid state.
+Teacher cues are silent. Read the opening problem first. From Stop 2, ask and wait before pressing Next. Say is the read-aloud text. Use Previous to revisit, Restart to repeat and Edit problem → Apply and restart to change the numbers. Read only the matching branch.
 
-## Stop 1: Read both weighing records
+## Stop 1: Read the records
 
 **Action**
 
-Open the lesson and stay on Step 1, “Read both weighing records.” Do not click **Next step** yet.
+Open the lesson from the catalog. Leave the opening in view.
 
 **Ask**
 
-What do we know, and what do we need to find?
+What do we know and what must we find?
 
 **Pause**
 
-Wait for students to name both cup counts, both total weights, and the two unknown weights.
+Identify everything included in each reading.
 
 **Say**
 
-We use the same cup to pour water into the same empty bottle. With 3 cups of water, the bottle and water weigh 440 grams. With 5 cups, they weigh 600 grams. We need the weight of one cup of water and the weight of the empty bottle. For now, we are only making sure we understand the problem.
+This bottle weighs 440 g with 3 cupfuls of water. Empty it and refill it with 5 cupfuls and it weighs 600 g. Each cupful is the same size. We need the weight of the water in one cup and the empty bottle.
 
 **Screen check**
 
-The stage shows the complete problem, 3 cups with 440 g, 5 cups with 600 g, and the exact question. No method, 80 g, or 200 g is visible.
+Each drop stands for one cupful of water.　The same bottle is used both times.
 
-## Stop 2: Line up the matching parts
+## Stop 2: Cancel the matching bottles
 
 **Action**
 
-Click **Next step** to open “Line up the matching parts.”
+Press Next and trace the marks on the two records.
 
 **Ask**
 
-What is exactly the same in the 3-cup and 5-cup weighings?
+What else was on the scale each time?
 
 **Pause**
 
-Wait for students to identify the same empty bottle and the first 3 matching cups of water.
+Listen for anyone who wants to divide 440 by 3.
 
 **Say**
 
-Line up the two records. The 3 cups on the left match the first 3 cups on the right. The empty bottle is also the same. These matching parts cannot be the cause of the difference between the two total weights.
+Those 440 grams include the bottle. Both rows include the same bottle, so crossing it out of both leaves their difference unchanged.
 
 **Screen check**
 
-Every cup of water has the same height. The 3 units on the left align with the lower 3 units on the right and share one highlight, while the extra 2 units are muted. Only “Same: bottle + 3 cups” remains in the center; no weight difference, equation, or answer is shown.
+Both readings include the same empty bottle.　Cross out that equal weight in both records.
 
-## Stop 3: Find the extra weight
+## Stop 3: Pair equal amounts
 
 **Action**
 
-Click **Next step** to open “Find the extra weight.”
+Press Next and trace the marks on the two records.
 
 **Ask**
 
-How many more grams does the 5-cup weighing show?
+How many cupfuls can we pair up?
 
 **Pause**
 
-Wait for students to calculate `600 − 440`.
+Match the drops from left to right.
 
 **Say**
 
-The weighing with more cups is 600 grams. The one with fewer cups is 440 grams. Six hundred minus four hundred forty is 160 grams. That is the extra weight in the second record.
+The three drops on top match three below. Each stands for one cupful, so these two boxes contain equal weights of water.
 
 **Screen check**
 
-Both scale displays are emphasized, and the board shows `600 − 440 = 160 g`. The two requested weights are still hidden.
+Match 3 cups in each row. They weigh the same.
 
-## Stop 4: Find the extra cups
+## Stop 4: Count the extra cups
 
 **Action**
 
-Click **Next step** to open “Find the extra cups.”
+Press Next and trace the marks on the two records.
 
 **Ask**
 
-Which water accounts for the extra 160 grams?
+How many extra cupfuls remain?
 
 **Pause**
 
-Wait while the matching bottle and matching water become quieter, then ask students to identify the 2 extra cups.
+Find the drops with no partner.
 
 **Say**
 
-We can remove the same empty bottle from both records. We can also remove the same 3 cups of water. The second record still has `5 − 3 = 2` cups left. Those 2 extra cups must weigh the extra 160 grams.
+Cross out the three matched pairs. Two cupfuls remain below. They are the only difference.
 
 **Screen check**
 
-The matching parts are de-emphasized. The 2 extra water units turn gold and move into the comparison area. The board shows `600 − 440 = 160 g` and `5 − 3 = 2 cups`.
+5 − 3 = 2 cups
 
-## Stop 5: Find one cup's weight
+## Stop 5: Find the weight difference
 
 **Action**
 
-Click **Next step** to open “Find one cup's weight.”
+Press Next and trace the marks on the two records.
 
 **Ask**
 
-If 2 cups weigh 160 grams, how much does one cup weigh?
+What accounts for the difference in weight?
 
 **Pause**
 
-Wait for students to explain that 160 grams must be shared equally between 2 cups.
+Ask whether the difference belongs to one or two cups.
 
 **Say**
 
-The two cups hold equal amounts of water, so divide 160 grams equally between them. `160 ÷ 2 = 80`. One cup of water weighs 80 grams.
+Subtract 440 g from 600 g. The difference is 160 g. Trace it back to the two extra drops. Together they weigh 160 g.
 
 **Screen check**
 
-The two gold water units separate, “80 g each” appears, and the board shows `160 ÷ 2 = 80 g`.
+600 − 440 = 160 g　That is the weight of the extra water (2 cups).
 
-## Stop 6: Find the weight of 3 cups
+## Stop 6: Share the difference
 
 **Action**
 
-Click **Next step** to open “Find the weight of 3 cups.”
+Press Next and trace the marks on the two records.
 
 **Ask**
 
-How much do the 3 cups in the lighter weighing weigh altogether?
+How much does one cupful weigh?
 
 **Pause**
 
-Wait for students to form `80 × 3`.
+Ask why we divide by two.
 
 **Say**
 
-One cup weighs 80 grams, so 3 cups are three groups of 80 grams. `80 × 3 = 240`. The water in the lighter weighing weighs 240 grams altogether.
+The two cupfuls weigh the same, so split 160 g equally. Each cupful weighs 80 g.
 
 **Screen check**
 
-The 3 water units in the left bottle become the focus. The board shows `80 × 3 = 240 g` and “3 cups weigh 240 g.”
+160 ÷ 2 = 80 g　All cupfuls weigh the same, so divide equally.
 
-## Stop 7: Find the empty bottle's weight
+## Stop 7: Weigh the water alone
 
 **Action**
 
-Click **Next step** to open “Find the empty bottle's weight.”
+Press Next and trace the marks on the two records.
 
 **Ask**
 
-The lighter weighing totals 440 grams. What remains after removing the water's 240 grams?
+How much did the water alone weigh in the smaller load?
 
 **Pause**
 
-Wait for students to calculate `440 − 240` and name the remaining object.
+Return to the row with fewer cups.
 
 **Say**
 
-The bottle and 3 cups weigh 440 grams together. The water weighs 240 grams. Remove the water's weight: `440 − 240 = 200`. The remaining 200 grams is the weight of the empty bottle.
+Three lots of 80 g make 240 g. That is just the water.
 
 **Screen check**
 
-The water becomes quieter, the bottle outline turns gold, and the board shows `440 − 240 = 200 g`. The bottle is labeled “Empty bottle: 200 g.”
+3 × 80 = 240 g　Look at the full reading again. Separate the water from the bottle.
 
-## Stop 8: Check both records
+## Stop 8: Remove the water
 
 **Action**
 
-Click **Next step** to open “Check both records.” After the explanation, use **Restart lesson** if you want to begin again.
+Press Next and trace the marks on the two records.
 
 **Ask**
 
-Do 80 grams for one cup and 200 grams for the bottle make both original records true?
+What remains if we subtract the water?
 
 **Pause**
 
-Let students check the 3-cup and 5-cup records separately before stating the complete answer.
+Choose the correct reading before subtracting 240 g.
 
 **Say**
 
-Check the first record: `200 + 3 × 80 = 440` grams. Check the second record: `200 + 5 × 80 = 600` grams. Both totals match the problem. One cup of water weighs 80 grams, and the empty bottle weighs 200 grams.
+Start with the 440 g reading. Remove the 240 g of water. The empty bottle weighs 200 g.
 
 **Screen check**
 
-Both bottle outlines and scale displays turn green. Two checked equations appear, followed by the complete answer.
+440 − 240 = 200 g　Only the empty bottle remains.
+
+## Stop 9: Check both readings
+
+**Action**
+
+Press Next and trace the marks on the two records.
+
+**Ask**
+
+Can we reproduce both readings?
+
+**Pause**
+
+Have two students check one row each.
+
+**Say**
+
+Three cupfuls plus the bottle give 440 g. Five with that same bottle give 600 g. Both readings agree. One cupful weighs 80 g and the empty bottle weighs 200 g.
+
+**Screen check**
+
+3 × 80 + 200 = 440 g　·　5 × 80 + 200 = 600 g　A cupful weighs 80 g. The empty bottle weighs 200 g.
+
+## Parameter changes
+
+The row with fewer cups comes first. If the first reading is 600 g with 5 cups and the second 440 g with 3, Second moves to the top. Subtract the smaller reading from the larger. For big groups, read the multiplier by the drop. Fix equal cup counts, a total that fails to rise with more water, a fractional gram per cup or a bottle weight of zero or less.

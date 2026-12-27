@@ -1,80 +1,112 @@
-(function () {
-  const copy = {
-    "zh-CN": { back:"返回目录", eyebrow:"数与规律", title:"4的倍数阶幻方：X内外交换法", settings:"选择阶数", settingsTitle:"选择一个 4 的倍数阶方阵", orderLabel:"方格边长", settingsNote:"更换后会回到读题页，重新生成全部交换和验算。", cancel:"取消", apply:"应用", questionLabel:"本页问题", previous:"上一步", next:"下一步", replay:"重新开始", introQuestion:"知道什么？要完成什么？", introLead:"先读完整题目；这一页不讲方法。", sumQuestion:"第一步：怎样把数字填进方格？", sumLead:"从左到右、从上到下，把 1 到 n² 依次填满。", pairsQuestion:"第二步：哪些格子属于 X？", pairsLead:"现在才画浅色虚线 X，并让两类格子显出不同底色。", insideQuestion:"X 内的搭档怎样交换？", insideLead:"每次只交换一对，其他数字保持不动。", insideResultQuestion:"X 内交换后，每条线都平衡了吗？", insideResultLead:"先验一条线，再看完整方阵。", outsideQuestion:"还有另外一种换法，如果 X 不动，交换 X 外的搭档呢？", outsideLead:"这是同一条规律的另一种选择。", outsideResultQuestion:"X 外交换后，仍然是幻方吗？", outsideResultLead:"再得到一份不同排法的答案。", rotateQuestion:"两份答案之间有什么关系？", rotateLead:"把整张方阵转半圈看看。", generalizeQuestion:"8 阶、12 阶怎样沿用这个方法？", generalizeLead:"每一个 4×4 小块都画同样的 X。", verifyQuestion:"横、竖、斜真的都等于幻和吗？", verifyLead:"依次高亮每一类线来检查。", swap:"交换下一对", check:"检查下一条线", reset:"从头演示", inside:"X 内", outside:"X 外", rotated:"旋转 180° 后", row:"第 {n} 行", column:"第 {n} 列", diagonal:"主对角线", antiDiagonal:"另一条对角线" },
-    "en-US": { back:"Back to catalog", eyebrow:"Numbers and patterns", title:"Multiples-of-4 Magic Squares: Swap Inside or Outside X", settings:"Choose order", settingsTitle:"Choose a multiple-of-4 square", orderLabel:"Side length", settingsNote:"Changing the order returns to the opening and rebuilds every swap and check.", cancel:"Cancel", apply:"Apply", questionLabel:"Question", previous:"Previous", next:"Next", replay:"Replay", introQuestion:"What is known, and what must be made equal?", introLead:"Read the full task first; no method yet.", sumQuestion:"Step 1: How do we fill the square?", sumLead:"Fill 1 through n² in order, left to right and top to bottom.", pairsQuestion:"Step 2: Which cells belong to X?", pairsLead:"Only now draw the pale dashed X and show the two cell groups.", insideQuestion:"How do partners inside X swap?", insideLead:"Swap one pair at a time; every other number stays put.", insideResultQuestion:"Are all lines balanced after the inside-X swaps?", insideResultLead:"Check one line, then inspect the whole square.", outsideQuestion:"There is another way: if X stays still, what if the outside partners swap?", outsideLead:"This is the other choice within the same rule.", outsideResultQuestion:"Is the outside-X result still a magic square?", outsideResultLead:"It gives a second arrangement.", rotateQuestion:"How are the two answers related?", rotateLead:"Turn the whole square half a turn.", generalizeQuestion:"How do 8- and 12-order squares use this method?", generalizeLead:"Draw the same X in every 4 by 4 block.", verifyQuestion:"Do rows, columns, and diagonals equal the magic sum?", verifyLead:"Highlight each kind of line in turn.", swap:"Swap next pair", check:"Check next line", reset:"Reset demo", inside:"Inside X", outside:"Outside X", rotated:"after a 180° turn", row:"Row {n}", column:"Column {n}", diagonal:"Main diagonal", antiDiagonal:"Other diagonal" }
-  };
-  const app = document.querySelector("[data-app]"); const stage = document.querySelector("[data-stage]"); const question = document.querySelector("[data-question]"); const lead = document.querySelector("[data-lead]"); const progress = document.querySelector("[data-progress]"); const pageCount = document.querySelector("[data-page-count]"); const nextLabel = document.querySelector("[data-next-label]"); const dialog = document.querySelector("[data-dialog]");
-  const slides = ["intro","sum","pairs","inside","insideResult","outside","outsideResult","rotate","generalize","verify","principlePairs","principleX","principleBalance"];
-  const state = { order:4, slide:0, insideStep:0, outsideStep:0, line:0, insideMoved:null, outsideMoved:null, swapBusy:false };
-  const lang = () => MathLab.getLanguage(); const t = (key) => copy[lang()][key] || key; const tr = (zh,en) => lang() === "zh-CN" ? zh : en;
-  const model = (variant="inside") => MathLabModels.patterns.magicSquareDoublyEvenState(state.order, variant);
-  const isX = (r,c) => { const a=r%4,b=c%4; return a===b || a+b===3; };
-  function afterPairs(square,count) { const cells=square.initialCells.map((row)=>[...row]); square.pairs.slice(0,count).forEach(({from,to})=>{ [cells[from[0]][from[1]],cells[to[0]][to[1]]]=[cells[to[0]][to[1]],cells[from[0]][from[1]]]; }); return cells; }
-  function xSvg(order) { let paths=""; for(let r=0;r<order;r+=4) for(let c=0;c<order;c+=4){ const x1=(c+.5)*100/order,x2=(c+3.5)*100/order,y1=(r+.5)*100/order,y2=(r+3.5)*100/order; paths+=`<path d="M ${x1} ${y1} L ${x2} ${y2} M ${x2} ${y1} L ${x1} ${y2}"/>`; } return `<svg class="de-x-mark" viewBox="0 0 100 100" aria-hidden="true">${paths}</svg>`; }
-  function grid(cells, options={}) { const order=cells.length; const current=options.current || []; const checked=new Set((options.checked || []).map(([r,c])=>`${r}-${c}`)); const currentSet=new Set(current.flatMap((pair)=>pair.map(([r,c])=>`${r}-${c}`))); const swappedSet=new Set((options.swapped || []).flatMap((pair)=>pair.map(([r,c])=>`${r}-${c}`))); const moving=options.moving; const decorated=options.showX; const density=order>=16?"is-extra-dense":order>=12?"is-dense":""; const numberSize=order>=16?".76rem":order>=12?".92rem":order>=8?"1.1rem":"1.4rem"; const html=cells.map((row,r)=>row.map((value,c)=>{ const selected=options.selection === "inside" ? isX(r,c) : options.selection === "outside" ? !isX(r,c) : false; const from=moving?.from, to=moving?.to; const source=from?.[0]===r && from?.[1]===c ? to : to?.[0]===r && to?.[1]===c ? from : null; const moveX=source ? source[1]-c : 0, moveY=source ? source[0]-r : 0; return `<div class="de-cell ${decorated?(isX(r,c)?"is-x":"is-outside"):""} ${selected?"is-block":""} ${swappedSet.has(`${r}-${c}`)?"is-swapped":""} ${source?"is-moving":""} ${currentSet.has(`${r}-${c}`)?"is-current":""} ${checked.has(`${r}-${c}`)?"is-checked":""} ${options.fill?"is-fill":""}" style="--fill-index:${r*order+c};--move-x:${moveX};--move-y:${moveY}">${options.blank?"":value}</div>`; }).join("")).join(""); return `<div class="de-grid-wrap ${density} ${options.turn?"is-turn":""} ${options.blank?"is-blank":""}"><div class="de-grid" style="--order:${order};--number-size:${numberSize}" aria-label="${order} by ${order} magic square">${html}</div>${options.showX?xSvg(order):""}</div>`; }
-  function lineName(line) { if(line.type==="row") return t("row").replace("{n}",line.index+1); if(line.type==="column") return t("column").replace("{n}",line.index+1); return line.index===0?t("diagonal"):t("antiDiagonal"); }
-  function pairStrip(square,count){ if(square.order>4){ const next=square.pairs[count]; return `<div class="de-pair-strip is-compact"><span class="de-pair is-done">${tr(`已交换 ${count} / ${square.pairs.length} 对`,`Swapped ${count} / ${square.pairs.length} pairs`)}</span>${next?`<span class="de-pair">${tr("下一对","Next pair")}: ${next.values[0]} ↔ ${next.values[1]}</span>`:`<span class="de-pair is-done">${tr("全部搭档已交换","All partner pairs swapped")}</span>`}</div>`; } return `<div class="de-pair-strip">${square.pairs.map((pair,index)=>`<span class="de-pair ${index<count?"is-done":""}">${pair.values[0]} ↔ ${pair.values[1]}</span>`).join("")}</div>`; }
-  function textFormula(square){ return `<p class="de-formula">${square.totalSum} ÷ ${square.order} = ${square.magicSum}</p>`; }
-  function stageHtml(kind){ const inside=model("inside"), outside=model("outside"); if(kind==="intro") return `<div class="de-scene is-split"><div class="de-copy"><p>${tr(`把 1 到 ${state.order**2} 分别填入一个 ${state.order} × ${state.order} 方格。每一行、每一列和两条对角线上的数相加，所得的和都要相等。`,`Put 1 through ${state.order**2} into a ${state.order} by ${state.order} square. Every row, column, and both diagonals must have the same sum.`)}</p><p class="de-note">${tr("请先复述：知道什么？要找什么？","Restate what is known and what must be found.")}</p></div>${grid(inside.initialCells,{blank:true})}</div>`;
-    if(kind==="sum") return `<div class="de-scene is-split">${grid(inside.initialCells,{fill:true})}<div class="de-copy"><p>${tr("从左到右、从上到下，把 1、2、3……一直填到最后一个数。","Fill 1, 2, 3, and so on from left to right and top to bottom.")}</p><p class="de-note">${tr(`先把 ${state.order} × ${state.order} 个格子全部填满；下一步才观察 X。`,`Fill all ${state.order} by ${state.order} cells first. We will look at X on the next step.`)}</p></div></div>`;
-    if(kind==="pairs") return `<div class="de-scene is-split">${grid(inside.initialCells,{showX:true})}<div class="de-copy"><p>${tr("现在画出浅色虚线 X。X 内和 X 外的格子用两种底色区分。","Now draw the pale dashed X. The cells inside and outside X use two background colours.")}</p><p class="de-formula">1 + ${state.order**2} = ${state.order**2+1}</p><p>${tr(`以中心为准，对面的两个格是一对搭档；所有搭档的和都是 ${state.order**2+1}。`,`Cells opposite across the centre are partners; every pair totals ${state.order**2+1}.`)}</p></div></div>`;
-    if(kind==="inside") { const cells=afterPairs(inside,state.insideStep); const current=inside.pairs[state.insideStep] ? [[inside.pairs[state.insideStep].from,inside.pairs[state.insideStep].to]] : []; const swapped=inside.pairs.slice(0,state.insideStep).map((pair)=>[pair.from,pair.to]); return `<div class="de-scene is-split">${grid(cells,{showX:true,selection:"inside",current,swapped,moving:state.insideMoved})}<div class="de-copy"><p>${tr("只交换 X 内的对称搭档。绿色数字表示已经完成交换。","Swap only the symmetric partners inside X. Green numbers have already been swapped.")}</p>${pairStrip(inside,state.insideStep)}<div class="de-action-row"><button class="de-stage-button" type="button" data-stage-action="inside" ${state.insideStep===inside.pairs.length||state.swapBusy?"disabled":""}>${t("swap")}</button><button class="de-tool" type="button" data-stage-action="resetInside">${t("reset")}</button></div></div></div>`; }
-    if(kind==="insideResult") return `<div class="de-scene is-split">${grid(inside.cells,{showX:true,selection:"inside"})}<div class="de-copy"><p>${tr("X 内四对搭档换完了。现在得到第一份幻方。","The inside-X partners have all swapped. This is the first magic square.")}</p>${textFormula(inside)}</div></div>`;
-    if(kind==="outside") { const cells=afterPairs(outside,state.outsideStep); const current=outside.pairs[state.outsideStep] ? [[outside.pairs[state.outsideStep].from,outside.pairs[state.outsideStep].to]] : []; const swapped=outside.pairs.slice(0,state.outsideStep).map((pair)=>[pair.from,pair.to]); return `<div class="de-scene is-split">${grid(cells,{showX:true,selection:"outside",current,swapped,moving:state.outsideMoved})}<div class="de-copy"><p>${tr("这次 X 保持不动，只交换 X 外的对称搭档。绿色数字表示已经完成交换。","This time X stays still. Swap only the partners outside X. Green numbers have already been swapped.")}</p>${pairStrip(outside,state.outsideStep)}<div class="de-action-row"><button class="de-stage-button" type="button" data-stage-action="outside" ${state.outsideStep===outside.pairs.length||state.swapBusy?"disabled":""}>${t("swap")}</button><button class="de-tool" type="button" data-stage-action="resetOutside">${t("reset")}</button></div></div></div>`; }
-    if(kind==="outsideResult") return `<div class="de-scene is-split">${grid(outside.cells,{showX:true,selection:"outside"})}<div class="de-copy"><p>${tr("X 外的搭档也换完了。这是第二份幻方。","The outside-X partners have also swapped. This is the second magic square.")}</p>${textFormula(outside)}</div></div>`;
-    if(kind==="rotate") { const single=state.order>=12; return `<div class="de-scene"><div class="de-rotation ${single?"is-single":""}">${grid(inside.cells,{showX:false})}<div class="de-turn-arrow">↻<small>${t("rotated")}</small></div>${single?"":grid(outside.cells,{showX:false,turn:true})}</div><p class="de-note">${single?tr("高阶方阵先保留一张清晰的方阵：把它旋转 180°，就是第二份答案。","For a larger square, keep one board readable: turn it 180 degrees to get the second answer."):tr("第二份答案正好是第一份答案旋转 180° 后的样子。","The second answer is exactly the first one turned 180 degrees.")}</p></div>`; }
-    if(kind==="generalize") return `<div class="de-scene is-split">${grid(inside.cells,{showX:true})}<div class="de-copy"><p>${tr("方阵边长每多 4，就多出一排 4×4 小块。每一小块都画相同的 X。","Whenever the side grows by 4, it gains more 4 by 4 blocks. Draw the same X in every block.")}</p><p>${tr("然后仍然只选一种：交换全部 X 内搭档，或全部 X 外搭档。8 阶、12 阶和 16 阶都一样。","Then make one choice: swap every inside-X pair, or every outside-X pair. The same rule works for orders 8, 12, and 16.")}</p></div></div>`;
-    const line=inside.lines[state.line%inside.lines.length]; return `<div class="de-check">${grid(inside.cells,{checked:line.coordinates})}<div class="de-check-copy"><span class="de-check-name">${lineName(line)}</span><p class="de-formula">${line.values.join(" + ")} = ${line.sum}</p><p>${tr("每一条被检查的线都等于幻和。","Every checked line equals the magic sum.")}</p><button type="button" class="de-stage-button" data-stage-action="line">${t("check")}</button></div></div>`; }
-  function render(){ const slide=slides[state.slide]; const entry=copy[lang()]; document.documentElement.lang=lang(); document.title=`${t("title")} - Math Motion Lab`; app.querySelectorAll("[data-copy]").forEach((node)=>node.textContent=t(node.dataset.copy)); question.textContent=entry[`${slide}Question`]; lead.textContent=entry[`${slide}Lead`]; stage.innerHTML=stageHtml(slide); pageCount.textContent=`${state.slide+1} / ${slides.length}`; nextLabel.textContent=state.slide===slides.length-1?t("replay"):t("next"); progress.innerHTML=slides.map((_,index)=>`<button class="de-dot ${index===state.slide?"is-current":""} ${index<state.slide?"is-done":""}" data-action="jump" data-index="${index}" aria-label="${index+1}/${slides.length}">${index<state.slide?"✓":index+1}</button>`).join(""); }
-  function move(delta){ state.slide=(state.slide+delta+slides.length)%slides.length; render(); }
-  function swap(action){ if(state.swapBusy) return; const variant=action==="outside"?"outside":"inside"; const stepKey=action==="outside"?"outsideStep":"insideStep"; const movedKey=action==="outside"?"outsideMoved":"insideMoved"; const square=model(variant); if(state[stepKey]>=square.pairs.length) return; state[movedKey]=square.pairs[state[stepKey]]; state[stepKey]+=1; state.swapBusy=true; render(); window.setTimeout(()=>{ state[movedKey]=null; state.swapBusy=false; stage.querySelectorAll(".is-moving").forEach((cell)=>cell.classList.remove("is-moving")); if(state[stepKey]<square.pairs.length) stage.querySelector(`[data-stage-action="${action}"]`)?.removeAttribute("disabled"); },460); }
-  document.addEventListener("click",(event)=>{ const node=event.target.closest("[data-action]"); if(node){ const a=node.dataset.action; if(a==="next")move(1); if(a==="prev"&&state.slide>0)move(-1); if(a==="jump"){state.slide=Number(node.dataset.index);render();} if(a==="settings"){document.querySelector("[data-order]").value=state.order;dialog.showModal();} if(a==="close")dialog.close(); if(a==="apply"){state.order=Number(document.querySelector("[data-order]").value);state.slide=0;state.insideStep=0;state.outsideStep=0;state.line=0;state.insideMoved=null;state.outsideMoved=null;dialog.close();render();} return; } const action=event.target.closest("[data-stage-action]")?.dataset.stageAction; if(action==="inside"||action==="outside")swap(action); if(action==="resetInside"){state.insideStep=0;state.insideMoved=null;render();} if(action==="resetOutside"){state.outsideStep=0;state.outsideMoved=null;render();} if(action==="line"){state.line+=1;render();} });
-  document.addEventListener("keydown",(event)=>{if(dialog.open||/INPUT|SELECT|TEXTAREA|BUTTON/.test(document.activeElement?.tagName||""))return;if(event.key==="ArrowLeft"){event.preventDefault();if(state.slide>0)move(-1);}if(event.key==="ArrowRight"||event.key===" "){event.preventDefault();move(1);}}); MathLab.bindLanguageToggle(render); render();
-})();
-
-/* Appended explanation pages: kept separate from the construction sequence above. */
 (() => {
-  const pages = {
-    "zh-CN": [
-      { question:"原理一：交换会不会让数字重复？", lead:"每个数只换到中心对称搭档的位置。", body:"1 和 16 是中心对称搭档：它们的位置相对中心对称，而且 1 + 16 = 17。", formula:"1 ↔ 16　　1 + 16 = 17", note:"每一对都只是互换位置，所以 1 到 16 仍然各用一次，不会重复，也不会漏掉。", type:"pairs" },
-      { question:"原理二：为什么偏偏画这个 X？", lead:"每一个 4×4 小块的每行、每列都选中两格。", body:"看任意一行或一列：金色 X 格正好有两格，另外两格在 X 外。", formula:"每行、每列：2 格在 X 内 + 2 格在 X 外", note:"4 的倍数阶只是把这个 4×4 结构平铺出去；所以每一行、每一列都有相同的交换结构。", type:"x" },
-      { question:"原理三：一行怎样补到幻和？", lead:"前面偏小的数换入搭档后，正好补足。", body:"第一行原来偏小，X 内的 1、4 换进 16、13 后正好补到 34；后面的行则换进较小的搭档。", formula:"原来：1 + 2 + 3 + 4 = 10<br>交换后：16 + 2 + 3 + 13 = 34", note:"两条对角线全在 X 上，整条线一起换搭档，和也保持 34。", type:"balance" }
-    ],
-    "en-US": [
-      { question:"Principle 1: Do swaps repeat any numbers?", lead:"Each number only trades places with its central-symmetry partner.", body:"1 and 16 are central-symmetry partners: their cells are opposite across the centre, and 1 + 16 = 17.", formula:"1 ↔ 16　　1 + 16 = 17", note:"Every pair only changes places. So 1 through 16 are still each used once: none repeats and none is missing.", type:"pairs" },
-      { question:"Principle 2: Why draw this particular X?", lead:"Every 4 by 4 block selects two cells in each row and column.", body:"Look at any row or column: exactly two cells are on the gold X, and the other two are outside it.", formula:"Every row and column: 2 X-cells + 2 outside-X cells", note:"A larger multiple-of-4 square simply tiles this 4 by 4 pattern, so every row and column has the same swap structure.", type:"x" },
-      { question:"Principle 3: How does a row reach the magic sum?", lead:"Small numbers in the front trade for partners that fill the gap.", body:"The first row starts too small. Its X-cells, 1 and 4, trade for 16 and 13 to reach 34; later rows trade for smaller partners.", formula:"Before: 1 + 2 + 3 + 4 = 10<br>After: 16 + 2 + 3 + 13 = 34", note:"Both diagonals lie entirely on X. Swapping every partner on a diagonal keeps its sum at 34 too.", type:"balance" }
-    ]
-  };
-  const base = [[1,2,3,4],[5,6,7,8],[9,10,11,12],[13,14,15,16]];
-  const solved = [[16,2,3,13],[5,11,10,8],[9,7,6,12],[4,14,15,1]];
-  const xCell = (r,c) => r===c || r+c===3;
-  const xMark = `<svg class="de-x-mark" viewBox="0 0 100 100" aria-hidden="true"><path d="M 12.5 12.5 L 87.5 87.5 M 87.5 12.5 L 12.5 87.5"/></svg>`;
-  function explanationGrid(type) {
-    const cells = type === "balance" ? solved : base;
-    const content = cells.map((row,r) => row.map((value,c) => {
-      const current = type === "pairs" && ((r===0&&c===0)||(r===3&&c===3));
-      const checked = type === "balance" && r===0;
-      return `<div class="de-cell ${type!=="pairs"?(xCell(r,c)?"is-x":"is-outside"):""} ${current?"is-current":""} ${checked?"is-checked":""}">${value}</div>`;
-    }).join("")).join("");
-    return `<div class="de-grid-wrap de-principle-grid"><div class="de-grid" style="--order:4;--number-size:1.4rem" aria-label="4 by 4 example magic square">${content}</div>${type!=="pairs"?xMark:""}</div>`;
+  "use strict";
+  const {mount,t,formula,note,center,edge,split,intro,target,verify} = NumberWorkshop;
+  function build(n) {
+    const make = variant=>MathLabModels.patterns.magicSquareDoublyEvenState(n,variant);
+    const inside = make("inside"), outside = make("outside");
+    const {initialCells:original,magicSum} = inside;
+    const onX = (r,c)=>r%4===c%4 || r%4+c%4===3;
+    const pairSum = n*n+1;
+    const selected = (r,c)=>onX(r,c)?"known":"";
+    const blocks = split(n,4);
+    let crosses = "";
+    for(let i=0;i<n;i+=4) for(let j=0;j<n;j+=4) {
+      const x=edge(n,j), y=edge(n,i)-3, d=468*4/n;
+      crosses += `M${x} ${y}l${d} ${d}M${x+d} ${y}l-${d} ${d}`;
+    }
+    const marks = blocks + `<path class="cross" d="${crosses}"/>`;
+    function swap(model,k) {
+      const {pairs,variant} = model;
+      const cells = original.map(row=>row.slice());
+      const done = new Set();
+      for(const {from:[r,c],to:[a,b],values} of pairs.slice(0,k)) {
+        [cells[r][c],cells[a][b]] = [cells[a][b],cells[r][c]];
+        values.forEach(v=>done.add(v));
+      }
+      const next = pairs[k];
+      const active = variant==="inside";
+      const connector = next ? `<path class="link" d="M${center(n,next.from)} L${center(n,next.to)}"/>`:"";
+      return {
+        cells,marks:blocks+connector,
+        shade:(r,c,v)=>next?.values.includes(v)?"focus":done.has(v)?"done":onX(r,c)===active?"known":"",
+        question:active?t("只换 X 上的数，谁和谁互换？","Which partners on the X should swap?"):
+          t("保留 X，换外面的哪一对？","Which pair outside the X should swap?"),
+        proof:note(t(`已经交换 <b>${k}</b> 对，共 ${pairs.length} 对。`,`Swapped <b>${k}</b> of ${pairs.length} pairs.`)) +
+          (next ? formula(`<strong>${next.values[0]} ↔ ${next.values[1]}</strong>`) +
+            note(t(`两个数相加恰好是 ${pairSum}。交换后看它们原来的位置。`,`They add to ${pairSum}. Watch the two places as the tiles trade positions.`)):
+            note(t("✓ 每对只交换一次，原来的数都在。","✓ Each pair traded places once. All the numbers are still here."),"check")),
+        action:t("交换下一对","Swap next pair"),limit:pairs.length,reset:true
+      };
+    }
+    const rowSum = row=>row.reduce((a,b)=>a+b,0);
+    const line = row=>formula(row.join(" + ") + ` = <b>${rowSum(row)}</b>`,n>8?"small":"");
+    let other = false;
+    return [
+      ()=>intro(n),
+      ()=>target(inside),
+      ()=>({
+        question:t("按顺序摆好，第一行够了吗？","Does the first row work in counting order?"),
+        cells:original,shade:r=>r===0?"focus":"",
+        proof:line(original[0]) + note(t(`离 ${magicSum} 还差 <strong>${magicSum-rowSum(original[0])}</strong>。下面的大数能来帮忙吗？`,`It needs <strong>${magicSum-rowSum(original[0])}</strong> more to reach ${magicSum}. Could the large numbers below help?`))
+      }),
+      ()=>({
+        question:t("每个小方块里怎样画 X？","Where do we draw each X?"),
+        cells:original,marks,shade:selected,
+        proof:note(t("每 4 行、4 列围成一块，沿两条斜线找出 X 上的格子。","Take four rows and four columns at a time. Mark both diagonals in each block.")) +
+          formula(`${n/4} × ${n/4} = <b>${(n/4)**2}</b>`) +
+          note(t("数数第一行，每块的 X 都占几格？","Count the marked places in the top row of each block."))
+      }),
+      ()=>({
+        question:t("1 的搭档在哪个角？","Which corner holds the partner of 1?"),
+        cells:original,marks:blocks+'<path class="link" d="M46 43L514 511"/>',
+        shade:(r,c,v)=>v===1 || v===n*n?"focus":selected(r,c),
+        proof:note(t("看整个大方阵。绕着大方阵中心转半圈，两个角正好互换。","Use the centre of the whole board. A half-turn exchanges these two corners.")) +
+          formula(`<strong>1</strong> + <strong>${n*n}</strong> = ${pairSum}`) +
+          note(t("从头数第几个，就和从尾数第几个配对。","Pair the first with the last, the second with the next-to-last, and so on."))
+      }),
+      k=>swap(inside,k),
+      ()=>({
+        question:t("换过以后，第一行补够了吗？","Has the first row gained enough?"),
+        cells:inside.cells,marks:blocks,shade:(r,c)=>r===0?(onX(r,c)?"focus":"known"):"",
+        proof:line(original[0])+line(inside.cells[0])+
+          note(t("每块里换了两个，留下两个。换走的两个和留下的两个，原来的和相等。","In every block, two tiles moved and two stayed. The two pairs had equal sums before the swap."),"small")
+      }),
+      ()=>({
+        question:t("回到起点，还有哪种换法？","Back at the start, what else could we swap?"),
+        cells:original,marks,shade:(r,c)=>onX(r,c)?"":"known",
+        proof:note(t("从原来的顺排重新试一次。保留 X 上的数，只选其余的格子。","Start again in counting order. Leave the X alone and choose all the other squares."))+
+          formula(`<b>2</b> + <b>${n*n-1}</b> = ${pairSum}`)
+      }),
+      k=>swap(outside,k),
+      ()=>({
+        question:t("这次的第一行也够吗？","How does the new top row add up?"),
+        cells:outside.cells,marks:blocks,shade:(r,c)=>r===0?(onX(r,c)?"known":"focus"):"",
+        proof:line(outside.cells[0])+note(t("同样是两格换、两格留。想一想，把整盘转半圈会怎样？","Again two move and two stay in each block. Predict what a half-turn would do."))
+      }),
+      k=>{
+        const back=k%2===0;
+        return {
+          question:t("转半圈，两种排法能重合吗？","Does a half-turn match the other layout?"),
+          cells:back?inside.cells:outside.cells,turn:true,marks:blocks,shade:(r,c,v)=>v===1?"focus":v===n*n?"known":"",
+          proof:formula(back?t("现在是换 X 内的排法","Now swapped on X"):t("现在是换 X 外的排法","Now swapped off X"))+
+            note(t("半圈会把每对搭档都交换一次，原来换过的复原，没换的正好换上。","A half-turn trades every pair. It undoes the swaps we made and completes the ones we skipped.")),
+          action:t("再转半圈","Turn again")
+        };
+      },
+      ()=>({
+        question:t("每列和对角线为什么也对？","Why do columns and diagonals work too?"),
+        cells:inside.cells,marks,shade:(r,c)=>c===0?"focus":r===c||r+c===n-1?"known":"",
+        proof:note(t("一列里每连续一块的 4 个数，最外两个与中间两个原来一样多。换掉其中一对，就凑出两份搭档和。","In each column block, the two ends originally total as much as the inner two. Swapping either pair gives two partner sums."))+
+          formula(`${n/2} × ${pairSum} = <b>${magicSum}</b>`) +
+          note(t("两条大斜线都在 X 上，搭档仍在原来的斜线上。","Each long diagonal lies on the X marks. Its partners stay on that diagonal."),"small")
+      }),
+      k=>({
+        ...verify(other?outside:inside,k),
+        label:other?t("验算 · 换 X 外","Check · Off X"):t("验算 · 换 X 内","Check · On X"),
+        extra:other?t("看 X 内换法","Show on X"):t("看 X 外换法","Show off X"),
+        onExtra:()=>{ other=!other; }
+      })
+    ];
   }
-  let lastKey = "";
-  function updateExplanation() {
-    const index = Number(document.querySelector(".de-dot.is-current")?.dataset.index);
-    const lang = document.documentElement.lang === "en-US" ? "en-US" : "zh-CN";
-    const key = `${index}-${lang}`;
-    if (index < 10 || index > 12 || (key === lastKey && document.querySelector(".de-principle-grid"))) return;
-    const page = pages[lang][index-10];
-    const question = document.querySelector("[data-question]");
-    const lead = document.querySelector("[data-lead]");
-    const stage = document.querySelector("[data-stage]");
-    if (!question || !lead || !stage) return;
-    question.textContent = page.question;
-    lead.textContent = page.lead;
-    stage.innerHTML = `<div class="de-scene de-principle is-split">${explanationGrid(page.type)}<div class="de-copy"><p>${page.body}</p><p class="de-formula">${page.formula}</p><p class="de-note">${page.note}</p></div></div>`;
-    lastKey = key;
-  }
-  new MutationObserver(updateExplanation).observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:["lang","class"]});
-  updateExplanation();
+  mount({orders:[4,8,12,16],title:()=>t("4 的倍数阶幻方 · X 内外交换法","Magic squares · Swaps on and off the X"),build});
 })();

@@ -1,293 +1,293 @@
-# Multiples-of-4 Magic Squares: Swap Inside or Outside X
+# Magic squares · Swaps on and off the X · Teacher notes
 
-- Grade: Grades 5–6
-- Lesson path: `lessons/4的倍数阶幻方X内外交换法/index.html`
-- Suggested duration: 22–27 minutes
-- Default parameter: `4 × 4`; switchable to `8 × 8`, `12 × 12`, and `16 × 16`
-- Teacher cue: Teach the `4 × 4` case fully. At Stops 4 and 6, **Swap next pair** swaps exactly one pair. Stops 11–13 use a fixed `4 × 4` example to explain the principle.
+Grades 5–6, 20～26 minutes. Open `lessons/4的倍数阶幻方X内外交换法/index.html`.
+
+Read the question aloud and pause before revealing the new evidence. Use **Next** or → to advance and **Previous** or ← to revisit a step. Only read the branch matching your settings.
+
+Start with order 4. Use “Choose order” and “Apply” to restart. Orders 4, 8, 12 and 16 have 1, 4, 9 and 16 blocks. Each method swaps 4, 16, 36 or 64 pairs. Pair totals are 17, 65, 145 or 257 and magic sums are 34, 260, 870 or 2056. On larger boards, try a few pairs and use “Next” to see the completed arrangement.
 
 ## Stop 1: Read the task
 
 **Action**
 
-Open the lesson and remain on the opening screen.
+Open the empty board and point out both diagonals.
 
 **Ask**
 
-Which numbers must go into the square? Which lines must have equal totals?
+Which numbers do we need, and what must match?
 
 **Pause**
 
-Let students restate the task.
+Have a student trace both diagonals and restate the task.
 
 **Say**
 
-We will use 1 through 16 once each in a 4 by 4 square. Rows, columns, and both diagonals must match. First understand the task; do not swap anything yet.
+Use each number from 1 to 16 once, one per square. Every row, column and both diagonals must add to the same amount.
 
 **Screen check**
 
-The full task is on the left and a blank 4 by 4 square is on the right. There is no colour grouping, X, or number yet.
+The 4 × 4 board is empty.
 
-## Stop 2: Fill the square in order
+## Stop 2: Find the target
 
 **Action**
 
-Select **Next**.
+Choose “Next”. Point to the top row, then the whole board.
 
 **Ask**
 
-In what order should the numbers enter the square?
+How much of the total belongs in one row?
 
 **Pause**
 
-Wait for “left to right, then top to bottom.”
+Wait for the class to choose a divisor.
 
 **Say**
 
-Do not look for the pattern yet. Fill 1, 2, 3, and on through 16: move left to right across a row, then start the next row.
+Together the numbers make 136. Share that equally among 4 rows. We call the result, 34, the magic sum.
 
 **Screen check**
 
-Numbers appear in order until the ordinary sequential square is full. There is no X, colour grouping, or swap yet.
+136 ÷ 4 = 34.
 
-## Stop 3: Draw X and find centre partners
+## Stop 3: Counting order
 
 **Action**
 
-Select **Next**.
+Choose “Next”. Point to the top row.
 
 **Ask**
 
-Which cells are inside and outside X? Across the centre, which number is opposite 1?
+Does the first row reach its target?
 
 **Pause**
 
-Invite two partner pairs.
+Add the first four tiles aloud.
 
 **Say**
 
-Only now draw the pale dashed X. Inside-X and outside-X cells receive two background colours. Opposite cells are partners: 1 and 16, 2 and 15, and so on. Every pair totals 17.
+The first four make 10. We need 24 more. Could larger numbers from below help?
 
 **Screen check**
 
-The pale dashed X appears. Numbers stay in place while inside-X and outside-X cells receive different backgrounds.
+10 is 24 short of 34. At other orders compare the displayed row sum and target.
 
-## Stop 4: Swap partners inside X
+## Stop 4: Trace an X
 
 **Action**
 
-Use **Swap next pair** repeatedly.
+Choose “Next”. Trace both marked diagonals.
 
 **Ask**
 
-Where will the blue partner pair move?
+Where should the X marks go?
 
 **Pause**
 
-Pause after each swap.
+Count the marked spaces in each block’s first row.
 
 **Say**
 
-Swap only the four pairs inside X: 1 and 16, 4 and 13, 6 and 11, 7 and 10. Everything outside X stays still, and finished swaps turn green.
+Give each 4 × 4 block its own X. It marks two places in every row and column of the block.
 
 **Screen check**
 
-Only one blue pair changes place at a time; completed values turn green.
+One block at order 4, four at order 8. Keep using 4 × 4 blocks for larger boards.
 
-## Stop 5: Inspect the first square
+## Stop 5: Partners
 
 **Action**
 
-Select **Next**.
+Choose “Next”. Trace a diagonal across the whole board.
 
 **Ask**
 
-Can the first row make 34?
+Who partners with 1?
 
 **Pause**
 
-Let students add it mentally.
+Distinguish the centre of one block from the centre of the board.
 
 **Say**
 
-The inside-X swaps make the first magic square. We will check every kind of line at the end.
+A half-turn sends 1 to 16. Pair the first with the last, then count inwards from both ends.
 
 **Screen check**
 
-The completed inside-X square and magic sum are visible.
+1 + 16 = 17. On a larger board add 1 to the largest tile.
 
-## Stop 6: Swap partners outside X
+## Stop 6: Swap on the X
 
 **Action**
 
-Select **Next**, then use **Swap next pair** repeatedly.
+Choose “Next”. Use “Swap next pair” once per pair. “Reset this step” restores counting order.
 
 **Ask**
 
-There is another way. If X stays still, which four outside pairs swap?
+Which partners trade places?
 
 **Pause**
 
-Let students name 2↔15, 3↔14, 5↔12, and 8↔9.
+Ask for both gold tiles first.
 
 **Say**
 
-This is the other choice: keep X and swap outside partners. It is still the same centre-partner rule, and finished swaps turn green.
+Swap only tiles on the X. Each pair trades once, so every number still appears once.
 
 **Screen check**
 
-One outside-X pair is blue at a time; finished swaps are green.
+The pairs are 1 and 16, 4 and 13, 6 and 11, 7 and 10. Green marks finished pairs.
 
-## Stop 7: Inspect the second square
+## Stop 7: Balance the first row
 
 **Action**
 
-Select **Next**.
+Choose “Next”. Point to the two gold tiles.
 
 **Ask**
 
-Does this arrangement look identical to the first one?
+How much has the row gained?
 
 **Pause**
 
-Let students compare.
+Compare the original outer and inner pairs.
 
 **Say**
 
-It is arranged differently, but it is also a magic square. The two results form a symmetric pair.
+Both 1 plus 4 and 2 plus 3 make 5. The replacements give two partner totals minus 5. The unchanged pair adds the 5 back.
 
 **Screen check**
 
-The completed outside-X square is visible.
+16 + 2 + 3 + 13 = 34.
 
-## Stop 8: See the rotation
+## Stop 8: Restore counting order
 
 **Action**
 
-Select **Next**.
+Choose “Next”. Point out the unmarked positions.
 
 **Ask**
 
-What happens if the first square turns halfway around?
+What could we swap if the X stays put?
 
 **Pause**
 
-Ask students to predict before the turn.
+Find the partner of 2 before proceeding.
 
 **Say**
 
-Turning the first square 180 degrees makes the second square. Swapping inside X and outside X are two choices in one symmetric rule.
+Start from the original board again. This time choose the other half of the spaces.
 
 **Screen check**
 
-For orders 4 and 8, both squares and the rotation arrow are visible. For orders 12 and 16, one readable square remains with an arrow that names the 180-degree turn to the other answer.
+2 + 15 = 17.
 
-## Stop 9: Extend the rule
+## Stop 9: Swap off the X
 
 **Action**
 
-Select **Next**. Optionally choose `8 × 8`, `12 × 12`, or `16 × 16` in settings.
+Choose “Next”. Click “Swap next pair”. Use “Reset this step” to start again.
 
 **Ask**
 
-How many 4 by 4 blocks fit in an 8 by 8 square? What is drawn in each one?
+Which four pairs are outside the X?
 
 **Pause**
 
-Let students point to the X marks.
+Predict the landing spaces.
 
 **Say**
 
-A multiple-of-4 square is built from 4 by 4 blocks. Draw the same X in every block, then consistently choose inside-X or outside-X partners.
+Partners still lie opposite each other across the centre of the entire board. This time the X stays put.
 
 **Screen check**
 
-After switching to order 8, 12, or 16, every 4 by 4 block shows X. Higher orders show the active partner and the completed-pair count instead of a long pair list.
+Swap 2 and 15, 3 and 14, 5 and 12, 8 and 9.
 
-## Stop 10: Verify every kind of line
+## Stop 10: A different top row
 
 **Action**
 
-Select **Next**, then use **Check next line**.
+Choose “Next”. Read across the top row.
 
 **Ask**
 
-Do this row, this column, and both diagonals all equal 34?
+Does swapping the other half work?
 
 **Pause**
 
-Pause before each displayed sum.
+Add the new middle pair.
 
 **Say**
 
-Rows, columns, and diagonals all equal the magic sum. Remember the structure, not two disconnected answers: centre partners plus one choice, inside X or outside X.
+Now the inner tiles changed and the ends stayed. The original pairs had equal sums, so this works too.
 
 **Screen check**
 
-The matching row, column, or diagonal on the left square turns green, and its displayed sum equals the magic sum.
+1 + 15 + 14 + 4 = 34.
 
-## Stop 11: Partner swaps do not repeat numbers
+## Stop 11: A half-turn
 
 **Action**
 
-Select **Next**.
+Choose “Next”. Watch 1, then choose “Turn again”.
 
 **Ask**
 
-After 1 and 16 trade places, can any number be repeated or missing?
+How are the two arrangements related?
 
 **Pause**
 
-Listen for “they only change places.”
+Predict where 1 and 16 will land.
 
 **Say**
 
-1 and 16 are centre partners and total 17. Every pair only trades places, so no number is added, removed, or repeated.
+A half-turn trades every pair. It reverses past trades and swaps all the untouched pairs. That connects the two layouts.
 
 **Screen check**
 
-The 4 by 4 example highlights 1 and 16, alongside `1 ↔ 16` and `1 + 16 = 17`.
+Each turn alternates between the on-X and off-X arrangements.
 
-## Stop 12: Why this X?
+## Stop 12: Columns and diagonals
 
 **Action**
 
-Select **Next**.
+Choose “Next”. Trace the first column and both long diagonals.
 
 **Ask**
 
-Why cannot we draw any random X?
+Will these totals work too?
 
 **Pause**
 
-Have students choose a row or column and count inside-X and outside-X cells.
+Find the two ends and two inner tiles in a column block.
 
 **Say**
 
-In every 4 by 4 block, each row and column has exactly two X-cells and two outside-X cells. A larger square simply tiles this small structure.
+Four equally spaced numbers have equal outer and inner sums. Replacing either pair gives two partner totals. Diagonal partners stay on their original diagonal.
 
 **Screen check**
 
-The 4 by 4 example shows the pale dashed X and the two cell backgrounds.
+2 × 17 = 34. Each four-place stretch contributes two partner sums.
 
-## Stop 13: A row is filled up to the magic sum
+## Stop 13: Check every line
 
 **Action**
 
-Select **Next**.
+Choose “Next”. Use “Check next line” to visit every row, column and diagonal. Use “Show off X” and “Show on X” to compare both solutions.
 
 **Ask**
 
-How does the first row change from 10 to the magic sum, 34?
+Do the totals still agree in a different direction?
 
 **Pause**
 
-Ask students to find the 1 and 4 inside X on the first row.
+Ask for the next total before switching lines.
 
 **Say**
 
-Before swapping, `1 + 2 + 3 + 4 = 10`. The inside-X 1 and 4 trade for 16 and 13, giving `16 + 2 + 3 + 13 = 34`. Early rows receive larger partners and later rows receive smaller ones. Both diagonals lie on X, so swapping every partner on a diagonal also preserves the total.
+Each number occurs once. All 4 rows, 4 columns and both diagonals total 34. That makes this a valid magic square.
 
 **Screen check**
 
-The first row of the completed 4 by 4 square is green, with both before and after sums shown on the right.
+The green tiles match the addition shown. There are 10 lines here. For another size, count all rows and columns plus two diagonals.

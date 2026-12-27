@@ -1,101 +1,53 @@
 <!doctype html>
 <html lang="zh-CN">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#f4eedf" />
-    <title>数字换卡破案 - Math Motion Lab</title>
-    <link rel="stylesheet" href="styles.css?v=20260716-1" />
-  </head>
-  <body class="nc-body">
-    <a class="nc-skip-link" href="#lesson-stage" data-copy="skipStage">跳到讲题舞台</a>
-    <main class="nc-classroom" data-number-card-app>
-      <header class="nc-appbar">
-        <div class="nc-title-group">
-          <a class="nc-icon-button nc-back-link" href="../../index.html" data-action="back" aria-label="返回课程目录">←</a>
-          <div>
-            <p class="nc-eyebrow" data-copy="labName">小学数学互动课堂</p>
-            <h1 data-copy="title">数字换卡破案</h1>
-          </div>
-        </div>
-        <div class="nc-toolbar">
-          <button class="nc-toolbar-button" type="button" data-action="edit">
-            <span aria-hidden="true">✎</span>
-            <span data-copy="edit">编辑题目</span>
-          </button>
-          <button class="nc-toolbar-button" type="button" data-action="fullscreen">
-            <span aria-hidden="true">⛶</span>
-            <span data-copy="fullscreen">全屏讲解</span>
-          </button>
-          <button class="nc-toolbar-button nc-language-button" type="button" data-language-toggle>EN</button>
-        </div>
-      </header>
-
-      <section class="nc-problem-strip" aria-label="当前题目">
-        <span class="nc-fact is-quotient"><span data-copy="quotient">商</span> <strong data-quotient-summary>17</strong></span>
-        <span class="nc-fact is-remainder"><span data-copy="remainder">余数</span> <strong data-remainder-summary>6</strong></span>
-        <span class="nc-fact is-total"><span data-copy="fourNumberSum">四数和</span> <strong data-total-summary>479</strong></span>
-        <strong class="nc-problem-question" data-copy="problemQuestion">求被除数和除数</strong>
-      </section>
-
-      <nav class="nc-progress" aria-label="讲解进度" data-progress></nav>
-
-      <section class="nc-workspace">
-        <section id="lesson-stage" class="nc-stage" data-stage aria-live="polite"></section>
-        <aside class="nc-board" data-board aria-live="polite"></aside>
-      </section>
-
-      <footer class="nc-console">
-        <button class="nc-nav-button" type="button" data-action="prev">← <span data-copy="prev">上一页</span></button>
-        <span class="nc-page-count" data-page-count>第 1 页 / 共 9 页</span>
-        <button class="nc-nav-button is-primary" type="button" data-action="next"><span data-next-label>下一页</span> →</button>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>数字换卡破案 - Math Motion Lab</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../../assets/transfer-class.css?v=20261227">
+  <link rel="stylesheet" href="styles.css?v=20261227">
+</head>
+<body>
+  <a class="skip" href="#lesson-stage"></a>
+  <main>
+    <header>
+      <a href="../../index.html" data-action="back">←</a>
+      <h1>数字换卡破案</h1>
+      <span id="topic"></span>
+      <button data-action="edit"></button>
+      <button data-language-toggle>EN</button>
+      <button data-action="fullscreen"></button>
+    </header>
+    <section id="lesson-stage" data-stage tabindex="0" aria-labelledby="question">
+      <h2 id="question"></h2>
+      <svg viewBox="0 0 1200 360" role="img"></svg>
+      <div id="proof" aria-live="polite">
+        <p id="equation"></p>
+        <p id="hint"></p>
+      </div>
+    </section>
+    <nav>
+      <button data-action="prev"></button>
+      <div class="meter"><span id="count"></span><progress></progress></div>
+      <button class="primary" data-action="next"></button>
+    </nav>
+  </main>
+  <dialog aria-labelledby="edit-title">
+    <form>
+      <h2 id="edit-title"></h2>
+      <div id="fields"></div>
+      <p id="message" aria-live="polite"></p>
+      <footer>
+        <button type="button" data-action="cancel-settings"></button>
+        <button class="primary" data-action="apply-settings"></button>
       </footer>
-
-      <dialog class="nc-settings-dialog" data-settings-dialog>
-        <form class="nc-settings-form" method="dialog" novalidate>
-          <header class="nc-dialog-head">
-            <div>
-              <p class="nc-eyebrow" data-copy="parameters">题目参数</p>
-              <h2 data-copy="settingsTitle">编辑数字换卡题</h2>
-              <p data-copy="settingsLead">应用后会检查是否能得到符合余数规则的整数答案，并从第1页重新讲解。</p>
-            </div>
-            <button class="nc-icon-button" type="button" data-action="close-settings" aria-label="关闭">×</button>
-          </header>
-
-          <label class="nc-field">
-            <span data-copy="quotientLabel">商</span>
-            <input name="quotient" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" value="17" data-setting="quotient" />
-          </label>
-          <label class="nc-field">
-            <span data-copy="remainderLabel">余数</span>
-            <input name="remainder" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" value="6" data-setting="remainder" />
-          </label>
-          <label class="nc-field">
-            <span data-copy="totalLabel">被除数、除数、商和余数的和</span>
-            <input name="totalSum" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" value="479" data-setting="totalSum" />
-          </label>
-
-          <section class="nc-validity-note">
-            <strong data-copy="validityTitle">有效题目需要满足</strong>
-            <ul>
-              <li data-copy="validityWhole">商和总和是正整数，余数是0或正整数</li>
-              <li data-copy="validityDivisor">换卡后能平均分成整数个相同的除数</li>
-              <li data-copy="validityRemainder">余数必须小于算出的除数</li>
-            </ul>
-          </section>
-
-          <p class="nc-dialog-error" data-settings-error role="alert" hidden></p>
-          <div class="nc-dialog-actions">
-            <button class="nc-dialog-button" type="button" data-action="cancel-settings" data-copy="cancel">取消</button>
-            <button class="nc-dialog-button is-primary" type="button" data-action="apply-settings" data-copy="apply">应用并重新讲解</button>
-          </div>
-        </form>
-      </dialog>
-    </main>
-
-    <script src="../../assets/lab-data.js?v=20260716-1"></script>
-    <script src="../../assets/lab-models.js?v=20260716-1"></script>
-    <script src="../../assets/lab-core.js"></script>
-    <script src="lesson.js?v=20260716-3"></script>
-  </body>
+    </form>
+  </dialog>
+  <script src="../../assets/lab-data.js?v=20261227"></script>
+  <script src="../../assets/lab-models.js?v=20261227"></script>
+  <script src="../../assets/lab-core.js?v=20261227"></script>
+  <script src="../../assets/transfer-class.js?v=20261227"></script>
+  <script src="lesson.js?v=20261227"></script>
+</body>
 </html>

@@ -11,19 +11,23 @@ The project is meant to stay simple and easy to inspect. It can run directly fro
 - Desktop-first experience for parent- or teacher-led explanation.
 - New or redesigned lessons use one readable lesson folder containing the page, print scripts, and lesson-only assets.
 - Shared lab layout, language switching, math models, and visual style are reused across lessons.
-- The first version covers geometry and quantity models.
-- Future expansion can include triangles, division, fractions, decimals, word problems, and probability.
+- The [catalog](index.html) has 20 illustrated entries covering geometry, equal sharing and fractions, word problems, number patterns, a drawing canvas and a separate exploration of pi.
+- The teacher advances one action at a time with the stage, navigation buttons or arrow keys. Use the on-stage controls for a single demonstration or move. Printable Chinese and English teaching notes are stored in the lesson folder.
 
 ## Preview Instructions
 
 Open these files directly in a browser:
 
 - `index.html`
-- `lessons/parallel-lines.html`
-- `lessons/squares-rectangle.html`
-- `lessons/division-fractions.html`
+- [Parallel and intersecting lines](lessons/平行线与相交线/index.html)
+- [Two squares make a rectangle](lessons/两个正方形合成长方形/index.html)
+- [Equal sharing and fractions](lessons/平均分与分数/index.html)
+- [A rectangle becomes a square](lessons/长方形连续变成正方形/index.html)
+- `lessons/鸡兔同笼-牧场版/index.html` (12 teacher-paced steps, editable head and leg counts, Chinese and English)
 - `lessons/租车怎样最省钱/index.html`
 - `lessons/周长不变形状变/index.html`
+
+The catalog and [course manager](courses.html) show one version per lesson. On GitHub Pages, earlier chicken-and-rabbit and rectangle links open the current lessons.
 
 No build step is required for the current static version.
 
@@ -33,6 +37,7 @@ Run the model tests with Node:
 
 ```bash
 node tests/model-tests.js
+node tests/even-magic-model-tests.js
 node tests/perimeter-ui-tests.js
 ```
 
@@ -40,8 +45,11 @@ Expected output:
 
 ```text
 model tests passed
+Even magic-square model checks passed.
 perimeter UI tests passed
 ```
+
+Run `node tests/scene-lessons-browser.cjs` with Playwright and a local Chromium browser. It starts a loopback server and compares the 16 scene lessons against both sets of printed notes, checking the default steps and navigation at 1366×768 and 1440×900. Set `MATH_BROWSER_PATH` to select a browser executable.
 
 ## Current File Structure
 
@@ -50,17 +58,23 @@ index.html
 courses.html
 assets/
   styles.css
+  catalog-art.js
   catalog-preferences.js
   course-manager.css
   course-manager.js
   lab-data.js
   lab-core.js
   lab-models.js
+  math-desk.js / .css
+  transfer-class.js / .css
+  applied-scene.js / .css
+  number-workshop.js / .css
 lessons/
   README.md
-  parallel-lines.html
-  squares-rectangle.html
-  division-fractions.html
+  平行线与相交线/
+  两个正方形合成长方形/
+  平均分与分数/
+  长方形连续变成正方形/
   租车怎样最省钱/
     index.html
     styles.css
@@ -75,6 +89,8 @@ lessons/
     speaker-script.en-US.md
 tests/
   model-tests.js
+  even-magic-model-tests.js
+  scene-lessons-browser.cjs
   perimeter-ui-tests.js
 docs/
   superpowers/
@@ -88,9 +104,7 @@ README.md
 
 ## Extension Guidance
 
-Before adding a new lesson, read `docs/teaching-flow-design-guidelines.md`.
-For new word-problem or teaching-flow pages, design the walkthrough first and wait for user confirmation before writing code.
-Use the per-lesson folder structure in `lessons/README.md`. Keep the Chinese and English printable speaker scripts synchronized with the page whenever the lesson flow, controls, calculations, or answer changes.
+Start with the [bilingual lesson skill](.agents/skills/build-bilingual-math-lesson/SKILL.md) for the scene design, teaching sequence, printable scripts and acceptance checks. [A Train Crossing a Bridge](lessons/火车过桥/index.html) demonstrates continuous motion and measurement.
 
 When adding a new lesson, choose an existing engine first:
 

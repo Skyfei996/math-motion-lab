@@ -1,227 +1,271 @@
-# Odd Magic Squares: Staircase Method — Speaker Script
+# Odd magic squares · Staircase method · Teacher notes
 
-- Grade: Grades 5–6
-- Lesson path: `lessons/奇数阶幻方阶梯法/index.html`
-- Suggested duration: 18–22 minutes
-- Default parameters: 3 × 3; switchable to 5 × 5, 7 × 7, 9 × 9, 11 × 11, 13 × 13, 15 × 15, or 17 × 17
-- Teacher cue: Use **Next** or the right arrow to advance. At Stop 4, use **Place the next number** once per move. At Stop 5, use **Check the next line** to rotate through checks.
+Grades 5–6, 18～25 minutes. Open `lessons/奇数阶幻方阶梯法/index.html`.
 
-## Stop 1: Read the problem
+Read the question aloud and pause before revealing the new evidence. Use **Next** or → to advance and **Previous** or ← to revisit a step. Only read the branch matching your settings.
 
-**Action**
+Start with order 3. Use “Choose order” and “Apply” to restart with another board. For orders 3, 5, 7, 9, 11, 13, 15 and 17, the targets are 15, 65, 175, 369, 671, 1105, 1695 and 2465. Each label total is respectively 3, 10, 21, 36, 55, 78, 105 or 136. On large boards, demonstrate one group and choose “Next” to show the full board. Stops 9–11 check the chosen order, without claiming a proof for every order.
 
-Open the lesson and remain on page 1.
-
-**Ask**
-
-What numbers are given, and what must be made equal?
-
-**Pause**
-
-Let students restate the task in their own words.
-
-**Say**
-
-We will place the numbers 1 through 9 into a 3 by 3 square. Every row, every column, and both diagonals must have the same sum. First, understand the task; we are not using the method yet.
-
-**Screen check**
-
-The empty 3 × 3 square and the complete problem are visible. No completed answer is shown.
-
-## Stop 2: Find the magic sum
+## Stop 1: Read the task
 
 **Action**
 
-Select **Next**.
+Open the empty board and point out both diagonals.
 
 **Ask**
 
-What is the total of 1 through 9? If three rows have equal totals, what should each row total?
+Which numbers do we need, and what must match?
 
 **Pause**
 
-Wait for 45 and then 15.
+Have a student trace both diagonals and restate the task.
 
 **Say**
 
-The total is 45. If the three row totals are equal, each must be 15. We call 15 the magic sum. For an n by n square, the magic sum is n times n squared plus 1, divided by 2.
+Use each number from 1 to 9 once, one per square. Every row, column and both diagonals must add to the same amount.
 
 **Screen check**
 
-`1 + 2 + … + 9 = 45` and `45 ÷ 3 = 15` are visible.
+The 3 × 3 board is empty.
 
-## Stop 3: Learn the three rules
+## Stop 2: Find the target
 
 **Action**
 
-Select **Next**.
+Choose “Next”. Point to the top row, then the whole board.
 
 **Ask**
 
-After placing a number, which direction does the next number try first?
+How much of the total belongs in one row?
 
 **Pause**
 
-Invite students to read the three rules.
+Wait for the class to choose a divisor.
 
 **Say**
 
-Put 1 in the middle of the top row. Each next number moves one square up-right, wrapping around an edge. If the target square is already filled, move down one square from the current number instead.
+Together the numbers make 45. Share that equally among 3 rows. We call the result, 15, the magic sum.
 
 **Screen check**
 
-The number 1 and all three rules are visible.
+45 ÷ 3 = 15.
 
-## Stop 4: Climb the staircase one number at a time
+## Stop 3: First tile
 
 **Action**
 
-Select **Place the next number** repeatedly. Use **Restart at 1** if needed. Ask students to follow the arrow drawn directly on the square before each move.
+Choose “Next”. Point to the middle of the top row.
 
 **Ask**
 
-Do we move up-right this time, wrap around an edge, or move down because the target is filled?
+Where shall we put 1?
 
 **Pause**
 
-Pause at each wraparound and each occupied-square move.
+Ask a student to find the middle.
 
 **Say**
 
-Do not memorize the finished square. Follow one consistent rule. A blue solid arrow means the up-right square is open; a gold dashed arrow always climbs at a 45-degree up-right angle before wrapping around an edge; a red arrow means the target square is filled, so move down from the current number. The top-right corner has a special case: first wrap over the top-right corner to the bottom-left square; only if that returned square is filled do we move down from the current number. After 3 is placed, the up-right target is already 1, so 4 moves down from 3.
+Put 1 at the top centre. Imagine stepping up and right. There is no row above us.
 
 **Screen check**
 
-Each press adds one number only. The newest number is blue, and the relevant blue, gold, or red path arrow appears directly on the square. After 9 the square is full.
+Only 1 is on the board, with equal space on both sides.
 
-## Stop 5: Check every kind of line
+## Stop 4: Wrap around
 
 **Action**
 
-Select **Next**, then select **Check the next line** repeatedly.
+Choose “Next”. Trace the arrow from the top to the bottom.
 
 **Ask**
 
-What does this highlighted line total? Will the next line also total 15?
+Where does 2 land after we leave the top?
 
 **Pause**
 
-Let students add each highlighted line before reading the equation.
+Have a student point to a space in the bottom row.
 
 **Say**
 
-We check more than one row. We check every row, every column, the main diagonal, and the other diagonal. They all total 15, so the square meets the requirement.
+Move right one and wrap from the top to the bottom. If you go past the right edge, come back on the left.
 
 **Screen check**
 
-The selected line is green and its equation ends with `= 15`.
+Tile 2 is in row 3, column 3. At every size it is one place right of centre on the bottom row.
 
-## Stop 6: Why does the path change track after each group?
+## Stop 5: The occupied space
 
 **Action**
 
-Select **Next** and first look only at the two number strips on the left.
+Choose “Next”. Point to the last tile of the first group.
 
 **Ask**
 
-After 1, 2, and 3, why does 4 move down from 3 instead of continuing up-right?
+Can we place 4 on 1?
 
 **Pause**
 
-Let students point out that the up-right target returns to 1, which is already filled.
+Wait for a student to name the rule this would break.
 
 **Say**
 
-Split consecutive numbers into groups of three: 1, 2, 3 are Group 0, and 4, 5, 6 are Group 1. Within a group, the path always moves up-right. After 3, 6, 9, and so on, the up-right target meets an earlier number, so the rule drops one square from the current number and starts the next group. The downward move is therefore a regular track change, not an emergency turn. In a 5-, 7-, 9-, 11-, 13-, or 17-order square, it likewise changes track after every n numbers.
+One more diagonal step after a full group takes us back to its start. The 1 must stay.
 
 **Screen check**
 
-A red note between the number strips says that a filled target starts a new track below.
+Tile 3 is at the left of row 2. Tile 1 is marked in red. On larger boards, the first group ends at the order number.
 
-## Stop 7: See why rows balance first
+## Stop 6: A new group
 
 **Action**
 
-Select **Next**. Use **Check another of this kind** to inspect every row.
+Choose “Next”. Follow the downward arrow.
 
 **Ask**
 
-What are the group-label total and the within-group-position total in this row? What is the original-number total after rebuilding it?
+Where do we start the downward step?
 
 **Pause**
 
-Let students read the cell labels first, then the three equations.
+Ask students to point to the last tile.
 
 **Say**
 
-Every number can be written as 3 times its group label, plus its within-group position, plus 1. For example, 8 has group label 2 and position 1, so 8 equals 3 times 2, plus 1, plus 1. In every row, the group labels total 3 and the position labels total 3. Therefore the original-number total is 3 times 3, plus 3, plus 3: 15. Label order changes in another row, but these two totals do not.
+Go back to 3, then step down once to place 4. A blocked move always sends us down from the current tile.
 
 **Screen check**
 
-One row is highlighted; the right side shows the group total, the position total, and the original-number total together.
+Tile 4 is directly below 3. At another size use the next number after the first group.
 
-## Stop 8: See why columns balance too
+## Stop 7: Build the staircase
 
 **Action**
 
-Select **Next**. Use **Check another of this kind** to inspect every column.
+Choose “Next”. From the empty board use “Place next tile” once per tile. “Reset this step” clears the practice board.
 
 **Ask**
 
-Column labels are ordered differently from row labels. Will their two totals still be 3?
+Where should the next tile go?
 
 **Pause**
 
-Ask for a prediction, then verify it with the equations on screen.
+Pause for a prediction before each click.
 
 **Say**
 
-Yes. Up-right moves carry numbers into the next column, and an edge wraparound continues the same motion from the other side. That gives every column a group-label total of 3 and a position total of 3. The columns do not look identical; their two label totals are what stay balanced.
+Start at the top centre. Step up and right, wrapping at edges. When blocked, step down from the previous tile.
 
 **Screen check**
 
-One column is highlighted. Each column can be checked and shows both label totals and the original-number total.
+The count runs from 0 / 9 to 9 / 9. The total is the side length times itself.
 
-## Stop 9: Finish with the two diagonals
+## Stop 8: Give tiles labels
 
 **Action**
 
-Select **Next**. Use **Check another of this kind** to view both diagonals.
+Choose “Next”. Point to 5 and its neighbours in the sequence, 4 and 6.
 
 **Ask**
 
-Some labels repeat on a diagonal. Why can its numbers still total 15?
+How many full groups and extra steps precede 5?
 
 **Pause**
 
-Let students compare the labels and equations on both diagonals.
+Start counting groups and steps at zero.
 
 **Say**
 
-This is the easy point to misread: labels do not need to all be different on a line. A diagonal can have two equal group labels. What matters is that the group-label sum and the within-group-position sum are both still 3. Once those two totals are fixed, the original-number total is fixed too.
+We take three numbers per group. One complete group and one more step from 4 give us 5. Remember the starting 1.
 
 **Screen check**
 
-The two diagonals highlight in turn; the right side notes that repeated labels are allowed and totals are what matter.
+5 = 3 × 1 + 1 + 1. Use the second tile of the second group at other orders. The group size is the order.
 
-## Stop 10: Combine the observations into the reason
+## Stop 9: Row totals
 
 **Action**
 
-Select **Next**.
+Choose “Next”. Use “Try another line” for each row.
 
 **Ask**
 
-How can we connect “climbing the staircase” to “equal row, column, and diagonal sums” in one complete reason?
+What does each set of labels add to?
 
 **Pause**
 
-Ask students to restate: up-right within groups, down to change tracks between groups, and fixed totals for both labels.
+Ask for the two labels of 8, 1 and 6.
 
 **Say**
 
-The staircase changes track regularly after each group of n numbers. We checked rows, columns, and diagonals separately: both their group-label totals and position-label totals are n times n minus 1, divided by 2. Since every number equals n times its group label, plus its position, plus 1, every line totals n times n times n minus 1 divided by 2, plus n times n minus 1 divided by 2, plus n. That simplifies to n times n squared plus 1, divided by 2. So equal row, column, and diagonal sums are built into the method, not a coincidence.
+The group numbers are 2, 0, 1 and the offsets are 1, 0, 2. Both sets add to 3. We also add back the starting 1 for every tile.
 
 **Screen check**
 
-The completed square shows G and P labels, and the final formula equals this square's magic sum.
+3 × 3 + 3 + 3 = 15.
+
+## Stop 10: Column totals
+
+**Action**
+
+Choose “Next”. Use “Try another line” to visit the columns.
+
+**Ask**
+
+What changes when we read downwards?
+
+**Pause**
+
+Check the first column first.
+
+**Say**
+
+Our first column has 8, 3 and 4. Both label totals are 3, so we get 15 again. Check the other columns.
+
+**Screen check**
+
+The highlighted column matches the group and offset additions.
+
+## Stop 11: Repeated labels
+
+**Action**
+
+Choose “Next”. Switch diagonals with “Try another line”.
+
+**Ask**
+
+Can labels repeat and still work?
+
+**Pause**
+
+Look at the offsets for 8, 5 and 2.
+
+**Say**
+
+All three offsets are 1. Together they still make 3. The totals are what count.
+
+**Screen check**
+
+The two diagonals are 8, 5, 2 and 6, 5, 4. Both total 15.
+
+## Stop 12: Check every line
+
+**Action**
+
+Choose “Next”. Use “Check next line” to visit every row, column and diagonal.
+
+**Ask**
+
+Do the totals still agree in a different direction?
+
+**Pause**
+
+Ask for the next total before switching lines.
+
+**Say**
+
+Each number occurs once. All 3 rows, 3 columns and both diagonals total 15. That makes this a valid magic square.
+
+**Screen check**
+
+The green tiles match the addition shown. There are 8 lines here. For another size, count all rows and columns plus two diagonals.

@@ -1,365 +1,322 @@
-# 6-, 10-, 14-, and 18-Order Magic Squares: Four-Block Method
+# Magic squares · Four-block method · Teacher notes
 
-- Grade: Grades 5–6
-- Lesson path: `lessons/4k加2阶幻方四块拼接法/index.html`
-- Suggested duration: 30–40 minutes
-- Default parameter: `6 × 6`; switchable to `10 × 10`, `14 × 14`, and `18 × 18`
-- Teacher cue: On action stops, ask and pause before selecting the button. Read only the branch for the current order.
+Grades 5–6, 26～35 minutes. Open `lessons/4k加2阶幻方四块拼接法/index.html`.
 
-## Parameter reference
+Read the question aloud and pause before revealing the new evidence. Use **Next** or → to advance and **Previous** or ← to revisit a step. Only read the branch matching your settings.
 
-| Order | Mini square | Total | Magic sum | A / B / C / D ranges | Upper / lower row | Left / right swaps |
-|---|---:|---:|---:|---|---:|---:|
-| 6 | 3 × 3 | 666 | 111 | 1–9 / 19–27 / 28–36 / 10–18 | 84 / 138 | 1 / 0 |
-| 10 | 5 × 5 | 5050 | 505 | 1–25 / 51–75 / 76–100 / 26–50 | 380 / 630 | 2 / 1 |
-| 14 | 7 × 7 | 19306 | 1379 | 1–49 / 99–147 / 148–196 / 50–98 | 1036 / 1722 | 3 / 2 |
-| 18 | 9 × 9 | 52650 | 2925 | 1–81 / 163–243 / 244–324 / 82–162 | 2196 / 3654 | 4 / 3 |
+Start with order 6. Use “Choose order” and “Apply” to restart. Finish the local actions at stops 4, 5, 11 and 12 to unlock “Next”. Read only the matching row below.
+
+|Order|Mini side|Target|Original upper/lower sums|Left gain/right loss|Left/right counts|Middle left columns|
+|---|---|---|---|---|---|---|
+|6|3|111|84, 138|27, 9|1, 0|2|
+|10|5|505|380, 630|75, 25|2, 1|2–3|
+|14|7|1379|1036, 1722|147, 49|3, 2|2–4|
+|18|9|2925|2196, 3654|243, 81|4, 3|2–5|
 
 ## Stop 1: Read the task
 
 **Action**
 
-Open the lesson. To change the order, select **Choose order**, then **Apply**. The lesson returns to Stop 1.
+Open the empty board and point out both diagonals.
 
 **Ask**
 
-Which numbers go into what size square? Which lines must have equal totals?
+Which numbers do we need, and what must match?
 
 **Pause**
 
-Let students restate the complete task.
+Have a student trace both diagonals and restate the task.
 
 **Say**
 
-For the selected order, place 1 through 36, 100, 196, or 324 into a 6 by 6, 10 by 10, 14 by 14, or 18 by 18 square. Every row, column, and both diagonals must have the same total. For now, read only the task. Do not reveal the blocks or answer.
+Use each number from 1 to 36 once, one per square. Every row, column and both diagonals must add to the same amount.
 
 **Screen check**
 
-The stage contains the full problem and an empty square. No numbers, dividers, or A/B/C/D labels are visible.
+The 6 × 6 board is empty.
 
-## Stop 2: Find the magic sum
+## Stop 2: Find the target
 
 **Action**
 
-Select **Next**.
+Choose “Next”. Point to the top row, then the whole board.
 
 **Ask**
 
-If the total of all numbers is shared equally among the rows, what must one row total?
+How much of the total belongs in one row?
 
 **Pause**
 
-Wait for “find the total, then divide by the number of rows.”
+Wait for the class to choose a divisor.
 
 **Say**
 
-- Order 6: The total from 1 through 36 is 666, and `666 ÷ 6 = 111`.
-- Order 10: The total from 1 through 100 is 5050, and `5050 ÷ 10 = 505`.
-- Order 14: The total from 1 through 196 is 19306, and `19306 ÷ 14 = 1379`.
-- Order 18: The total from 1 through 324 is 52650, and `52650 ÷ 18 = 2925`.
-
-Read only the matching line. The quotient is the magic sum.
+Together the numbers make 666. Share that equally among 6 rows. We call the result, 111, the magic sum.
 
 **Screen check**
 
-The number total appears before “total divided by order equals magic sum.”
+666 ÷ 6 = 111.
 
-## Stop 3: Divide the large square into four blocks
+## Stop 3: Four blocks
 
 **Action**
 
-Select **Next**.
+Choose “Next”. Follow the two dividing lines.
 
 **Ask**
 
-What is half the current side length? Is it odd or even?
+How big is one small square?
 
 **Pause**
 
-Wait for 3, 5, 7, or 9 and the word “odd.”
+Count the spaces in the top left block.
 
 **Say**
 
-- Order 6: `6 = 2 × 3`.
-- Order 10: `10 = 2 × 5`.
-- Order 14: `14 = 2 × 7`.
-- Order 18: `18 = 2 × 9`.
-
-Half the side length is odd. We can build a mini odd-order magic square in block A, then carry its arrangement into blocks B, C, and D.
+Halve 6 to make a square three places wide and three high. That lets us start with an odd magic square.
 
 **Screen check**
 
-The empty board gains its divider and A/B/C/D labels without changing size.
+A and B are on top, C and D below.
 
-## Stop 4: Build the mini odd square in block A
+## Stop 4: Build A
 
 **Action**
 
-Select **Place next group** repeatedly: 3 times for order 6, 5 times for order 10, 7 times for order 14, or 9 times for order 18.
+Choose “Next”. Click “Place next group” three times, pausing between clicks.
 
 **Ask**
 
-Why does each group of consecutive numbers follow the same up-right staircase?
+Where does the next group start?
 
 **Pause**
 
-After the first group appears, pause and recall the odd-order staircase method.
+Find the top centre first.
 
 **Say**
 
-This lesson reuses the odd-order rule without dropping in the finished square all at once. Each click places one group whose size equals the mini-square side length. Numbers move up-right within a group and change track when the target is occupied. Block A finishes as a mini magic square.
+Step up and right from the top centre. Wrap around the edges. If a space is taken, step down from the current tile.
 
 **Screen check**
 
-Only one new group appears per click; existing numbers do not flash. The mini-square magic sum appears when A is complete.
+Three groups fill nine places. The mini target is 15. For larger orders, the mini side gives both group length and count.
 
-## Stop 5: Assemble four matching blocks
+## Stop 5: Add B, C and D
 
 **Action**
 
-Select **Add next block** three times to add B, C, and D.
+Choose “Next”. Use “Add next block” three times, naming the new range before each click.
 
 **Ask**
 
-What stays the same in all four blocks? What changes?
+How can we avoid repeats?
 
 **Pause**
 
-After each block appears, ask students to match one position with block A.
+Predict the three copies of 8.
 
 **Say**
 
-Every block keeps the same arrangement. Only its number range changes. Read the A/B/C/D ranges for the current order from the parameter table. The assembled square is not finished: its first row totals 84, 380, 1036, or 2196 instead of 111, 505, 1379, or 2925.
+Copy the positions in A. Add 18 in B, 27 in C and 9 in D. These are separate number ranges.
 
 **Screen check**
 
-Blocks B, C, and D appear one at a time. The final board shows that its first row is not yet the magic sum.
+The matching tiles read 8, 26, 35, 17. For other sizes, add two, three and one times the mini area.
 
-## Stop 6: Notice what already balances
+## Stop 6: Check a column
 
 **Action**
 
-Select **Next**.
+Choose “Next”. Point to the first column.
 
 **Ask**
 
-Why do columns already reach the magic sum while upper and lower rows are too small and too large?
+Do we have the right total vertically?
 
 **Pause**
 
-Compare the highlighted upper-lower row pair, then inspect one column.
+Combine the upper and lower halves.
 
 **Say**
 
-- Order 6: Upper rows total 84, lower rows 138, and the target is 111.
-- Order 10: Upper rows total 380, lower rows 630, and the target is 505.
-- Order 14: Upper rows total 1036, lower rows 1722, and the target is 1379.
-- Order 18: Upper rows total 2196, lower rows 3654, and the target is 2925.
-
-Swapping two numbers vertically changes their positions but not the total of their column. We can therefore repair row pairs without damaging columns.
+Zero plus 27 on the left matches 18 plus 9 on the right. Every mini column already had the same total, so the full columns match too.
 
 **Screen check**
 
-One upper-lower row pair is outlined in gold. The evidence area shows the upper total, target, and lower total.
+The first column totals 111. Compare the four offsets for another size.
 
-## Stop 7: Derive the swap widths from the row deficit
+## Stop 7: Row imbalance
 
 **Action**
 
-Select **Next**.
+Choose “Next”. Point to the two coloured rows.
 
 **Ask**
 
-How much does one left swap add? How much does one right swap remove? Which combination reaches the target?
+Are we finished?
 
 **Pause**
 
-Let students calculate the first change before revealing the whole expression.
+Find which row is short and which has too much.
 
 **Say**
 
-- Order 6: `84 + 27 = 111`, so swap 1 left cell and 0 right cells.
-- Order 10: `380 + 75 + 75 − 25 = 505`, so swap 2 left cells and 1 right cell.
-- Order 14: `1036 + 147 + 147 + 147 − 49 − 49 = 1379`, so swap 3 left cells and 2 right cells.
-- Order 18: `2196 + 243 + 243 + 243 + 243 − 81 − 81 − 81 = 2925`, so swap 4 left cells and 3 right cells.
-
-These widths are not facts to memorize. They come directly from the amount missing in an upper row.
+Row 1 has 84 and row 4 has 138. One needs 27 and the other can spare 27. Trades within a column keep its total safe.
 
 **Screen check**
 
-The current order’s complete adjustment expression and left/right swap counts are visible.
+84 < 111 < 138. Use the table for other sizes.
 
-## Stop 8: Compare the shared pattern
+## Stop 8: Fixed changes
 
 **Action**
 
-Select **Next**.
+Choose “Next”. Point out the marked pair on each side.
 
 **Ask**
 
-As the mini square grows from order 3 to 5 to 7 to 9, what happens to the left and right swap counts?
+What would one swap on each side do?
 
 **Pause**
 
-Ask students to read `1/0 → 2/1 → 3/2 → 4/3`.
+Predict whether the upper row gains or loses.
 
 **Say**
 
-Whenever the mini-square side grows by 2, both swap counts grow by 1. The right side always uses one fewer position than the left. This is one shared pattern, not four unrelated recipes.
+Exchanging A with C adds 27. Exchanging B with D removes 9. The original matching numbers cancel, so the change on each side stays fixed.
 
 **Screen check**
 
-Orders 6, 10, 14, and 18 are compared in one compact list. The current order is highlighted.
+35 − 8 = 27 and 15 − 24 = −9.
 
-## Stop 9: Swap ordinary row pairs
+## Stop 9: Count swaps
 
 **Action**
 
-Select **Swap next row pair** repeatedly: 2 times for order 6, 4 times for order 10, 6 times for order 14, or 8 times for order 18.
+Choose “Next”. Read the two calculations.
 
 **Ask**
 
-Which two rows are active now? In what direction will their selected numbers move?
+How can we gain exactly 27?
 
 **Pause**
 
-Before each click, let students point to the selected cells. Read the new row totals only after the movement finishes.
+Try one swap on the left first.
 
 **Say**
 
-Each click handles one upper-lower row pair. The two numbers in each selected column travel from each other’s positions. Unchanged numbers stay still. The column totals remain fixed while both active rows reach the magic sum.
+One left swap is enough at order 6. For a larger board add equal numbers of left and right trades until the shortfall is filled.
 
 **Screen check**
 
-Only the current row pair is highlighted and moves. The evidence area shows a completed-row count instead of a long swap list.
+27 × 1 − 9 × 0 = 27. The other shortfalls are 125, 343 and 729.
 
-## Stop 10: Handle the special middle row pair
+## Stop 10: Compare orders
 
 **Action**
 
-Inspect the highlighted positions, then select **Swap the middle row pair**.
+Choose “Next”. Read the two counts from top to bottom.
 
 **Ask**
 
-Why does this pair keep the first left cell and swap the mini-square centre instead?
+What happens when the small side grows by two?
 
 **Pause**
 
-Ask students to identify “keep the first cell” and “swap the centre cell.”
+Predict the next pair of counts.
 
 **Say**
 
-The middle rows do not make an ordinary swap and then undo it. They use one complete special rule from the start: keep the first left cell, swap the mini-square centre instead, and use the usual right-side positions. This balances the middle rows and aligns both diagonals.
-
-The active rows are 2 and 5 at order 6, 3 and 8 at order 10, 4 and 11 at order 14, and 5 and 14 at order 18.
+Start at one on the left and zero on the right. Each increase of two adds one swap on each side.
 
 **Screen check**
 
-The selected numbers move vertically to each other. The page reports that the middle rows are in place but saves the full conclusion for the next stop.
+The pairs are 1 and 0, 2 and 1, 3 and 2, 4 and 3.
 
-## Stop 11: Explain the fixed change from each swap
+## Stop 11: Ordinary pairs
 
 **Action**
 
-Select **Next**. The board rewinds to the four assembled blocks and highlights one matching A/C pair and one matching B/D pair.
+Choose “Next”. Use “Swap next row pair” once per pair.
 
 **Ask**
 
-Why does every left swap add the same amount? Why does every right swap remove the same amount?
+Which places should move at the two ends?
 
 **Pause**
 
-Have students read the two actual number pairs and subtract before giving the general rule.
+Point to the upper and lower spaces in each column.
 
 **Say**
 
-Let each mini square contain `q` cells. All four blocks use the same base arrangement, so matching positions differ only by whole number-range offsets. A to C spans three ranges, so one left swap always adds `3q` to the upper row. Replacing B with D moves back one range, so one right swap always removes `q`.
-
-- Order 6: `q = 9`; left `+27`, right `−9`.
-- Order 10: `q = 25`; left `+75`, right `−25`.
-- Order 14: `q = 49`; left `+147`, right `−49`.
-- Order 18: `q = 81`; left `+243`, right `−81`.
-
-The change therefore depends on whether a cell is in the left or right half, not on its particular value.
+Make vertical swaps. Use the same counts for every ordinary pair, saving the middle pair for later.
 
 **Screen check**
 
-Blue marks one A/C pair and gold marks one B/D pair. Their actual values and fixed changes appear beside the board.
+Rows 1 and 4, then 3 and 6. The four orders have 2, 4, 6 or 8 ordinary pairs.
 
-## Stop 12: Derive the number of swapped columns from the row deficit
+## Stop 12: Middle rows
 
 **Action**
 
-Select **Next**.
+Choose “Next”. Wait for predictions, then click “Swap middle rows”.
 
 **Ask**
 
-How far is the upper row below the magic sum? Which combination of left additions and right reductions fills that deficit exactly?
+Should we still start at the outermost tile?
 
 **Pause**
 
-Ask students to match the deficit with the blue and gold one-swap changes in one equation.
+Find the two centres touched by the diagonals.
 
 **Say**
 
-- Order 6: `111 − 84 = 27`, and `27 × 1 − 9 × 0 = 27`.
-- Order 10: `505 − 380 = 125`, and `75 × 2 − 25 × 1 = 125`.
-- Order 14: `1379 − 1036 = 343`, and `147 × 3 − 49 × 2 = 343`.
-- Order 18: `2925 − 2196 = 729`, and `243 × 4 − 81 × 3 = 729`.
-
-This is why the rule uses 1, 2, 3, or 4 left columns and 0, 1, 2, or 3 right columns: those counts fill the upper-row deficit exactly. Each exchange stays within one column, so the two values merely reverse order—for example, `47 + 290 = 290 + 47`. The column total cannot change, and the lower row loses exactly what the upper row gains, so both rows reach the target together.
+Leave the first place alone and include the centre instead. The left count stays fixed, and the right swaps stay the same. Rows and columns still balance.
 
 **Screen check**
 
-Only cells that participate in the ordinary swap are coloured. The row-deficit equation and unchanged-column equation are both visible.
+At order 6, column 2 changes and 84 becomes 111. Use the table for other orders.
 
-## Stop 13: Explain why the middle row must use the centre cell
+## Stop 13: Repair both diagonals
 
 **Action**
 
-Select **Next**.
+Choose “Next”. Point to the gold centres.
 
 **Ask**
 
-After keeping the first cell and including the centre, has the number of left swaps changed? Which important lines pass through the centre?
+Do both diagonals now reach the target?
 
 **Pause**
 
-Have students count the coloured cells, then trace the green and blue diagonal paths.
+Read both totals before the centre trade.
 
 **Say**
 
-Ordinary rows swap left positions 1 through `k`. The middle row instead swaps positions 2 through `k+1`. Removing the first position and adding the centre keeps exactly `k` swaps, so the row adjustment is unchanged and the row and column totals stay correct.
-
-- Order 6: ordinary position 1; middle position 2.
-- Order 10: ordinary positions 1–2; middle positions 2–3.
-- Order 14: ordinary positions 1–3; middle positions 2–4.
-- Order 18: ordinary positions 1–4; middle positions 2–5.
-
-The mini-square centre in the middle row lies on the critical paths of both diagonals in the full square. Keeping the ordinary first-cell swap would repair the row totals but not both diagonals. Replacing that first cell with the centre preserves the swap count while satisfying the diagonal condition. That is the sole reason the middle row is special.
+The upper left centre gains 27 and the lower left centre loses 27. Each diagonal now totals 111.
 
 **Screen check**
 
-The first cell is marked in red as kept, the centre is marked in green as included, and the two diagonals use green and blue outlines. The formula still shows the unchanged left-swap count.
+84 + 27 = 111 and 138 − 27 = 111. At other orders the change equals one left gain.
 
-## Stop 14: Verify and conclude
+## Stop 14: Check every line
 
 **Action**
 
-Select **Next**, then use **Check next line** repeatedly.
+Choose “Next”. Use “Check next line” to visit every row, column and diagonal.
 
 **Ask**
 
-Is the highlighted line a row, column, or diagonal? Does it reach the magic sum?
+Do the totals still agree in a different direction?
 
 **Pause**
 
-Let students estimate or group the addends before reading the displayed result.
+Ask for the next total before switching lines.
 
 **Say**
 
-Every line totals 111 at order 6, 505 at order 10, 1379 at order 14, or 2925 at order 18. Rows, columns, and both diagonals pass, so the construction is complete.
+Each number occurs once. All 6 rows, 6 columns and both diagonals total 111. That makes this a valid magic square.
 
 **Screen check**
 
-Only one line is highlighted at a time. Orders 10, 14, and 18 use the compact statement “Highlighted line total = magic sum.” The complete conclusion appears only here.
+The green tiles match the addition shown. There are 14 lines here. For another size, count all rows and columns plus two diagonals.

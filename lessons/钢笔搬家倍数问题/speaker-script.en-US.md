@@ -1,146 +1,187 @@
-# Moving Pens: A Multiples Problem — Teacher Script
+# Pens on the Move · Teacher’s script
 
-- Grade: 4
-- Lesson path: `lessons/钢笔搬家倍数问题/index.html`
-- Suggested duration: 8–10 minutes
-- Default values: Ning 30 pens, Qing 15 pens, target 8 times
-- Teacher cue: Text under **Action** is for the teacher and should not be read aloud. Ask first, pause for student thinking, and then use **Next** to reveal the next visual and calculation.
+Grade 4 · 8 to 10 minutes. Default values are 30 pens for Ning, 15 for Qing and a target of 8 times as many.
 
-## Stop 1: Read
+Lesson path `lessons/钢笔搬家倍数问题/index.html`.
 
-**Action**
+The bold labels are teaching cues. Read the opening problem first. At each later stop, ask and wait before advancing. Explain what changed once the movement stops. Use **Previous** to review and **Restart** at the last stop to return to the beginning.
 
-Open the lesson on page 1, “Read.” Point to the left-facing arrow between Qing and Ning.
+## Changing the numbers
 
-**Ask**
+Select **Edit problem** and then **Apply and restart**. Replace the example numbers below with the values on screen. Both counts must be positive whole numbers. Use a multiplier of at least 2. The total must split evenly into one more part than the multiplier, and Qing must start with more than one part. If no transfer is needed or Ning would have to give pens away, follow the message and change the numbers. Above 52 pens, read the bundle labels instead of counting icons.
 
-Whose pencil case do the pens leave, and whose pencil case do they enter?
-
-**Pause**
-
-Wait for students to say, “Qing gives pens to Ning.” Then ask how each child's count will change.
-
-**Say**
-
-Qing gives some pens to Ning. Ning's number will go up, and Qing's number will go down. We are not guessing the amount yet. First, make sure the direction is clear.
-
-**Screen check**
-
-Ning has 30 pens on the left, Qing has 15 on the right, and the arrow points from Qing to Ning. No final answer is visible.
-
-## Stop 2: Same total
+## Stop 1: Meet the owners
 
 **Action**
 
-Select **Next** and point to the combined total bar.
+Open the lesson. Read the problem and point to both trays.
 
 **Ask**
 
-How many pens do they have altogether? Does changing owners change the total?
+What do we know and what are we looking for?
 
 **Pause**
 
-Wait for students to add 30 and 15 and explain that no pens were added or lost.
+Ask which way the pens travel and when the target applies.
 
 **Say**
 
-Qing is only handing pens to Ning. No pen leaves the pair, and no new pen appears. Their combined total stays the same. Thirty plus fifteen is forty-five, so they have 45 pens altogether.
+Ning has the top tray. Qing has the bottom one. Only after the move will Ning have eight times as many. We need to find how many pens change hands.
 
 **Screen check**
 
-The stage joins 30 and 15 into a bar of 45 pens. The blackboard shows “30 + 15 = 45” and “Total = 45 pens.”
+Ning has 30 pens and Qing has 15. Qing gives Ning some pens. Now Ning has 8 times as many as Qing. How many did Qing give away?
 
-## Stop 3: See the multiple
+## Stop 2: Pool the pens
 
 **Action**
 
-Select **Next**. Point across the eight teal parts and then the one gold part before drawing attention to the blackboard.
+Select **Next**. Trace both rows into the shared tray.
 
 **Ask**
 
-Ning has 8 parts and Qing has 1 part. How many equal parts are there altogether?
+Will moving the pens change the total?
 
 **Pause**
 
-Wait for “9 parts.” If a student says 8, point again to the one part that Qing keeps.
+Ask whether any pen has left the desk.
 
 **Say**
 
-“Ning has eight times as many as Qing” means Qing's final amount is one part and Ning has eight parts of the same size. Together, they have eight parts plus one more part, which makes nine parts.
+Thirty pens and fifteen pens together make forty-five. The owners can change without changing this total.
 
 **Screen check**
 
-The stage shows 8 teal parts for Ning and 1 gold part for Qing. The blackboard shows “8 parts + 1 part = 9 parts.” The transfer amount is still hidden.
+30 + 15 = 45 pens Every pen stays on the desk.
 
-## Stop 4: Find one part
+## Stop 3: Save room for Qing
 
 **Action**
 
-Select **Next** and let students inspect the 5 pens shown in every equal part.
+Select **Next**. Point to the long bracket and the question mark.
 
 **Ask**
 
-If 45 pens are shared equally among 9 parts, how many pens are in each part? Whose final amount is one part?
+Qing keeps 1 part. Ning has 8 parts. How many parts altogether?
 
 **Pause**
 
-Wait for students to calculate 45 divided by 9 and identify Qing's final one part.
+Listen for eight or nine parts before revealing the groups.
 
 **Say**
 
-Forty-five pens shared equally among nine parts gives five pens in each part. Qing has one part at the end, so Qing keeps 5 pens. Ning has eight of those equal parts.
+Eight parts belong to Ning alone. We also need space at the right for the pens Qing keeps.
 
 **Screen check**
 
-All nine parts show 5 pens. The blackboard shows “45 ÷ 9 = 5” and “Qing ends with 5 pens.”
+Point to the place for Qing’s part.
 
-## Stop 5: Find the moved part
+## Stop 4: Count all the parts
 
 **Action**
 
-Select **Next**. Point to Qing's starting 15 pens, the retained 5 pens, and the transfer packet marked with a question mark.
+Select **Next**. Trace the dividers to the last group.
 
 **Ask**
 
-Qing starts with 15 pens and keeps 5. How many pens are given away?
+How many equal parts are under the two names?
 
 **Pause**
 
-Give students time to subtract. Listen to the answer before revealing it on the next page.
+Ask which parts belong to each person.
 
 **Say**
 
-To find the part given away, subtract the amount Qing keeps from the amount Qing started with. The blackboard still shows a question mark, so finish “fifteen minus five” yourselves.
+The first eight groups belong to Ning. The last group belongs to Qing. That gives us nine equal groups in all.
 
 **Screen check**
 
-The transfer packet shows “? pens.” The blackboard shows “15 − 5 = ?” and “Pens given to Ning = ?.” The answer has not been formally revealed.
+8 + 1 = 9 parts
 
-## Stop 6: Check
+## Stop 5: Measure one part
 
 **Action**
 
-Select **Next**. Point in order to the subtraction, both final counts, the multiple check, and the green answer strip.
+Select **Next**. Point to the short bracket at the lower right.
 
 **Ask**
 
-After the move, does Ning really have 8 times as many pens as Qing? Is their total still 45?
+How many pens are in one part?
 
 **Pause**
 
-Wait for students to check both 40 divided by 5 and 40 plus 5.
+Wait for a reason to divide by nine.
 
 **Say**
 
-Fifteen minus five is ten, so Qing gives away 10 pens. Ning has thirty plus ten, which is 40. Qing has fifteen minus ten, which is 5. Forty divided by five is eight, and forty plus five is still forty-five. Both checks work, so Qing gives Ning 10 pens.
+We share forty-five equally among nine groups. Each group has five pens. Qing keeps one whole group.
 
 **Screen check**
 
-The stage shows Ning with 40 pens and Qing with 5. The blackboard shows “15 − 5 = 10,” “30 + 10 = 40,” “15 − 10 = 5,” and “40 ÷ 5 = 8.” The green strip states that Qing gives Ning 10 pens.
+45 ÷ 9 = 5 pens This is the part Qing keeps.
 
-## Notes for changed values
+## Stop 6: Find the pens to move
 
-- Use **Edit problem** to change Ning's starting count, Qing's starting count, or the target multiple.
-- After selecting **Apply and restart**, the lesson returns to page 1 and recalculates all six stops.
-- If the total cannot split evenly into “target multiple + 1” parts, or if the values require Ning to give pens to Qing, the dialog explains the mismatch. Do not continue with the six-stop script.
-- For any other valid set of values, read the current numbers shown on the page while keeping the same reasoning sequence.
+**Action**
+
+Select **Next**. Compare the two brackets over the lower tray.
+
+**Ask**
+
+Back in Qing’s original tray, which pens should move?
+
+**Pause**
+
+Ask children to cover the five that stay.
+
+**Say**
+
+Qing started with fifteen. Set aside the five to keep. The rest can move, so subtract the five from the fifteen.
+
+**Screen check**
+
+Qing starts with 15 and keeps 5. Point first, then say the subtraction.
+
+## Stop 7: Make the move
+
+**Action**
+
+Select **Next**. Follow the gold pens into the top tray.
+
+**Ask**
+
+How can the pens left in Qing’s tray check the target?
+
+**Pause**
+
+Ask how many times the lower group fits in the upper row.
+
+**Say**
+
+Ning now has forty pens. Qing has five. Each little group in the top tray matches the five in the lower tray.
+
+**Screen check**
+
+30 + (15 − 5) = 40 pens Match Qing’s part to each part in Ning’s tray.
+
+## Stop 8: Check both clues
+
+**Action**
+
+Select **Next**. Point to both counts and the two checks.
+
+**Ask**
+
+Do both the total and the multiple check out?
+
+**Pause**
+
+Let a child state the answer in a sentence.
+
+**Say**
+
+Forty plus five is still forty-five. Forty divided by five is eight, just as required. Qing gave Ning ten pens.
+
+**Screen check**
+
+✓ 40 + 5 = 45　　 40 ÷ 5 = 8 Qing gives Ning 15 − 5 = 10 pens.

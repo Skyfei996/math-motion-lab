@@ -1,322 +1,363 @@
-# How to Rent Vehicles for the Lowest Cost — English Speaker Script
+# Renting Buses
 
-Grade level: Grade 4  
-Lesson page: `lessons/租车怎样最省钱/index.html`  
-Suggested length: 12–15 minutes  
-Default problem: 15 teachers and 355 students; large vehicle: 40 seats and 720 per vehicle; small vehicle: 25 seats and 500 per vehicle.
+`lessons/租车怎样最省钱/index.html`
 
-> Printing note: Text under “Say” may be read aloud directly. “Action,” “Ask,” “Pause,” and “Screen check” are teacher cues and should not be read aloud.
+Grade 4. Allow 15–20 minutes. There are 15 teachers and 355 students. Large buses have 40 seats for 720 yuan. Small buses have 25 seats for 500 yuan.
 
-## Before the lesson
+Teacher cues are silent. Read the opening problem first. From Stop 2, ask and wait before pressing Next. Say is the read-aloud text. Use Previous to revisit, Restart to repeat and Edit problem → Apply and restart to change the numbers. Read only the matching branch.
 
-**Action**
-
-1. Open the lesson page.
-2. Check the permanent problem strip at the top: 15 teachers, 355 students, 370 people in total; large vehicle 40 seats/720; small vehicle 25 seats/500.
-3. Click the language button in the upper-right corner to switch the page to English.
-4. Stay on the “Read” step. Do not open the final answer yet.
-
----
-
-## Stop 1: Read the problem
+## Stop 1: Read the trip details
 
 **Action**
 
-Stay on “Read.” Point to the permanent problem strip and the people and vehicle information on the page.
-
-**Say**
-
-Our school is planning a trip. Fifteen teachers and three hundred fifty-five students need vehicles.
-
-A large vehicle holds forty people and costs seven hundred twenty. A small vehicle holds twenty-five people and costs five hundred.
-
-Our question is: how can everyone get a seat while the school pays the lowest possible price?
+Open the lesson from the catalog. Leave the opening in view.
 
 **Ask**
 
-What information does the problem give us? What do we need to find?
+What do we know and what must we find?
 
 **Pause**
 
-Wait for students to identify the number of people, the seat capacities, the prices, and the goal of finding the lowest cost.
-
-**Action**
-
-Click “Count everyone.”
-
----
-
-## Stop 2: Count everyone
-
-**Ask**
-
-Teachers and students all need seats. How can we find the total number of people?
-
-**Pause**
-
-Wait for: add fifteen and three hundred fifty-five.
-
-**Action**
-
-Click “Reveal.”
+Find seats and prices on the two signs.
 
 **Say**
 
-Teachers and students all travel together, so we add the two groups.
-
-Fifteen plus three hundred fifty-five equals three hundred seventy. Three hundred seventy people need seats.
-
-Every plan we test must have at least three hundred seventy seats. Even one missing seat means the plan does not work.
+We’re taking 15 teachers and 355 students on a trip. A large bus costs 720 yuan for 40 seats. A small one costs 500 yuan for 25. How can we seat everyone at the lowest cost?
 
 **Screen check**
 
-The page should show: `15 + 355 = 370`.
+Everyone needs a seat. We pay for whole buses.
+
+## Stop 2: Count the passengers
 
 **Action**
 
-Click “Next.”
-
----
-
-## Stop 3: Try the two single-vehicle plans
-
-**Say**
-
-We should not assume that large vehicles are always cheaper. We should not assume that small vehicles are always cheaper either.
-
-First, let us calculate two simple plans: use only large vehicles, and use only small vehicles. Then we can compare them.
+Press Next and follow the change.
 
 **Ask**
 
-How many large vehicles would we need? How many small vehicles would we need?
-
-**Action**
-
-Click “Reveal.”
-
-**Say — use this for the default small-vehicle price of 500**
-
-First, look at the large vehicles. Three hundred seventy divided by forty is nine with ten people left over. Nine large vehicles only hold three hundred sixty people, so we need one more. We need ten large vehicles.
-
-Ten times seven hundred twenty is seven thousand two hundred.
-
-Now look at the small vehicles. Three hundred seventy divided by twenty-five is fourteen with twenty people left over. Fourteen small vehicles are not enough, so we need fifteen.
-
-Fifteen times five hundred is seven thousand five hundred.
-
-Seven thousand two hundred is less than seven thousand five hundred. Of these two plans, the all-large plan is cheaper for now. We will use it as an orderly starting point and replace one vehicle at a time.
-
-The words “cheaper for now” are important. We have not proved that it is the final answer. A mixed plan may cost even less.
-
-**Screen check**
-
-The page should show 7,200 for all large vehicles, 7,500 for all small vehicles, and a message that the all-large plan is the starting point.
-
-### If the small-vehicle price is changed to 300
-
-Read this paragraph instead:
-
-The all-large plan still needs ten vehicles and costs seven thousand two hundred. The all-small plan needs fifteen vehicles. Fifteen times three hundred is four thousand five hundred.
-
-Four thousand five hundred is less than seven thousand two hundred, so the all-small plan is cheaper for now. We should start with fifteen small vehicles, remove one small vehicle at a time, and add only enough large vehicles to replace the missing seats.
-
-This only chooses an orderly starting point. It does not assume the final answer.
-
-**Action**
-
-Click “Next.”
-
----
-
-## Stop 4: Use one fewer starting vehicle
-
-### Default price 500: start with large vehicles
-
-**Say**
-
-Change ten large vehicles to nine large vehicles.
-
-Nine times forty is three hundred sixty seats. We need three hundred seventy seats, so ten seats are missing.
-
-One small vehicle has twenty-five seats, so one small vehicle is enough to fill the gap.
-
-**Ask**
-
-How many seats do nine large vehicles and one small vehicle provide? How many seats will be empty?
-
-**Action**
-
-Click “Reveal.”
-
-**Say**
-
-Three hundred sixty plus twenty-five is three hundred eighty-five seats. Everyone can sit, and fifteen seats are empty.
-
-The cost is nine times seven hundred twenty, plus one times five hundred. That equals six thousand nine hundred eighty.
-
-This is two hundred twenty less than the all-large plan. A mixed plan can be cheaper, but this is only the lowest price we have seen so far.
-
-### Small-vehicle price 300: start with small vehicles
-
-Read this paragraph instead:
-
-Change fifteen small vehicles to fourteen small vehicles. Fourteen times twenty-five is three hundred fifty seats, so twenty seats are missing.
-
-One large vehicle has forty seats, so one large vehicle is enough. The cost is one times seven hundred twenty, plus fourteen times three hundred. That equals four thousand nine hundred twenty.
-
-Four thousand nine hundred twenty is more than the all-small cost of four thousand five hundred. The all-small plan is still the cheapest so far, but we must continue checking every case.
-
-**Action**
-
-Click “Next.”
-
----
-
-## Stop 5: Use one fewer again
-
-### Default price 500
-
-**Say**
-
-Now try eight large vehicles.
-
-Eight times forty is three hundred twenty seats. Three hundred seventy minus three hundred twenty is fifty, so fifty seats are missing.
-
-Each small vehicle has twenty-five seats. Fifty divided by twenty-five is exactly two, so we need two small vehicles.
-
-**Action**
-
-Click “Reveal.”
-
-**Say**
-
-Eight large vehicles and two small vehicles provide exactly three hundred seventy seats. There are no empty seats.
-
-The cost is eight times seven hundred twenty, plus two times five hundred. That equals six thousand seven hundred sixty.
-
-This is lower than six thousand nine hundred eighty, so it is the lowest price we have seen so far. However, “lowest so far” does not yet mean “certainly the lowest.” We have more cases to check.
-
-### Small-vehicle price 300
-
-Read this paragraph instead:
-
-Now try thirteen small vehicles. Thirteen times twenty-five is three hundred twenty-five seats, so forty-five seats are missing.
-
-One large vehicle only adds forty seats, which is not enough. We need two large vehicles.
-
-The cost is two times seven hundred twenty, plus thirteen times three hundred. That equals five thousand three hundred forty. The all-small plan at four thousand five hundred is still cheaper.
-
-We must list every remaining small-vehicle count before we can be certain.
-
-**Action**
-
-Click “Next.”
-
----
-
-## Stop 6: Compare every plan
-
-**Say**
-
-Testing only two or three plans cannot prove which plan is cheapest. Now we will use the same method to list every remaining case.
-
-With the default prices, the number of large vehicles goes from ten all the way to zero. For each large-vehicle count, we use only the minimum number of small vehicles needed for enough seats.
-
-**Ask**
-
-Look at the price bars. Which plan has the lowest price?
+How many seats do we need?
 
 **Pause**
 
-Let students observe and answer before revealing the highlight.
+Include everyone travelling.
+
+**Say**
+
+The teachers need seats too. Add 15 to 355. We need seats for all 370 people.
+
+**Screen check**
+
+15 + 355 = 370 people
+
+## Stop 3: Start with all large buses
 
 **Action**
 
-Click “Reveal.”
-
-**Say — default price 500**
-
-The lowest bar is eight large vehicles and two small vehicles. The cost is six thousand seven hundred sixty.
-
-We did not choose only a few promising plans. We tested every large-vehicle count from ten to zero, so no large-vehicle count was missed.
-
-**Say — small-vehicle price 300**
-
-If the small vehicle costs three hundred, the lowest bar is zero large vehicles and fifteen small vehicles. The cost is four thousand five hundred.
-
-In this version, the page lists every small-vehicle count from fifteen to zero. For each count, it adds only the minimum number of large vehicles needed.
-
-**Optional action**
-
-Click any price bar. Ask students to check the seats, empty seats, and cost using the calculation shown below the chart.
-
-**Action**
-
-Click “Next.”
-
----
-
-## Stop 7: Explain why the price is certainly the lowest
+Press Next and follow the change.
 
 **Ask**
 
-How can we prove that the lowest price was not found by accident? How do we know there is no cheaper plan left out?
+How many large buses would cover everyone?
+
+**Pause**
+
+Test whether nine will do. Use Price per seat to discuss empty seats.
+
+**Say**
+
+Nine have only 360 seats. Ten give 400 for 7200 yuan, leaving 30 empty. More would cost more. Even a low price per seat can be misleading because we pay for empty seats.
+
+**Screen check**
+
+10 × 40 = 400 seats　·　10 × 720 = 7200 yuan　One fewer gives just 360 seats. Any more buses would add cost.
+
+## Stop 4: Take one large bus away
 
 **Action**
 
-Click “Reveal.”
-
-**Say — default price 500**
-
-First, every large-vehicle count from ten to zero was tested, so no case was missed.
-
-Second, for each large-vehicle count, we used only enough small vehicles for everyone to sit. One extra small vehicle would add five hundred to the cost, so it could not make the plan cheaper.
-
-Third, we compared every price, and six thousand seven hundred sixty was the lowest.
-
-Therefore, eight large vehicles and two small vehicles are not merely cheaper than a few examples. They form the cheapest plan among all possible plans.
-
-**Say — small-vehicle price 300**
-
-If the small vehicle costs three hundred, every small-vehicle count from fifteen to zero was tested.
-
-For each small-vehicle count, only enough large vehicles were added. One extra large vehicle would add seven hundred twenty to the cost.
-
-After comparing all prices, four thousand five hundred is the lowest. Therefore, fifteen small vehicles are the cheapest plan.
-
-**Action**
-
-Click “Next.”
-
----
-
-## Stop 8: State the complete answer
-
-**Say — default price 500**
-
-Now we can give the complete answer.
-
-Rent eight large vehicles and two small vehicles. This is the cheapest plan, and the minimum cost is six thousand seven hundred sixty.
-
-The calculation is eight times seven hundred twenty, plus two times five hundred, which equals six thousand seven hundred sixty.
-
-**Say — small-vehicle price 300**
-
-If the small vehicle costs three hundred, say:
-
-Rent fifteen small vehicles. This is the cheapest plan, and the minimum cost is four thousand five hundred.
-
-The calculation is fifteen times three hundred, which equals four thousand five hundred.
+Press Next and follow the change.
 
 **Ask**
 
-Why can we not test only one or two plans and immediately claim that one is the cheapest?
+Take away one large bus. How many seats are missing?
 
-**Closing statement**
+**Pause**
 
-The words “lowest cost” mean that everyone must have a seat, every possible case must be considered in an orderly way, and all the valid prices must be compared.
+Distinguish seats left empty from seats still needed.
+
+**Say**
+
+Take one large bus away. Nine fit 360 people, leaving ten without a seat. How can small buses close the gap?
+
+**Screen check**
+
+370 − 9 × 40 = 10 seats　Predict the fewest small buses that will fill the gap.
+
+## Stop 5: Keep 9 large buses
 
 **Action**
 
-Click “Start over” if you want to teach the lesson again.
+Press Next and point to both bus counts and their seat totals.
 
+**Ask**
+
+With 9 large, we need 10 more seats. How many small buses are enough?
+
+**Pause**
+
+Try 0 small buses first. Are 0 seats enough?
+
+**Say**
+
+Large buses cover 360, so we need 10 more seats. With 1 small bus we get 25 seats from them. 15 seats stay empty. One fewer falls short and one more costs extra. Record 6980 yuan.
+
+**Screen check**
+
+9 × 720 + 1 × 500 = 6980 yuan　With 0 small, we get only 0 seats. With 1, we get 25. Extra buses cost more.
+
+## Stop 6: Keep 8 large buses
+
+**Action**
+
+Press Next and point to both bus counts and their seat totals.
+
+**Ask**
+
+With 8 large, we need 50 more seats. How many small buses are enough?
+
+**Pause**
+
+Try 1 small buses first. Are 25 seats enough?
+
+**Say**
+
+Large buses cover 320, so we need 50 more seats. With 2 small buses we get 50 seats from them. Every seat is taken. One fewer falls short and one more costs extra. Record 6760 yuan.
+
+**Screen check**
+
+8 × 720 + 2 × 500 = 6760 yuan　With 1 small, we get only 25 seats. With 2, we get 50. Extra buses cost more.
+
+## Stop 7: Keep 7 large buses
+
+**Action**
+
+Press Next and point to both bus counts and their seat totals.
+
+**Ask**
+
+With 7 large, we need 90 more seats. How many small buses are enough?
+
+**Pause**
+
+Try 3 small buses first. Are 75 seats enough?
+
+**Say**
+
+Large buses cover 280, so we need 90 more seats. With 4 small buses we get 100 seats from them. 10 seats stay empty. One fewer falls short and one more costs extra. Record 7040 yuan.
+
+**Screen check**
+
+7 × 720 + 4 × 500 = 7040 yuan　With 3 small, we get only 75 seats. With 4, we get 100. Extra buses cost more.
+
+## Stop 8: Keep 6 large buses
+
+**Action**
+
+Press Next and point to both bus counts and their seat totals.
+
+**Ask**
+
+With 6 large, we need 130 more seats. How many small buses are enough?
+
+**Pause**
+
+Try 5 small buses first. Are 125 seats enough?
+
+**Say**
+
+Large buses cover 240, so we need 130 more seats. With 6 small buses we get 150 seats from them. 20 seats stay empty. One fewer falls short and one more costs extra. Record 7320 yuan.
+
+**Screen check**
+
+6 × 720 + 6 × 500 = 7320 yuan　With 5 small, we get only 125 seats. With 6, we get 150. Extra buses cost more.
+
+## Stop 9: Keep 5 large buses
+
+**Action**
+
+Press Next and point to both bus counts and their seat totals.
+
+**Ask**
+
+With 5 large, we need 170 more seats. How many small buses are enough?
+
+**Pause**
+
+Try 6 small buses first. Are 150 seats enough?
+
+**Say**
+
+Large buses cover 200, so we need 170 more seats. With 7 small buses we get 175 seats from them. 5 seats stay empty. One fewer falls short and one more costs extra. Record 7100 yuan.
+
+**Screen check**
+
+5 × 720 + 7 × 500 = 7100 yuan　With 6 small, we get only 150 seats. With 7, we get 175. Extra buses cost more.
+
+## Stop 10: Keep 4 large buses
+
+**Action**
+
+Press Next and point to both bus counts and their seat totals.
+
+**Ask**
+
+With 4 large, we need 210 more seats. How many small buses are enough?
+
+**Pause**
+
+Try 8 small buses first. Are 200 seats enough?
+
+**Say**
+
+Large buses cover 160, so we need 210 more seats. With 9 small buses we get 225 seats from them. 15 seats stay empty. One fewer falls short and one more costs extra. Record 7380 yuan.
+
+**Screen check**
+
+4 × 720 + 9 × 500 = 7380 yuan　With 8 small, we get only 200 seats. With 9, we get 225. Extra buses cost more.
+
+## Stop 11: Keep 3 large buses
+
+**Action**
+
+Press Next and point to both bus counts and their seat totals.
+
+**Ask**
+
+With 3 large, we need 250 more seats. How many small buses are enough?
+
+**Pause**
+
+Try 9 small buses first. Are 225 seats enough?
+
+**Say**
+
+Large buses cover 120, so we need 250 more seats. With 10 small buses we get 250 seats from them. Every seat is taken. One fewer falls short and one more costs extra. Record 7160 yuan.
+
+**Screen check**
+
+3 × 720 + 10 × 500 = 7160 yuan　With 9 small, we get only 225 seats. With 10, we get 250. Extra buses cost more.
+
+## Stop 12: Keep 2 large buses
+
+**Action**
+
+Press Next and point to both bus counts and their seat totals.
+
+**Ask**
+
+With 2 large, we need 290 more seats. How many small buses are enough?
+
+**Pause**
+
+Try 11 small buses first. Are 275 seats enough?
+
+**Say**
+
+Large buses cover 80, so we need 290 more seats. With 12 small buses we get 300 seats from them. 10 seats stay empty. One fewer falls short and one more costs extra. Record 7440 yuan.
+
+**Screen check**
+
+2 × 720 + 12 × 500 = 7440 yuan　With 11 small, we get only 275 seats. With 12, we get 300. Extra buses cost more.
+
+## Stop 13: Keep 1 large buses
+
+**Action**
+
+Press Next and point to both bus counts and their seat totals.
+
+**Ask**
+
+With 1 large, we need 330 more seats. How many small buses are enough?
+
+**Pause**
+
+Try 13 small buses first. Are 325 seats enough?
+
+**Say**
+
+Large buses cover 40, so we need 330 more seats. With 14 small buses we get 350 seats from them. 20 seats stay empty. One fewer falls short and one more costs extra. Record 7720 yuan.
+
+**Screen check**
+
+1 × 720 + 14 × 500 = 7720 yuan　With 13 small, we get only 325 seats. With 14, we get 350. Extra buses cost more.
+
+## Stop 14: Keep 0 large buses
+
+**Action**
+
+Press Next and point to both bus counts and their seat totals.
+
+**Ask**
+
+With 0 large, we need 370 more seats. How many small buses are enough?
+
+**Pause**
+
+Try 14 small buses first. Are 350 seats enough?
+
+**Say**
+
+We’re using only small buses now. With 15 small buses we get 375 seats from them. 5 seats stay empty. One fewer falls short and one more costs extra. Record 7500 yuan.
+
+**Screen check**
+
+0 × 720 + 15 × 500 = 7500 yuan　With 14 small, we get only 350 seats. With 15, we get 375. Extra buses cost more.
+
+## Stop 15: Compare every total
+
+**Action**
+
+Press Next and follow the change.
+
+**Ask**
+
+From all large buses down to none, which rows cost least?
+
+**Pause**
+
+Look for gaps in the large-bus counts before comparing costs.
+
+**Say**
+
+Use More to see the rest, then Back. Select a row to see its fleet. We tried every large-bus count down to zero. Each row uses just enough small buses. Fewer leave someone out and more cost extra.
+
+**Screen check**
+
+10 × 720 + 0 × 500 = 7200 yuan　Select a row to inspect it. Each row uses the fewest small buses possible for that large-bus count.
+
+## Stop 16: Check seats and rent
+
+**Action**
+
+Press Next and follow the change.
+
+**Ask**
+
+Does each lowest-cost fleet seat everyone?
+
+**Pause**
+
+Check the seats and the bill separately.
+
+**Say**
+
+Eight large buses give 320 seats. Two small buses add 50. That seats all 370 people. The rent is 5760 plus 1000, or 6760 yuan, the lowest total.
+
+**Screen check**
+
+8 × 40 + 2 × 25 = 370 seats　·　370 people　8 large and 2 small buses. Minimum cost: 6760 yuan.
+
+## Parameter changes
+
+The first four stops keep their roles. From Stop 5, use the displayed large-bus count each time down to zero, then compare and check. Price per seat is only a clue. With 60 people, 30 seats for 99 yuan or 10 for 10, start at 2 large and finish with 6 small for 60 yuan. With 40 people, 20 seats for 20 yuan or 10 for 10, three plans tie at 40 yuan. In large/small order they are (2, 0), (1, 2) and (0, 4). Select every winning row in the final step. Use More for groups beyond six. Include at least one passenger. A multiplier beside one bus counts the whole fleet of that type.

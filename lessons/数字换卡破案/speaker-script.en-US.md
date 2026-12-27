@@ -1,212 +1,231 @@
-# Teacher Script: The Number-Card Mystery
+# The Number Card Mystery · Teacher’s script
 
-- Grade: 4
-- Lesson path: `lessons/数字换卡破案/index.html`
-- Suggested duration: 12–15 minutes
-- Default values: quotient 17, remainder 6, sum of dividend, divisor, quotient, and remainder 479
-- Teacher note: Text under **Action** is a control cue and is not read aloud. Ask and pause before selecting “Next.” The card swap is a visual substitute for letter-based substitution.
+Grade 4 · 12 to 15 minutes. Default values are a quotient of 17, a remainder of 6 and a four-card total of 479.
 
-## Stop 1: Read the mystery
+Lesson path `lessons/数字换卡破案/index.html`.
 
-**Action**
+The bold labels are teaching cues. Read the opening problem first. At each later stop, ask and wait before advancing. Explain what changed once the movement stops. Use **Previous** to review and **Restart** at the last stop to return to the beginning.
 
-Open the lesson on page 1, “Read.” Point to the complete problem, then to each of the four number cards.
+## Changing the numbers
 
-**Ask**
+Select **Edit problem** and then **Apply and restart**. Replace the example numbers below with the values on screen. Use a positive whole quotient and total. The remainder can be zero. After subtracting the quotient and both remainders, the result must be positive and divide evenly into one more part than the quotient. The remainder must be less than the divisor. Follow the message if any check fails. For zero, say “the groups fit exactly” at Stop 2, trace both zeros at Stop 4 and read the last check as “remainder zero.” For more than 20 divisor cards or a divisor above 999, read the multiplier on the bundle instead of counting cards.
 
-Which two numbers are known, and which two must we find?
-
-**Pause**
-
-Wait for students to identify quotient 17 and remainder 6, then state that the dividend and divisor are missing. Ask them to repeat that all four numbers add to 479.
-
-**Say**
-
-Four number cards are being added: the dividend, divisor, quotient, and remainder. The quotient and remainder cards are face up, but the dividend and divisor are still hidden. Together the four cards make 479. We will identify each card before doing any calculation.
-
-**Screen check**
-
-The stage shows every condition and the exact question. Both unknown cards show question marks, and no method or answer is revealed.
-
-## Stop 2: Unpack the dividend
+## Stop 1: Read four cards
 
 **Action**
 
-Select “Next.” Point to the 17 matching divisor cards and the gold remainder card coming out of the “Division unpacker.”
+Open the lesson. Read the full problem and name each card.
 
 **Ask**
 
-If the quotient is 17 and the remainder is 6, what is packed inside the dividend?
+Which facts do we know and which two cards are missing?
 
 **Pause**
 
-Wait for “17 divisor groups and 6 more.” If students omit the leftover, point to the gold card.
+Ask which four numbers belong in the sum.
 
 **Say**
 
-A quotient of 17 means that 17 complete divisor groups fit inside the dividend. After those groups are removed, 6 remains. So the dividend is not just 17 divisor groups. It is 17 divisor groups plus 6.
+We can see the quotient and the remainder. The dividend and the divisor are still hidden. All four cards together add up to four hundred and seventy-nine.
 
 **Screen check**
 
-The hidden dividend enters the unpacker. The output shows 17 equal divisor cards plus 6. The blackboard reads “Dividend = 17 × divisor + 6.”
+The quotient is 17 and the remainder is 6. The dividend, divisor, quotient and remainder add up to 479. Find the dividend and the divisor.
 
-## Stop 3: Swap the dividend card
+## Stop 2: Open the dividend
 
 **Action**
 
-Select “Next.” Trace the original four-card sum, then follow the down arrow to the swapped version.
+Select **Next**. Point to the outlined card.
 
 **Ask**
 
-After replacing the dividend with its contents, what is now inside the four-number sum?
+How many groups the size of the divisor fit inside the dividend?
 
 **Pause**
 
-Have students read the new row from left to right: 17 divisor groups, 6, one divisor, quotient 17, and remainder 6.
+Ask how to check a division with a remainder.
 
 **Say**
 
-We still do not know the number printed on the dividend card, but we know exactly what it contains. We can replace the single card with those contents without changing the total. The total 479 now contains 17 divisor groups, the 6 inside the dividend, the original divisor card, the quotient 17, and the listed remainder 6.
+The quotient tells us there are seventeen full groups. Each group is as large as the divisor. Add the six left over to make the dividend.
 
 **Screen check**
 
-The swapped row reads “17 × divisor + 6 + divisor + 17 + 6 = 479.” The dividend question-mark card is gone, while the divisor remains unknown.
+Dividend = divisor × 17 + 6 After 17 full groups, 6 is left.
 
-## Stop 4: Explain the two sixes
+## Stop 3: Trade for equal value
 
 **Action**
 
-Select “Next.” Point to gold cards ① and ② and read their source labels.
+Select **Next**. Follow the small cards replacing the dividend.
 
 **Ask**
 
-Where does each 6 come from? Did the division make two leftover piles?
+Does the sum change if we unpack the dividend into equal-value pieces?
 
 **Pause**
 
-Wait for students to distinguish the 6 inside the dividend from the remainder that is separately included in the four-number sum.
+Ask whether the trade created any new value.
 
 **Say**
 
-The division did not create two leftover piles. The first 6 is part of the dividend because the dividend contains 17 divisor groups and 6 more. The second 6 is the remainder card itself, and the problem tells us to add that card as one of the four numbers. The same remainder clue affects the total in two places, which is why 6 appears twice after the swap.
+There are seventeen divisor cards on the left. Include the six left over at the top right and we have replaced the dividend exactly. Our total stays the same.
 
 **Screen check**
 
-One card is labelled “Inside the dividend,” and the other is labelled “Remainder in the four-number sum.”
+The pieces still make the dividend. The whole table still adds up to 479.
 
-## Stop 5: Group matching cards
+## Stop 4: Trace both remainders
 
 **Action**
 
-Select “Next.” Count the teal divisor cards, ending on the blue-outlined original divisor card. Then point to the known-number basket.
+Select **Next**. Point inside the gold outline.
 
 **Ask**
 
-Why are there 18 equal divisor cards now?
+How many times can you spot the remainder?
 
 **Pause**
 
-Wait for “17 came from the dividend, and one was already in the original sum.”
+Ask if it is enough to subtract six once.
 
 **Say**
 
-The unpacked dividend gives us 17 divisor cards. The original four-number sum already contains one more divisor card. Because they are the same unknown number, they can stand together: 17 plus 1 makes 18 divisor cards. The remaining known numbers also stand together: 6 plus 17 plus 6 makes 29.
+One six came from opening the dividend. The other six was on the original remainder card. They occupy two places in the sum.
 
 **Screen check**
 
-The stage shows 18 equal divisor cards and identifies the original card with a blue outline. The known-number basket reads “6 + 17 + 6 = 29.”
+There is 6 inside the dividend and 6 on the original remainder card. Point to each gold card and explain where it came from.
 
-## Stop 6: Remove the known numbers
+## Stop 5: Gather matching cards
 
 **Action**
 
-Select “Next.” Point to “18 equal divisor cards + 29 = 479,” then follow the arrow to 450.
+Select **Next**. Follow the original divisor card to the left.
 
 **Ask**
 
-After removing the known 29 from 479, what does the remaining 450 represent?
+Bring over the original divisor card. How many divisor cards are there now?
 
 **Pause**
 
-Wait for the complete statement: “450 is the value of 18 divisor cards together.”
+Ask where the extra card came from.
 
 **Say**
 
-The total is now split into 18 equal divisor cards and the known number 29. Subtracting gives 479 minus 29, or 450. With every known number removed, the remaining 450 is made entirely of the 18 equal divisor cards.
+Seventeen cards came from the dividend. The original divisor card joins them. Now we have eighteen cards of equal value.
 
 **Screen check**
 
-The blackboard reads “479 − 29 = 450” and “18 divisor cards together = 450.”
+17 + 1 = 18 cards
 
-## Stop 7: Find the divisor
+## Stop 6: Identify the known numbers
 
 **Action**
 
-Select “Next.” Watch all 18 cards reveal 25, then point to the remainder-rule check.
+Select **Next**. Point to the three known cards at the right.
 
 **Ask**
 
-If 18 equal cards total 450, what is each card worth? Is remainder 6 valid?
+Which numbers must we remove to leave only divisor cards?
 
 **Pause**
 
-Wait for students to calculate 450 divided by 18 and compare 6 with 25.
+Ask children to read them in turn.
 
 **Say**
 
-All 18 divisor cards have the same value, so 450 divided by 18 is 25. The divisor is 25. In division with a remainder, the remainder must be smaller than the divisor. Six is less than 25, so the remainder rule is satisfied.
+We have six left over, the quotient seventeen and the original remainder six. Their sum is twenty-nine.
 
 **Screen check**
 
-Every divisor card shows 25. The blackboard reads “450 ÷ 18 = 25” and “6 < 25.”
+6 + 17 + 6 = 29 The quotient itself was also in the original sum.
 
-## Stop 8: Rebuild the dividend
+## Stop 7: Set the known cards aside
 
 **Action**
 
-Select “Next.” Point to the 17 cards worth 25, the remainder 6, and the rebuilt dividend card.
+Select **Next**. Point to the total left of the dividing line.
 
 **Ask**
 
-What is the dividend when we combine 17 groups of 25 and 6 more?
+What total is left on the divisor cards?
 
 **Pause**
 
-Wait for students to multiply 25 by 17, then add 6.
+Ask how much to remove from the whole sum.
 
 **Say**
 
-The dividend contains 17 divisor groups. Each divisor is 25, so those groups total 425. Put the remaining 6 back in: 425 plus 6 is 431. The dividend is 431. We have found both hidden cards, but we will not give the complete answer until both checks pass.
+Subtract twenty-nine from four hundred and seventy-nine. That leaves four hundred and fifty for the eighteen matching cards.
 
 **Screen check**
 
-The stage shows “25 × 17 + 6 = 431” and reveals the dividend as 431. The full answer sentence is still hidden.
+479 − 29 = 450 The 18 cards on the left all have the same value.
 
-## Stop 9: Double-check
+## Stop 8: Reveal one divisor
 
 **Action**
 
-Select “Next.” Point to each green check card, then read the answer banner.
+Select **Next**. Compare the matching cards.
 
 **Ask**
 
-Do 431 and 25 satisfy both the division clue and the four-number sum?
+What is one divisor card worth?
 
 **Pause**
 
-Have students check the division first and the sum second.
+Ask why we divide by eighteen.
 
 **Say**
 
-The first lock checks the division: 431 divided by 25 gives quotient 17 and remainder 6. The second lock checks the total: 431 plus 25 plus 17 plus 6 equals 479. Both locks open, so the answer is confirmed: the dividend is 431, and the divisor is 25.
+Share four hundred and fifty equally among eighteen cards. Each is twenty-five. The remainder six is smaller than twenty-five, just as a remainder must be.
 
 **Screen check**
 
-The page shows “431 ÷ 25 = 17 remainder 6,” “431 + 25 + 17 + 6 = 479,” and the full answer for the first time.
+450 ÷ 18 = 25 The remainder 6 is less than the divisor 25.
 
-## Parameter branches
+## Stop 9: Rebuild the dividend
 
-- Select “Edit problem” to change the quotient, remainder, or four-number sum. “Apply and restart” returns the lesson to Stop 1 and recalculates all nine stops.
-- When the remainder is zero, Stop 2 explains an exact division and Stop 4 distinguishes the sources of the two zero positions. The card-swap reasoning remains the same.
-- If the swapped total cannot produce a whole-number divisor, or if the remainder is not smaller than the divisor, the settings dialog explains the conflict and does not create a false lesson state.
-- For a large quotient, repeated cards are visually compressed with the exact total clearly labelled; the mathematics is not shortened.
+**Action**
+
+Select **Next**. Point to the original divisor returning to its place.
+
+**Ask**
+
+How many divisor cards go back into the dividend?
+
+**Pause**
+
+Listen for seventeen or eighteen before explaining.
+
+**Say**
+
+The original divisor has to stay outside. Only seventeen groups of twenty-five belong inside the dividend, along with the six left over. Work that out first.
+
+**Screen check**
+
+Use 17 and put back the 6 from inside. Work out 25 × 17 + 6.
+
+## Stop 10: Check both clues
+
+**Action**
+
+Select **Next**. Read across the four restored cards.
+
+**Ask**
+
+Do the division and the four-card sum both check out?
+
+**Pause**
+
+Ask for the division check and then the sum.
+
+**Say**
+
+Four hundred and thirty-one divided by twenty-five gives seventeen with six left over. The four numbers add up to four hundred and seventy-nine. The dividend is four hundred and thirty-one. The divisor is twenty-five.
+
+**Screen check**
+
+✓ 431 ÷ 25 = 17 R 6　　 431 + 25 + 17 + 6 = 479 The dividend is 431. The divisor is 25.

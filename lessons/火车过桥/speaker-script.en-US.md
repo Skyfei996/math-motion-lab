@@ -5,6 +5,8 @@
 - Suggested duration: 12–15 minutes
 - Default values: train length 800 m, bridge length 1600 m, distance travelled each second 40 m
 - Teacher cues: The **Action** notes are for the teacher and are not meant to be read aloud. Ask and pause before selecting **Next**. On motion pages, the teacher controls **Play motion / Pause / Replay**. The imaginary walker is only a speed model; 40 metres per second is not a realistic running speed.
+- Click the scene to advance or select a numbered stop to jump. On pages 3, 6 and 8, drag the slider to inspect a position. The demonstration compresses time, so read the on-screen clock.
+- Select **Change values**, enter positive whole numbers and select **Apply and restart**. Read the updated values. If the scene says “Diagram not to scale,” use the labels for lengths.
 
 ## Stop 1: Read
 
@@ -48,7 +50,7 @@ We will begin with an imaginary experiment. This is not a realistic running spee
 
 **Screen check**
 
-The same complete bridge is visible. The walker stands at 0 m, the sign says “Every 1 second, move 40 m,” and no division is shown yet.
+The walker stands at 0 m, the sign reads “40 m/s,” and no division is shown yet.
 
 ## Stop 3: Walker moves
 
@@ -92,11 +94,11 @@ Only now do we write the motion as division. Dividing 1600 by 40 counts how many
 
 **Screen check**
 
-The walker is at the far end of the complete bridge. The working shows “Time = number of one-second distances,” “Time = distance ÷ distance travelled each second,” and “1600 ÷ 40 = 40 s.”
+The walker is at the far end. The ticks on the path mark one-second intervals. The stage shows “Crossing time = bridge length ÷ distance per second” and “1600 ÷ 40 = 40 s.”
 
 **Conditional branch: the values do not divide evenly**
 
-Read only the matching screen branch. Count the complete one-second blocks, then identify the remaining distance that takes less than 1 second. The page displays the time to at most two decimal places.
+Read the number of whole seconds, then identify the remaining distance that takes less than one second. Times are shown to at most two decimal places. For more than 64 intervals the ticks are omitted, so use the calculation below.
 
 ## Stop 5: Before
 
@@ -162,7 +164,11 @@ The front and rear are exactly one train length apart. Although the front has re
 
 **Screen check**
 
-The complete solid train remains in the previous page's ending position: the front marker is at the far end, the rear marker remains on the bridge, and the gold measure reads “800 m remains.”
+The solid train stays at the previous stopping point. The front marker is at the far end, the rear marker is still on the bridge, and the gold measure reads “800 m left.”
+
+**Alternative lengths for stops 6 to 8**
+
+If both lengths are equal, the rear has just reached the entrance when the front reaches the far end. If the train is longer, the rear has yet to enter the bridge. Describe the actual position in each case. The gold line still shows one train length to go.
 
 ## Stop 8: Rear leaves
 
@@ -184,11 +190,11 @@ The pale train preserves the moment when the front reached the far end. The soli
 
 **Screen check**
 
-Extra time grows from 0 s to 20 s and extra distance from 0 m to 800 m. The pale starting position remains visible, and the rear finishes exactly at the far end.
+Extra time grows from 0 s to 20 s and extra distance from 0 m to 800 m. The pale starting position remains visible. The gold line shrinks until the rear reaches the far end, then the label shows “800 ÷ 40 = 20 s.”
 
 **Conditional branch: the extra distance is not a whole number of seconds**
 
-Count the complete one-second blocks and the remaining distance. Then read the exact decimal or approximate time currently shown on screen.
+Read the whole seconds and remaining distance above the train. Then read the exact decimal or approximate time on the gold label.
 
 ## Stop 9: Verify
 
@@ -210,8 +216,8 @@ In the final position, the rear has just left the far end and the whole train is
 
 **Screen check**
 
-The top of the final page retains the complete bridge and the train with its rear just leaving. “Bridge 1600 m” aligns exactly below the bridge, and “Train 800 m” aligns exactly below the train. The page also shows “1600 + 800 = 2400 m,” “(1600 + 800) ÷ 40 = 60 s,” “60 × 40 = 2400 m,” and “Answer: It takes 60 s.”
+“Bridge 1600 m” and “Train 800 m” align with the bridge and train. The page shows “1600 + 800 = 2400 m,” “(1600 + 800) ÷ 40 = 60 s,” “60 × 40 = 2400 m,” and “The crossing takes 60 s.”
 
 **Conditional branch**
 
-For an exact decimal, multiply that decimal by the speed to verify the complete distance. When the page says “about,” explain that the displayed time has been rounded to at most two decimal places and read the approximate answer shown.
+For an exact decimal, multiply the time by the speed. When the page says “about” or “under 0.01 s,” multiply the number of whole seconds by the speed, then add the remaining metres to check the total distance. Read the displayed time.

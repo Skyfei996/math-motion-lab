@@ -36,31 +36,31 @@
         },
         parallel: {
           title: "\u5e73\u884c\u7ebf\u4e0e\u76f8\u4ea4\u7ebf",
-          summary: "\u62d6\u52a8\u89d2\u5ea6\u548c\u95f4\u8ddd\uff0c\u89c2\u5bdf\u4e24\u6761\u76f4\u7ebf\u4f1a\u4e0d\u4f1a\u76f8\u4ea4\u3002",
+          summary: "在同一张纸上延长两组直线，观察间距和交点。",
           grade: "\u56db\u5e74\u7ea7",
-          interaction: "\u62d6\u7ebf / \u8c03\u89d2\u5ea6"
+          interaction: "延长直线 / 改变夹角"
         },
         squares: {
           title: "\u4e24\u4e2a\u6b63\u65b9\u5f62\u5408\u6210\u957f\u65b9\u5f62",
-          summary: "\u62d6\u52a8\u6b63\u65b9\u5f62\u5408\u5e76\uff0c\u89c2\u5bdf\u4e3a\u4ec0\u4e48\u5468\u957f\u4f1a\u5c11\u4e24\u6761\u8fb9\u3002",
+          summary: "把两块正方形木板拼在一起，沿外圈量一量周长有什么变化。",
           grade: "\u56db\u5e74\u7ea7",
           interaction: "\u62d6\u65b9\u5757 / \u6539\u8fb9\u957f"
         },
         divisionFractions: {
           title: "\u5e73\u5747\u5206\u4e0e\u5206\u6570",
-          summary: "\u628a\u6574\u4f53\u5e73\u5747\u5206\uff0c\u7406\u89e3\u9664\u6cd5\u548c\u5206\u6570\u6765\u81ea\u540c\u4e00\u4ef6\u4e8b\u3002",
+          summary: "把饼干平均分给大家，再切一板巧克力，比较每人几块和取了几分之几。",
           grade: "\u56db\u5e74\u7ea7",
           interaction: "\u5206\u7ec4 / \u5207\u5757"
         },
         vehicleRental: {
           title: "\u79df\u8f66\u600e\u6837\u6700\u7701\u94b1",
-          summary: "\u628a\u8001\u5e08\u3001\u5b66\u751f\u3001\u8f66\u7684\u5ea7\u4f4d\u548c\u79df\u91d1\u90fd\u53d8\u6210\u53ef\u8c03\u53c2\u6570\uff0c\u6bd4\u8f83\u6bcf\u79cd\u79df\u8f66\u65b9\u6848\u3002",
+          summary: "从全租大车开始，每次少一辆，用最少的小车补座位，最后比较总价。",
           grade: "\u56db\u5e74\u7ea7",
           interaction: "\u6539\u53c2\u6570 / \u770b\u65b9\u6848"
         },
         notebookPromotion: {
-          title: "\u4e705\u90011\u4e70\u7b14\u8bb0\u672c",
-          summary: "\u628a\u201c\u4e705\u672c\u90011\u672c\u201d\u770b\u6210\u4e00\u7ec46\u672c\uff0c\u7528\u5206\u7ec4\u548c\u4f59\u6570\u7b97\u51fa\u6700\u5c11\u4ed8\u94b1\u7684\u672c\u6570\u4e0e\u603b\u4ef7\u3002",
+          title: "买 5 送 1 买笔记本",
+          summary: "把买 5 本送 1 本的笔记本摆成组，看看少付一本的钱还够不够分。",
           grade: "\u4e09\u5e74\u7ea7",
           interaction: "\u5206\u7ec4 / \u56de\u5934\u9a8c\u7b97"
         },
@@ -69,6 +69,12 @@
           summary: "\u5148\u628a\u6240\u6709\u52a8\u7269\u90fd\u5f53\u6210\u9e21\uff0c\u518d\u770b\u591a\u51fa\u7684\u817f\u4e3a\u4ec0\u4e48\u6bcf2\u6761\u5c31\u5bf9\u5e941\u53ea\u5154\u5b50\u3002",
           grade: "\u56db\u5e74\u7ea7",
           interaction: "\u4e0a\u4e00\u9875 / \u4e0b\u4e00\u9875"
+        },
+        chickenRabbitFarm: {
+          title: "鸡兔同笼·牧场版",
+          summary: "先把动物都当成鸡，再把少算的腿两两配对，看看哪几只会变成兔子。",
+          grade: "四年级",
+          interaction: "改题 / 逐步演示"
         },
         chickenRabbitScene: {
           title: "鸡兔同笼·逐步讲解",
@@ -84,49 +90,49 @@
         },
         penTransfer: {
           title: "\u94a2\u7b14\u642c\u5bb6\u500d\u6570\u95ee\u9898",
-          summary: "\u7528\u603b\u6570\u4e0d\u53d8\u548c\u201c8\u4efd\uff0b1\u4efd\u201d\u7684\u753b\u9762\uff0c\u770b\u6e05\u5c0f\u9752\u5e94\u8be5\u7ed9\u5c0f\u5b81\u591a\u5c11\u652f\u94a2\u7b14\u3002",
+          summary: "在两个笔盒中分出同样多的份，看看要搬走几支钢笔才能达到指定的倍数。",
           grade: "\u56db\u5e74\u7ea7",
           interaction: "\u5206\u4efd / \u642c\u94a2\u7b14"
         },
         bookshelfMultiple: {
           title: "两个书架原来各有多少本书",
-          summary: "在左右两个真实书架上逐步取书、放书、分份与还原，用同一场景看清相差本数和份数差。",
+          summary: "沿着书脊原来的位置，看取书和添书怎样拉大差距，再用份数倒推原数。",
           grade: "四年级",
           interaction: "点击舞台 / 键盘推进"
         },
         boxTransferDifference: {
           title: "甲乙两箱原来各有多少袋洗衣粉",
-          summary: "在同一对箱子上移动4袋、去掉多出的6袋、平均分再倒推，看清总数不变的和差关系。",
+          summary: "在两个箱子之间移动 4 袋，暂时拿开多出的 6 袋，再平分、还原。",
           grade: "四年级",
           interaction: "移动 / 平分 / 倒推"
         },
         quotientRemainderSum: {
           title: "\u6570\u5b57\u6362\u5361\u7834\u6848",
-          summary: "\u628a\u88ab\u9664\u6570\u6362\u6210\u201c\u5546\u4e2a\u9664\u6570\uff0b\u4f59\u6570\u201d\uff0c\u627e\u56de\u85cf\u5728\u56db\u6570\u603b\u548c\u91cc\u7684\u88ab\u9664\u6570\u548c\u9664\u6570\u3002",
+          summary: "把被除数换成等值的数字卡，找出两张余数卡，再还原原来的除法。",
           grade: "\u56db\u5e74\u7ea7",
           interaction: "\u6362\u5361 / \u5408\u5e76\u540c\u7c7b"
         },
         waterMeasure: {
-          title: "\u91cf\u51fa1100\u6beb\u5347\u7684\u6c34",
-          summary: "\u5148\u7528800\u6beb\u5347\u74f6\u548c500\u6beb\u5347\u74f6\u91cf\u51fa300\u6beb\u5347\uff0c\u518d\u8865\u4e00\u6ee1800\u6beb\u5347\u74f6\uff0c\u7528\u6c34\u4f4d\u53d8\u5316\u9a8c\u8bc1\u7ed3\u679c\u3002",
+          title: "量出 1100 毫升的水",
+          summary: "只有 800 毫升和 500 毫升的无刻度瓶。观察每次倒水后，两个瓶子和接水盆里的水量怎样变化。",
           grade: "\u56db\u5e74\u7ea7",
           interaction: "\u5012\u6c34 / \u770b\u6c34\u4f4d"
         },
         cupBottleWeight: {
           title: "一杯水和一个空瓶各重多少克",
-          summary: "对齐两次称重，去掉相同的空瓶和水量，让多出的2杯水与多出的160克建立对应。",
+          summary: "对齐两次称重，划掉相同的部分，找出哪几杯水造成了重量差。",
           grade: "三年级",
           interaction: "对齐 / 消去 / 检验"
         },
         trailingZeros: {
-          title: "\u4e58\u79ef\u672b\u5c3e\u76840",
-          summary: "\u4ece\u4e585\u7684\u6b63\u53cd\u4f8b\u5f00\u59cb\uff0c\u53ea\u770b\u4e2a\u4f4d\uff0c\u9010\u4e2a\u9501\u5b9a\u4e58\u79ef\u672b\u5c3e\u76840\u3002",
+          title: "乘积末尾的 0",
+          summary: "先读星号题，再从乘 5 的例子找个位规律，一次确定一个末尾的 0，最后乘回检验。",
           grade: "\u56db\u81f3\u4e94\u5e74\u7ea7",
           interaction: "\u9010\u4e2a\u88650 / \u4fee\u6539\u9898\u76ee"
         },
         rectangleSquare: {
-          title: "\u957f\u65b9\u5f62\u53d8\u6210\u6b63\u65b9\u5f62",
-          summary: "\u5728\u540c\u4e00\u4e2a\u957f\u65b9\u5f62\u4e0a\u8fde\u7eed\u770b\u89c1\u52065\u4efd\u3001\u75591\u4efd\u548c\u5bbd\u6269\u59275\u500d\uff0c\u7406\u89e3\u4e3a\u4ec0\u4e48\u6700\u540e\u521a\u597d\u6210\u4e3a\u6b63\u65b9\u5f62\u3002",
+          title: "长方形变成正方形",
+          summary: "把长方形切成纸条，移成正方形。数清同一批纸条，再找边长并还原检验。",
           grade: "\u56db\u5e74\u7ea7",
           interaction: "\u8fde\u7eed\u53d8\u5316 / \u4fee\u6539\u9898\u76ee"
         },
@@ -143,13 +149,13 @@
           interaction: "逐格填数 / 验证路线"
         },
         magicSquareDoublyEven: {
-          title: "4的倍数阶幻方：X内外交换法",
+          title: "4 的倍数阶幻方：X 内外交换法",
           summary: "从顺序方阵出发，交换中心对称的搭档；看懂 X 内和 X 外两种对称答案。",
           grade: "五至六年级",
           interaction: "逐对交换 / 逐线验算"
         },
         magicSquareSinglyEven: {
-          title: "6、10、14、18阶幻方：四块拼接与换位法",
+          title: "6、10、14、18 阶幻方：四块拼接与换位法",
           summary: "把一个小奇数阶幻方拼成四块，再用换位带和中心修正完成大幻方。",
           grade: "五至六年级",
           interaction: "四块拼接 / 换位带"
@@ -226,31 +232,31 @@
         },
         parallel: {
           title: "Parallel and Intersecting Lines",
-          summary: "Drag the angle and spacing to see whether two lines will meet.",
+          summary: "Extend two pairs of lines on paper. Watch the gaps and look for a crossing.",
           grade: "Grade 4",
-          interaction: "Drag lines / adjust angle"
+          interaction: "Extend lines / change angle"
         },
         squares: {
           title: "Two Squares Make a Rectangle",
-          summary: "Drag squares together and observe why the perimeter loses two sides.",
+          summary: "Slide square tiles together and measure the new outline.",
           grade: "Grade 4",
           interaction: "Drag blocks / change side length"
         },
         divisionFractions: {
           title: "Equal Sharing and Fractions",
-          summary: "Split a whole into equal parts and see how division and fractions come from the same idea.",
+          summary: "Share cookies and divide a chocolate bar. Compare a count with a fraction of a whole.",
           grade: "Grade 4",
           interaction: "Group / slice"
         },
         vehicleRental: {
           title: "Cheapest Vehicle Rental",
-          summary: "Change teachers, students, seats, and prices to compare every rental plan.",
+          summary: "Start with large buses only. Remove one at a time, fill the gap with small buses and compare costs.",
           grade: "Grade 4",
           interaction: "Change values / compare plans"
         },
         notebookPromotion: {
           title: "Buy 5, Get 1 Notebook Deal",
-          summary: "Treat five paid notebooks plus one free notebook as a group of six, then use grouping and a remainder to find the least paid count and total cost.",
+          summary: "Group the notebooks by offer. Would paying for one fewer still give everyone a notebook?",
           grade: "Grade 3",
           interaction: "Group / verify"
         },
@@ -259,6 +265,12 @@
           summary: "Assume every animal is a chicken, then see why every pair of extra legs identifies one rabbit.",
           grade: "Grade 4",
           interaction: "Previous / next"
+        },
+        chickenRabbitFarm: {
+          title: "Chickens and Rabbits · On the Farm",
+          summary: "Start with chickens, pair up the missing legs and see how each pair reveals a rabbit.",
+          grade: "Grade 4",
+          interaction: "Edit / step through"
         },
         chickenRabbitScene: {
           title: "Chickens and Rabbits · Scene Lesson",
@@ -274,49 +286,49 @@
         },
         penTransfer: {
           title: "Moving Pens: A Multiples Problem",
-          summary: "Keep the total fixed, build the final counts as equal parts, and find how many pens Qing gives Ning.",
+          summary: "Divide the pens into equal groups and work out how many must move between cases.",
           grade: "Grade 4",
           interaction: "Make parts / move pens"
         },
         bookshelfMultiple: {
           title: "How Many Books Did Each Shelf Start With?",
-          summary: "Remove, add, partition, and restore books on two fixed bookcases so the numerical gap and the extra parts stay visibly connected.",
+          summary: "Follow the original outlines on both shelves. Measure the new gap, then work backward to find the starting counts.",
           grade: "Grade 4",
           interaction: "Click stage / keyboard"
         },
         boxTransferDifference: {
           title: "How Many Detergent Bags Were in Each Box?",
-          summary: "Move bags between two fixed boxes, set aside the excess, share the remainder equally, then reverse the move.",
+          summary: "Move four bags, set aside the six extra bags, then share equally and reverse the move.",
           grade: "Grade 4",
           interaction: "Move / share / work back"
         },
         quotientRemainderSum: {
           title: "The Number-Card Mystery",
-          summary: "Replace the dividend with quotient-sized divisor cards and a remainder card, then recover both hidden numbers.",
+          summary: "Trade the dividend for equal-value cards. Find both remainder cards and rebuild the division.",
           grade: "Grade 4",
           interaction: "Swap cards / group matches"
         },
         waterMeasure: {
           title: "Measure 1100 mL of Water",
-          summary: "Use the difference between 800 mL and 500 mL to make 300 mL, then add one full 800 mL bottle and verify the water level.",
+          summary: "Use two unmarked bottles. Follow the water levels in both bottles and the basin after each pour.",
           grade: "Grade 4",
           interaction: "Pour water / watch levels"
         },
         cupBottleWeight: {
           title: "How Much Do One Cup of Water and the Empty Bottle Weigh?",
-          summary: "Align two weighings and remove the matching bottle and water so the two extra cups line up with the extra 160 grams.",
+          summary: "Line up two weighings and cross out the matching parts to see which cups account for the difference.",
           grade: "Grade 3",
           interaction: "Align / cancel / verify"
         },
         trailingZeros: {
           title: "Trailing Zeros in a Product",
-          summary: "Use examples and counterexamples with multiplication by 5, focus on the ones digit, and lock trailing zeros one at a time.",
+          summary: "Find the missing multiplier. Study the last digits of multiples of 5, secure one zero at a time and check the product.",
           grade: "Grades 4–5",
           interaction: "Build zeros / change values"
         },
         rectangleSquare: {
           title: "A Rectangle Becomes a Square",
-          summary: "Follow one rectangle as its length is split, one part remains, and its width grows until the result is exactly square.",
+          summary: "Cut a rectangle into strips and stack them to find the area and side of a square.",
           grade: "Grade 4",
           interaction: "Continuous change / change values"
         },
@@ -385,13 +397,12 @@
   const catalog = [
     { id: "perimeterShape", href: "lessons/周长不变形状变/index.html", category: "geometry", accent: "teal", preview: "perimeter-canvas" },
     { id: "piDiscovery", href: "lessons/pi-discovery/index.html", category: "geometry", accent: "blue", preview: "pi-discovery" },
-    { id: "parallel", href: "lessons/parallel-lines.html", category: "geometry", accent: "blue", preview: "parallel-lines" },
-    { id: "squares", href: "lessons/squares-rectangle.html", category: "geometry", accent: "gold", preview: "squares" },
-    { id: "divisionFractions", href: "lessons/division-fractions.html", category: "quantity", accent: "teal", preview: "equal-sharing" },
+    { id: "parallel", href: "lessons/平行线与相交线/index.html", category: "geometry", accent: "blue", preview: "parallel-lines" },
+    { id: "squares", href: "lessons/两个正方形合成长方形/index.html", category: "geometry", accent: "gold", preview: "squares" },
+    { id: "divisionFractions", href: "lessons/平均分与分数/index.html", category: "quantity", accent: "teal", preview: "equal-sharing" },
     { id: "vehicleRental", href: "lessons/租车怎样最省钱/index.html", category: "wordProblems", accent: "rose", preview: "vehicles" },
     { id: "notebookPromotion", href: "lessons/买5送1买笔记本/index.html", category: "wordProblems", accent: "gold", preview: "notebook-promotion" },
-    { id: "chickenRabbit", href: "lessons/鸡兔同笼/index.html", category: "wordProblems", accent: "gold", preview: "creatures" },
-    { id: "chickenRabbitScene", href: "lessons/鸡兔同笼-场景版/index.html", category: "wordProblems", accent: "gold", preview: "creatures-scene" },
+    { id: "chickenRabbitFarm", href: "lessons/鸡兔同笼-牧场版/index.html", category: "wordProblems", accent: "teal", preview: "farm" },
     { id: "penTransfer", href: "lessons/钢笔搬家倍数问题/index.html", category: "wordProblems", accent: "teal", preview: "pen-transfer" },
     { id: "bookshelfMultiple", href: "lessons/两个书架原来各有多少本书/index.html", category: "wordProblems", accent: "gold", preview: "bookshelf-multiple" },
     { id: "boxTransferDifference", href: "lessons/甲乙两箱原来各有多少袋洗衣粉/index.html", category: "wordProblems", accent: "teal", preview: "detergent-transfer" },

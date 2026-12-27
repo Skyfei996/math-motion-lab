@@ -1,214 +1,207 @@
-# Measure 1100 mL of Water — Teacher Script
+# Measure 1100 mL of Water
 
-- Grade: 4
-- Lesson path: `lessons/量出1100毫升的水/index.html`
-- Suggested duration: 8–10 minutes
-- Optional exploration: about 6–8 additional minutes
-- Default values: Bottle A 500 mL, Bottle B 800 mL, target 1100 mL
-- Teacher cue: “Action” describes what the teacher does on the page. “One operation” in exploration mode follows the counting rule stated in that section. At each “Pause,” wait for student thinking before continuing.
+`lessons/量出1100毫升的水/index.html`
 
-Parameter note: The page automatically calls the larger container the “large bottle” and the smaller one the “small bottle.” If Bottle A is larger, read the Bottle A branch shown on screen; if Bottle B is larger, read the Bottle B branch. Use only the capacities currently displayed. This lesson accepts targets that equal the large bottle plus the difference between the two bottles.
+Grade 4. Allow 10–15 minutes plus 8 for exploration. The 500 and 800 mL bottles must deliver 1100 mL.
 
-## Stop 1: Read the problem
+Teacher cues are silent. Read the opening problem first. From Stop 2, ask and wait before pressing Next. Say is the read-aloud text. Use Previous to revisit, Restart to repeat and Edit problem → Apply and restart to change the numbers. Read only the matching branch.
+
+## Stop 1: Meet the containers
 
 **Action**
 
-Open “Measure 1100 mL of Water” from the catalog and stay on the “Read” page.
+Open the lesson from the catalog. Leave the opening in view.
 
 **Ask**
 
-What do we know, and how much water must we measure?
+What do we know and what must we find?
 
 **Pause**
 
-Wait for students to identify a basin of water, an empty basin, a 500 mL bottle, an 800 mL bottle, and the 1100 mL target.
+Ask someone to point to the supply and the empty basin.
 
 **Say**
 
-We have one basin of water and one empty basin. The bottles hold 500 milliliters and 800 milliliters. They have no extra markings. Our job is to use only these two bottles to put exactly 1100 milliliters into the empty basin. We are reading the problem first, not pouring yet.
+Here’s a supply of water and an empty basin. The 500 and 800 mL bottles have no marks. How can we use just these bottles to put exactly 1100 mL in that basin?
 
 **Screen check**
 
-The stage shows the complete problem, both basins, both bottles, and the 1100 mL target. It does not show 300 mL or the final method.
+Neither bottle has measuring marks.
 
-## Stop 2: Fill the large bottle
+## Stop 2: Fill to the top
 
 **Action**
 
-Click “Next” to open “Fill the large bottle,” then let the water-level animation finish.
+Press Next and track both water levels. Wait until pouring stops.
 
 **Ask**
 
-Which bottle should we fill first?
+How can we get exactly one large bottleful?
 
 **Pause**
 
-Let students identify the 800 mL bottle and watch its water level rise from empty to full.
+Ask which water level we can trust.
 
 **Say**
 
-First, take water from the source basin and fill the 800 mL bottle. The large bottle now holds exactly 800 mL. We have not poured into the small bottle or the measuring basin yet.
+Halfway up would be a guess. At the top, we know the exact amount. This full bottle holds 800 mL.
 
 **Screen check**
 
-The animation plays once. When it ends, the 800 mL bottle is full and the blackboard says “Large bottle full: 800 mL.”
+A full large bottle holds 800 mL.
 
-## Stop 3: Fill the small bottle
+## Stop 3: Catch the difference
 
 **Action**
 
-Click “Next” to open “Fill the small bottle,” then let the large-to-small pouring animation finish.
+Press Next and track both water levels. Wait until pouring stops.
 
 **Ask**
 
-The large bottle starts with 800 mL. How much remains after the 500 mL bottle is full?
+When the small bottle fills up, how much is left in the large one?
 
 **Pause**
 
-Let students watch the small bottle fill and the large bottle’s water level fall. Then invite a mental subtraction.
+Get a prediction first. Press Pause partway through and Play to resume.
 
 **Say**
 
-Use the large bottle to fill the 500 mL bottle and stop when the small bottle is full. Eight hundred minus five hundred is three hundred, so 300 mL remains in the large bottle.
+Every bit leaving the large bottle goes into the small one. Stop when the small one is full. It took 500 mL, leaving exactly 300 mL.
 
 **Screen check**
 
-When the animation ends, the small bottle is full with 500 mL and the large bottle holds 300 mL. The blackboard reads `800 − 500 = 300 mL`.
+800 − 500 = 300 mL　Stop as soon as the small bottle is full. The two amounts still add up to the same total.
 
-## Stop 4: Pour into the measuring basin
+## Stop 4: Save the remainder
 
 **Action**
 
-Click “Next” to open “Pour into the basin,” then let the large bottle pour its remaining 300 mL into the basin.
+Press Next and track both water levels. Wait until pouring stops.
 
 **Ask**
 
-Once the basin has 300 mL, how much more is needed to reach 1100 mL?
+Which bottle holds the leftover water we want to save?
 
 **Pause**
 
-When the animation ends, wait for students to calculate `1100 − 300` and state the result.
+Have a student point to the bottle holding 300 mL.
 
 **Say**
 
-Pour the 300 mL remaining in the large bottle into the measuring basin. We still need `1100 − 300 = 800` mL. That is exactly one full large bottle.
+The full bottle looks tempting. The amount we want is in the large bottle, so empty that one into the collecting basin. Leave the small one alone.
 
 **Screen check**
 
-When the animation ends, the large bottle is empty and the basin holds 300 mL. The stage highlights “800 mL still needed—exactly one full large bottle.” The blackboard shows `800 − 500 = 300` and `1100 − 300 = 800 mL`.
+Put the remaining 300 mL in the collecting basin.
 
-## Stop 5: Fill the large bottle again
+## Stop 5: Find what is missing
 
 **Action**
 
-Click “Next” to open “Refill the large bottle,” then let its water level rise to 800 mL.
+Press Next and follow the change.
 
 **Ask**
 
-We still need 800 mL. Which bottle should we fill?
+How much more do we need in the basin?
 
 **Pause**
 
-Wait for students to identify the 800 mL bottle, then let the filling animation finish.
+Point out the amount already saved and the target.
 
 **Say**
 
-Fill the 800 mL bottle again. Leave the 300 mL already in the basin where it is. This full large bottle is exactly the 800 mL still needed.
+We saved 300 mL. Take that from our goal of 1100 mL. The missing 800 mL matches the large bottle.
 
 **Screen check**
 
-When the animation ends, the basin still holds 300 mL and the large bottle is full with 800 mL. The blackboard shows “Still needed: 800 mL” and “Large bottle full: 800 mL.”
+1100 − 300 = 800 mL　Match the missing amount to a bottle.
 
-## Stop 6: Pour the large bottle into the basin
+## Stop 6: Refill the large bottle
 
 **Action**
 
-Click “Next” to open “Pour the large bottle,” then let the bottle-emptying and basin-filling animations finish.
+Press Next and track both water levels. Wait until pouring stops.
 
 **Ask**
 
-The basin already has 300 mL. What is the total after adding 800 mL?
+How can we get the missing amount in one fill?
 
 **Pause**
 
-Wait for students to state `300 + 800 = 1100`, then summarize the complete method.
+Ask whether the saved water will change.
 
 **Say**
 
-Pour the full 800 mL bottle into the basin. When the bottle is empty, the basin holds `300 + 800 = 1100` mL. Answer: Put 300 mL into the empty basin first, then add one full 800 mL bottle to measure exactly 1100 mL.
+Keep those 300 mL safe. Fill the large bottle again from the supply. Now we have exactly the extra water we need.
 
 **Screen check**
 
-When the animation ends, the large bottle is empty and the water settles at about 61.8% of the basin’s usable height. This level represents 1100 mL; it does not imply that the basin’s capacity is 1100 mL. The page shows `800 − 500 = 300`, `300 + 800 = 1100 mL`, and the complete answer.
+Refill the large bottle for another 800 mL.
 
-## Exploration: Why 100 mL is possible
+## Stop 7: Combine the pours
 
 **Action**
 
-On the final page, click “Explore more pours.” Stay on the ready state before clicking “Next operation.”
+Press Next and track both water levels. Wait until pouring stops.
 
 **Ask**
 
-If we keep comparing the differences made by 500 mL and 800 mL, what is the smallest amount we reach?
+Where will the water level end up after this pour?
 
 **Pause**
 
-Guide students through `800 − 500 = 300`, `500 − 300 = 200`, and `300 − 200 = 100`.
+Use the dashed line to locate the first pour.
 
 **Say**
 
-Both bottle capacities are multiples of 100 mL. Filling, emptying, and pouring between the bottles can only change the amounts in 100 mL steps. Therefore, 100 mL is their smallest common water unit. We can measure 100, 200, 300, and every other multiple of 100 mL. A target that is not a multiple of 100, such as 150 mL, cannot be measured exactly with these unmarked bottles.
+The dashed line shows where we started. Pour in the 800 mL. Watch how much higher the water rises.
 
 **Screen check**
 
-The page shows the three-part difference chain and “Smallest common water unit: 100 mL.” The default target is 100 mL. The board says “Minimum: 9 operations,” while all four containers remain in their initial state.
+The dashed line shows the previous level in the basin.
 
-## Exploration: Measure 100 mL in nine minimum operations
+## Stop 8: Check both pours
 
 **Action**
 
-Click “Next operation” once after explaining each line, and let the water-level, bottle-tilt, and flow animations finish. On this page, one operation means filling one bottle, emptying one bottle back into the source, pouring between bottles, or pouring one bottle into the target basin.
-
-**Route to narrate**
-
-1. Fill the 800 mL bottle: small 0, large 800, basin 0.
-2. Use it to fill the 500 mL bottle: small 500, large 300, basin 0.
-3. Empty the small bottle back into the source: small 0, large 300, basin 0.
-4. Pour the large bottle’s 300 mL into the small bottle: small 300, large 0, basin 0.
-5. Fill the large bottle again: small 300, large 800, basin 0.
-6. Use the large bottle to top up the small bottle: small 500, large 600, basin 0.
-7. Empty the small bottle back into the source: small 0, large 600, basin 0.
-8. Use the large bottle to fill the small bottle again: small 500, large 100, basin 0.
-9. Pour the large bottle’s remaining 100 mL into the target basin: small 500, large 0, basin 100.
+Press Next and follow the change.
 
 **Ask**
 
-Why can the page call nine operations the minimum, rather than merely one method that happens to use nine operations?
+Do the two pours add up to our target?
 
 **Pause**
 
-Invite a prediction, then point to the “first arrival” explanation on the board.
+Have students identify the water above and below the line.
 
 **Say**
 
-The page checks every state reachable in one operation, then every state reachable in two, then three, layer by layer. No route from zero through eight operations puts 100 mL into the target basin. The first arrival occurs at operation nine, so nine is the minimum.
+The first 300 mL came from the difference in capacity. The next 800 mL came from one full bottle. Together they make 1100 mL. We never counted the water still in the small bottle.
 
 **Screen check**
 
-Each animation plays once, and the ending amounts match the route above. After operation nine, the target basin reads 100 mL and the board explains that every route through eight operations failed before the first arrival at nine.
+300 + 800 = 1100 mL　Fill the small bottle from the large one. Save the remaining 300 mL, then add a full large bottle.
 
-## Exploration: Challenge another target
+## Parameter changes
 
-**Action**
+For a pour, press Pause, drag the slider, then press Play. Replay repeats that pour alone. Halfway through Stop 3 the large bottle holds 550 mL and the small one 250 mL. Reduced motion shows the endpoint. Roles follow capacity. With A at 900 and B at 500, set a target of 1300 mL and save 400 mL first. Equal bottles or a target other than the difference plus one full large bottle trigger a correction prompt.
 
-Enter a target such as 200, 300, 1100, or 1400 in the “Measure” field. Click “Find the minimum,” then use “Next operation” to play the newly calculated shortest route.
+### Explore pouring
 
-**Ask**
+Press Explore, enter 100 and select Find shortest route. Ask what unit fits both bottles. Before pouring, press Next once per difference. Read 800 − 500 = 300, 500 − 300 = 200 and 300 − 200 = 100. Use the smaller amount to measure the larger, then repeat with the remainder. Press Next again. A unit of 100 mL fits 8 times in the large bottle and 5 times in the small one. If one capacity divides the other exactly, go straight to the unit counts. Fill a bottle, empty it, or pour until the source is empty or the other bottle is full. Only whole pours into the collecting basin are allowed. Water there stays put. Starting with whole units, every move transfers whole units too.
 
-Which targets can be measured exactly? Does a larger target always require more operations?
+For each move predict the destination, press Next once and read the three amounts in mL.
 
-**Say**
+| Move | Large | Small | Basin |
+| --- | ---: | ---: | ---: |
+| 1. Fill large | 800 | 0 | 0 |
+| 2. Top up small | 300 | 500 | 0 |
+| 3. Empty small into supply | 300 | 0 | 0 |
+| 4. Move remainder to small | 0 | 300 | 0 |
+| 5. Fill large | 800 | 300 | 0 |
+| 6. Top up small | 600 | 500 | 0 |
+| 7. Empty small into supply | 600 | 0 | 0 |
+| 8. Fill small again | 100 | 500 | 0 |
+| 9. Pour large into basin | 0 | 500 | 100 |
 
-An exact target must be a multiple of 100 mL. Once 100 mL can be measured, repeated measuring and saving in the target basin can build any multiple of 100. For a particular target, however, there may be a shorter route than repeating the 100 mL routine. For example, 1100 mL needs only the five operations from the main lesson. The minimum depends on useful full bottles and remainders, not only on the target’s size.
-
-Entering 150 mL produces a message that the target is not a multiple of 100 and cannot be measured exactly. For every new valid target, the page recalculates the minimum count and every container state; these are not fixed answers.
+Press Next once more. Ask why eight moves cannot work. Every route of up to eight moves was checked. The first success took nine. Try 150 mL to see the whole-unit warning. If the search is too large, use smaller amounts. A search limit does not mean impossible. Original lesson returns to the main problem.

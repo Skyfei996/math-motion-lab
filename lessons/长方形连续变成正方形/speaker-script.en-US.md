@@ -1,291 +1,395 @@
-# “How Does the Same Rectangle Become a Square?” Speaker Script
+# A Rectangle Becomes a Square · Teaching notes
 
-- Grade: Grade 4
-- Lesson path: `lessons/长方形连续变成正方形/index.html`
-- Suggested duration: 18–22 minutes
-- Default values: rectangle area 225 square metres; divide the length by 5 and multiply the width by 5
-- Teacher cues: At each stop, read “Ask,” pause for students to inspect the diagram, then read “Say.” Select “Next” to continue. “Change values” restarts the lesson at page 1.
+Grade 4. Allow 15 to 20 minutes.
 
-## Stop 1: Start
+Lesson file `lessons/长方形连续变成正方形/index.html`
 
-**Action**
+Start with 225 m². Divide the length by 5 and multiply the width by 5. At stop 4 use Pause, the slider, Play or Replay.
 
-Open the lesson and stay on page 1, “Start.”
+Bold headings are teacher cues. Read the opening problem in full. At later stops ask first, wait for a prediction, then use the action and explain the result. Use Previous to revisit evidence. Choose Edit problem, then Apply and restart to change the example.
 
-**Ask**
-
-Has the rectangle been split yet?
-
-**Pause**
-
-Ask students to point to the long side and the short side, then confirm that there are no dividing lines.
-
-**Say**
-
-We begin with one complete rectangle. Its area is 225 square metres. The problem tells us that the length will be divided by 5 and the width will be multiplied by 5, but neither change has happened yet. Every later change will happen to this same diagram in the same position.
-
-**Screen check**
-
-The stage shows one uncut rectangle. The working reads “Rectangle area = 225 square metres,” with no square side revealed.
-
-## Stop 2: Split 5
+## Stop 1: Read
 
 **Action**
 
-Select “Next” to move to “Split 5.”
+Read the problem with the uncut rectangle in view.
 
 **Ask**
 
-What fraction of the original length is each part?
+In your own words, what do you know and what do you need to find?
 
 **Pause**
 
-Count all five parts from left to right and wait for “one fifth.”
+Have someone describe both changes.
 
 **Say**
 
-The rectangle has not moved or changed scale. Four dividing lines have appeared inside the original outline, making five equal lengths. Each part is the original length divided by 5.
+We know the rectangle’s area. We need the square’s area and side. Point to the dimension we divide and the one we multiply.
 
 **Screen check**
 
-The position and outside outline are unchanged. Five equal parts appear, and the working reads “Original length ÷ 5 = each part’s length.”
+A rectangle covers 225 m². Dividing its length by 5 and multiplying its width by 5 makes a square. What are the square’s area and side length?
 
-## Stop 3: Keep 1
+## Stop 2: Cut
 
 **Action**
 
-Select “Next” to move to “Keep 1.”
+Select Next. Count the strips along the length.
 
 **Ask**
 
-Has the width of the gold part changed?
+To divide the length by 5, how many equal strips do we need?
 
 **Pause**
 
-Let students compare the height of the gold part with the original height before answering “no.”
+Count pieces, not cuts.
 
 **Say**
 
-The first part is highlighted, while the other four parts fade but remain visible. Only the length has changed: the gold part is one fifth of the original length. Its width is still exactly the original width.
+Four cuts give five equal strips. Each strip has one fifth of the original length.
 
 **Screen check**
 
-The first part is gold and the other four are faint. The label says “Keep 1 part = 1/5 of the length,” and the working shows the new length calculation.
+Original length ÷ 5 = length of one strip
 
-## Stop 4: Width ×5
+Every strip has the same length and the same width.
+
+## Stop 3: One strip
 
 **Action**
 
-Select “Next” to move to “Width ×5.”
+Select Next. Point to the gold strip and its width.
 
 **Ask**
 
-How many original widths are now stacked vertically?
+Look at the gold strip. Has its width changed?
 
 **Pause**
 
-Count the vertical bands to five, then ask students to compare the horizontal and vertical sides.
+Predict whether stacking the others above it will increase the area.
 
 **Say**
 
-The gold band at the bottom is still the same part we kept. Four teal bands grow upward from its original position. Together there are five original widths, so the new width is the original width multiplied by 5. The horizontal and vertical sides now match exactly, making a square.
+This strip is shorter, but just as wide as before. Keep it here and follow the others.
 
 **Screen check**
 
-The original rectangle remains as a faint reference. A five-band square grows from the gold part, and the vertical guide reads “width × 5.”
+The length is now 1/5 of the original. The width is unchanged.
+
+Will the area increase if the other 4 go above it?
+
+## Stop 4: Stack
+
+**Action**
+
+Select Next. Pause halfway, count, then press Play.
+
+**Ask**
+
+How many original widths are stacked now?
+
+**Pause**
+
+Two strips have moved. Count three with the base.
+
+**Say**
+
+Now all five widths are stacked. Together they make one side of the square.
+
+**Screen check**
+
+Original width × 5 = side of the square
+
+The gold strip stayed put. Count the strips again.
 
 ## Stop 5: Area
 
 **Action**
 
-Select “Next” to move to “Area.”
+Select Next. Match the five pieces to the old outline.
 
 **Ask**
 
-Is the new area greater, smaller, or the same as the original area?
+How can we tell that the area stayed the same?
 
 **Pause**
 
-Ask students to reason from “keep 1/5 of the length” and “make the width 5 times as large.”
+Look for any missing piece, gap or overlap.
 
 **Say**
 
-Keeping one fifth of the length first makes the area one fifth as large. Multiplying the width by 5 then multiplies the area by 5. Dividing by 5 and multiplying by 5 balance each other, so the new shape has the same area as the original rectangle.
+Each strip has a fifth of the original area. All five fit together exactly. We still have 225 square meters.
 
 **Screen check**
 
-The square stays in the same position. The stage shows “Length: keep 1/5,” “Width: grow by 5,” and “1/5 × 5 = 1.” The complete answer is not shown.
+225 ÷ 5 × 5 = 225 m²
 
-## Stop 6: Find side
+We moved the same strips without gaps or overlaps.
+
+## Stop 6: Side length
 
 **Action**
 
-Select “Next” to move to “Find side.”
+Select Next. Point to the two question marks.
 
 **Ask**
 
-Which number times itself equals 225?
+What number times itself makes 225?
 
 **Pause**
 
-Before selecting Next, give students time to calculate mentally or with written multiplication.
+Ask why both boxes must hold the same number.
 
 **Say**
 
-A square has two equal side lengths, so we need the same number multiplied by itself. Both side labels remain as question marks. Which number times itself gives 225?
+Every side of a square is the same length. We need a number that gives 225 when multiplied by itself.
 
 **Screen check**
 
-The same square has “? m” on both sides. The working reads “□ m × □ m = 225 m²,” and 15 metres is not yet visible.
+□ × □ = 225
+
+The two boxes stand for the same length.
 
 ## Stop 7: Try 1–10
 
-**Action**　Select “Next” to move to “Try 1–10.”
+**Action**
 
-**Ask**　From 1 × 1 to 10 × 10, which result is closest to 225?
+Select Next. Read the numbers above and their products below.
 
-**Pause**　Read the results in order: 1, 4, 9, 16, 25, 36, 49, 64, 81, and 100.
+**Ask**
 
-**Say**　Each result comes from multiplying one number by itself. The products keep growing, but 10 × 10 is only 100, so the square’s side must be greater than 10.
+Try 1 through 10. Which products fall short?
 
-**Screen check**　Only ten number cards, from 1 to 10, are visible. Neither 15 nor 225 is shown.
+**Pause**
+
+Work out ten times ten.
+
+**Say**
+
+Up to ten the largest product is only one hundred. The side must be longer than ten meters.
+
+**Screen check**
+
+10 × 10 = 100 < 225
+
+A longer side always gives a larger square.
 
 ## Stop 8: Try 11–20
 
-**Action**　Select “Next” to move to “Try 11–20.”
+**Action**
 
-**Ask**　Starting from 11, which number is the strongest candidate to verify?
+Select Next. Read along the second row to the question mark.
 
-**Pause**　Compare 121, 144, 169, 196, and the next card without announcing 15 immediately.
+**Ask**
 
-**Say**　Fourteen times fourteen is 196, below 225. Sixteen times sixteen is 256, above 225. Fifteen, between 14 and 16, is the strongest candidate, but its result stays as a question mark for now.
+Does the table reach our target once we add the second row?
 
-**Screen check**　All cards from 1 to 20 are visible. The 15 × 15 card shows “?” instead of 225.
+**Pause**
 
-## Stop 9: Work out 15×15
+Look at both neighbors before filling in the blank.
 
-**Action**　Select “Next” to move to “Work out 15×15.”
+**Say**
 
-**Ask**　How can we calculate 15 × 15 without memorising the answer?
+Fourteen times fourteen is 196. Sixteen times sixteen is 256. Our target lies between. Let’s check two more clues.
 
-**Pause**　Have students calculate 15 × 10 and 15 × 5 before adding the parts.
+**Screen check**
 
-**Say**　Split the second 15 into 10 and 5. Fifteen times ten is 150, and fifteen times five is 75. Adding 150 and 75 gives 225, so 15 × 15 really is 225.
+20 × 20 = 400 > 225
 
-**Screen check**　The area bar is split into “15 × 10” and “15 × 5,” followed by 150 + 75 = 225.
+Leave the question mark for now. We will check by multiplication.
 
-## Stop 10: Check neighbours
+## Stop 9: Digits
 
-**Action**　Select “Next” to move to “Check neighbours.”
+**Action**
 
-**Ask**　Why can the side not be 14 metres or 16 metres?
+Select Next. Compare the first two-digit and three-digit numbers.
 
-**Pause**　Ask students to describe the three results as “too small, exact, too large.”
+**Ask**
 
-**Say**　Fourteen times fourteen is 196, below 225. Fifteen times fifteen is exactly 225. Sixteen times sixteen is 256, above 225. Fifteen is proved, not guessed.
+How many digits does the side length have?
 
-**Screen check**　Three comparison cards show 196, 225, and 256, with 225 confirmed in green.
+**Pause**
 
-## Stop 11: Core answer
+Rule out one digit and three digits.
 
-**Action**　Select “Next” to move to “Core answer.”
+**Say**
 
-**Ask**　What are the square’s area and side length?
+Ten times ten is 100. A hundred times a hundred is 10,000. With our target between them, the side has two digits.
 
-**Pause**　Ask students to state the complete answer and distinguish square metres from metres.
+**Screen check**
 
-**Say**　Dividing the length by 5 and multiplying the width by 5 keep the area unchanged, so the square’s area is 225 square metres. Since 15 × 15 = 225, the side length is 15 metres.
+At least 10, but less than 100.
 
-**Screen check**　Both sides of the same square are labelled 15 metres. The answer panel states area 225 square metres and side 15 metres.
+The side has 2 digits.
 
-## Stop 12: Extend: length
+## Stop 10: Narrow down
 
-**Action**　Select “Next” to move to “Extend: length.”
+**Action**
 
-**Ask**　The original length divided by 5 is 15 metres. What was the original length?
+Select Next. Compare the products for ten and twenty.
 
-**Pause**　Prompt students to reverse the operation by multiplying 15 by 5.
+**Ask**
 
-**Say**　Fifteen times five is 75, so the original rectangle’s length was 75 metres.
+Which consecutive tens bracket the side?
 
-**Screen check**　The original rectangle stays in place and its long side is labelled 75 metres; the 15-metre square remains the known reference.
+**Pause**
 
-## Stop 13: Extend: width
+Identify which falls short.
 
-**Action**　Select “Next” to move to “Extend: width.”
+**Say**
 
-**Ask**　The original width multiplied by 5 is 15 metres. What was the original width?
+One hundred falls short of 225. Four hundred goes beyond it. Our side is between ten and twenty meters.
 
-**Pause**　Split 15 metres into five equal parts and wait for 3 metres.
+**Screen check**
 
-**Say**　Fifteen divided by five is 3, so the original rectangle’s width was 3 metres.
+More than 10, at most 20.
 
-**Screen check**　The original rectangle is labelled 75 metres by 3 metres, while the square still grows from the first part.
+Compare the two products. Include the upper end if it matches.
 
-## Stop 14: Extend: check
+## Stop 11: Last digit
 
-**Action**　Select “Next” to move to “Extend: check.”
+**Action**
 
-**Ask**　Do 75 metres and 3 metres pass both the area check and the transformation check?
+Select Next. Read the products for zero through nine.
 
-**Pause**　Have students complete all three equations in order.
+**Ask**
 
-**Say**　Seventy-five times three is 225, so the original area is correct. Seventy-five divided by five is 15, and three times five is also 15. All three checks pass.
+Which last digits give a product ending in 5 when multiplied by themselves?
 
-**Screen check**　A green check panel shows 75 × 3 = 225, 75 ÷ 5 = 15, and 3 × 5 = 15.
+**Pause**
 
-## Stop 15: Extend: table
+Find a product ending in five.
 
-**Action**　Select “Next” to move to “Extend: table.”
+**Say**
 
-**Ask**　For a larger area, must we always test every number from 1?
+Only five times five ends in five. In our interval we should try fifteen. The last digit alone is not proof.
 
-**Pause**　Ask students to inspect both the size and the final digit of the results from 1 to 20.
+**Screen check**
 
-**Say**　No. Use the table as a map: find the approximate range, inspect the ones digit, and verify only a few candidates. The 15 × 15 = 225 card is now confirmed.
+Try 15 in this range.
 
-**Screen check**　The complete 1-to-20 table returns, with 15 × 15 = 225 highlighted in green.
+The last digit is a clue. Check the full product.
 
-## Stop 16: Extend: ones
+## Stop 12: Split and multiply
 
-**Action**　Select “Next” to move to “Extend: ones.”
+**Action**
 
-**Ask**　The area 225 ends in 5. What can the side end in?
+Select Next. Point to the two regions in the square.
 
-**Pause**　Inspect the final digit of each product from 0 × 0 to 9 × 9.
+**Ask**
 
-**Say**　Only 5 × 5 ends in 5, so an integer side must end in 5. This narrows the search, but it does not prove the complete side by itself.
+Split 15 into 10 and 5. How do the two areas add up?
 
-**Screen check**　Among ten ones-digit cards, only 5 is highlighted in gold.
+**Pause**
 
-## Stop 17: Extend: digits
+Calculate the two areas separately.
 
-**Action**　Select “Next” to move to “Extend: digits.”
+**Say**
 
-**Ask**　Does the side for area 225 have one, two, or three digits?
+Fifteen times ten gives 150, and fifteen times five gives 75. Together they make 225. Fifteen works.
 
-**Pause**　Compare 9 × 9 with 10 × 10, then 99 × 99 with 100 × 100.
+**Screen check**
 
-**Say**　A one-digit side gives at most 81, while a three-digit side gives at least 10,000. Area 225 therefore needs a two-digit side.
+150 + 75 = 225
 
-**Screen check**　Of the one-, two-, and three-digit gates, the two-digit gate is highlighted in teal.
+Together the two regions cover the square exactly.
 
-## Stop 18: Extend: combine
+## Stop 13: Compare
 
-**Action**　Select “Next” to move to “Extend: combine.”
+**Action**
 
-**Ask**　How do range, digits, and ones clues combine to find 15 quickly?
+Select Next. Read the three nearby products.
 
-**Pause**　Have students state the four numbered steps shown on screen.
+**Ask**
 
-**Say**　Use 10 × 10 = 100 and 20 × 20 = 400 to trap the side between 10 and 20. Because the target ends in 5, only 15 remains. Finally verify 15 × 15 = 225. The method is: digits, range, ones digit, multiply back.
+Would either neighboring number work?
 
-**Screen check**　The four-step method reads from left to right and ends with 15 × 15 = 225 confirmed.
+**Pause**
 
-## Conditional paths after changing values
+Ask for too small, just right and too big.
 
-Read only the branch that matches the values on screen.
+**Say**
 
-- Area 144 square metres, factor 3: the original dimensions are 36 metres by 4 metres; the new square is 12 metres by 12 metres, with area 144 square metres.
-- Area 400 square metres, factor 4: the original dimensions are 80 metres by 5 metres; the new square is 20 metres by 20 metres, with area 400 square metres.
-- If the dialog reports invalid values, stop the lesson. Follow the correction message, then select “Apply and restart.”
+Fourteen falls short and sixteen goes too far. A longer side always makes a larger area. Only fifteen works.
+
+**Screen check**
+
+14 × 14 < 225 < 16 × 16
+
+One is too small, the other too large. Moving farther away cannot help.
+
+## Stop 14: Original length
+
+**Action**
+
+Select Next. Count five equal lengths along the original outline.
+
+**Ask**
+
+How can we recover the original length from one side?
+
+**Pause**
+
+Ask how to undo division by five.
+
+**Say**
+
+Each strip is fifteen meters long. Five end to end give the original length of seventy-five meters.
+
+**Screen check**
+
+15 × 5 = 75 m
+
+Put 5 lengths of 15 m end to end.
+
+## Stop 15: Original width
+
+**Action**
+
+Select Next. Count the five layers along the upright side.
+
+**Ask**
+
+How wide is a single strip?
+
+**Pause**
+
+Point to the width of one layer.
+
+**Say**
+
+Share fifteen meters among five strips. Each is three meters wide. That was the original width.
+
+**Screen check**
+
+15 ÷ 5 = 3 m
+
+Split the vertical side equally. One part is the original width.
+
+## Stop 16: Verify
+
+**Action**
+
+Select Next. Match both original dimensions to the problem.
+
+**Ask**
+
+Do the original area and both new sides match the problem?
+
+**Pause**
+
+Check the area, then both sides.
+
+**Say**
+
+Seventy-five times three gives the original 225. Dividing seventy-five by five and multiplying three by five both give fifteen. The square covers 225 square meters and each side is fifteen meters.
+
+**Screen check**
+
+75 × 3 = 225　　 75 ÷ 5 = 3 × 5 = 15
+
+The square has area 225 m² and side length 15 m.
+
+## Use only the branch that matches the new problem
+
+For 144 and factor 3, endings 2 and 8 suggest 12 and 18. Only 12 × 12 gives 144. The original sides are 36 m and 4 m. For 400 and factor 4, include the upper end, 20. Recover 80 m and 5 m. For 4 and factor 2 the first row is enough. The side is 2 m. For 900 and factor 10 the table stops at 400, so try further tens to reach 30 m. Split a single digit or an exact ten into two nearly equal parts for the area check. Enter a whole number times itself with a side divisible by the factor, an integer from 2 to 10.

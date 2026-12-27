@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>鸡兔同笼 · Math Motion Lab</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css?v=1">
+</head>
+<body>
+  <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <path id="arrow" d="M4 12h16m-7-7 7 7-7 7"/>
+      <path id="reset" d="M3 4v6h6M3.3 10a9 9 0 1 1 .8 6"/>
+      <g id="chick" stroke="#603720" stroke-width="3" stroke-linejoin="round">
+        <path d="M-15-30C-25-47-10-49-8-43C-8-57 11-55 8-42C17-51 26-38 15-29" fill="#ff6552"/>
+        <path d="M0-35C24-35 40-19 40 4C40 26 24 33 0 33S-40 24-40 4C-40-18-25-35 0-35Z" fill="#ffca41"/>
+        <path d="M-38 5Q-35-32 0-33Q30-33 38-4Q40 24 0 24T-38 5" stroke="none" fill="#ffe574"/>
+        <use href="#face"/>
+        <path d="M-10 5Q0-8 10 5Q0 21-10 5" fill="#ff8d38"/>
+      </g>
+      <g id="bunny" stroke="#603720" stroke-width="3" stroke-linejoin="round">
+        <path d="M-25-21C-52-84-12-88-8-32H8C14-89 51-83 25-21" fill="white"/>
+        <path d="M-19-27Q-34-72-23-56L-14-26M19-27Q34-72 23-56L14-26" fill="#ffa5a1" stroke="none"/>
+        <path d="M-22-29Q0-39 22-29Q32-24 34-12C52 16 32 33 0 33S-52 16-34-12Q-32-24-22-29" fill="#fffdf7"/>
+        <use href="#face"/>
+        <path d="M-4 3Q0 1 4 3L0 7Z" fill="#ff9789" stroke-width="2"/>
+        <path d="M-9 9Q-5 16 0 8Q5 16 9 9" fill="none" stroke-width="2.5" stroke-linecap="round"/>
+      </g>
+      <g id="face" stroke="none">
+        <g fill="#402a25"><ellipse cx="-15" cy="-2" rx="4" ry="5.6"/><ellipse cx="15" cy="-2" rx="4" ry="5.6"/></g>
+        <g fill="white"><circle cx="-16" cy="-4" r="1.5"/><circle cx="14" cy="-4" r="1.5"/></g>
+        <g fill="#ff9881"><ellipse cx="-25" cy="7" rx="7" ry="4"/><ellipse cx="25" cy="7" rx="7" ry="4"/></g>
+      </g>
+      <g id="unknown">
+        <circle r="35" fill="#fffef9" stroke="#457699" stroke-width="3" stroke-dasharray="6 4"/>
+        <text y="15" font-size="44" text-anchor="middle" fill="#386589">?</text>
+      </g>
+      <g id="pair" fill="none" stroke-linecap="round" stroke-width="9">
+        <path d="M-23 27l-5 33h-6M23 27l5 33h6" stroke-linejoin="round"/>
+      </g>
+    </defs>
+  </svg>
+  <header>
+    <a class="tool" href="../../index.html" id="back"><svg class="left"><use href="#arrow"/></svg><span></span></a>
+    <i class="divider"></i>
+    <div class="brand">
+      <svg viewBox="0 0 40 36" aria-hidden="true">
+        <rect x="1" y="16" width="17" height="17" rx="5" fill="#3474ee" transform="rotate(-8 9 24)"/>
+        <circle cx="14" cy="7.5" r="6.5" fill="#ffaf23"/>
+        <path d="M27 11Q29 7 31 11L40 29Q41 33 37 33H23Q19 33 20 29Z" fill="#1eab92"/>
+      </svg>Math Motion Lab
+    </div>
+    <div class="tools">
+      <button id="edit" class="tool"><svg><path d="m15 5 4 4M4 20l5-1L21 7q1-1 0-2l-2-2q-1-1-2 0L5 15Z"/></svg><span></span></button>
+      <button id="lang" class="tool"><svg><circle cx="12" cy="12" r="9.5"/><path d="M3 12h18M12 2.5q-9 9.5 0 19 9-9.5 0-19Z"/></svg><span></span></button>
+      <i class="divider"></i>
+      <button id="fullscreen" class="tool"><svg><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></svg></button>
+    </div>
+  </header>
+  <main id="stage" tabindex="0" aria-labelledby="question">
+    <section id="intro">
+      <img src="farm.svg" class="cover" alt="" draggable="false">
+      <div class="copy">
+        <div class="subject">
+          <svg><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></svg><span></span>
+        </div>
+        <h1></h1>
+        <div id="story"></div>
+        <p id="prompt">
+          <svg viewBox="0 0 36 36" aria-hidden="true"><path d="M11 21a10 10 0 1 1 14 0l-2 5H13Z" fill="#ffda54" stroke="#714923"/><path d="M14 30h8m-6 3h4M3 15H1M35 15h-2M5 4l2 2m22 0 2-2M18 2V1" stroke="#714923"/><path d="m15 15 3 3 3-3m-3 3v7" stroke="#ad610d"/></svg>
+          <span></span>
+        </p>
+      </div>
+    </section>
+    <section id="lesson" hidden>
+      <div id="given"></div>
+      <h2 id="question"></h2>
+      <svg id="board" viewBox="0 0 1200 360" role="img">
+        <g id="animals"></g>
+        <g id="comparison" visibility="hidden">
+          <g transform="translate(414 277)"><use href="#pair" stroke="#147775"/><use href="#chick"/></g>
+          <path d="M513 293H687l-16-16m16 16-16 16" stroke="#345674" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="600" y="270" font-size="34" fill="#b63f21">+ 2</text>
+          <g transform="translate(786 277)"><use href="#pair" stroke="#147775"/><path d="M-8 26v34M8 26v34" stroke="#df5638" stroke-linecap="round" stroke-width="9"/><use href="#bunny"/></g>
+        </g>
+        <g id="extras"></g>
+        <g id="marks"></g>
+      </svg>
+      <div class="proof"><div id="formula"></div></div>
+    </section>
+  </main>
+  <footer>
+    <div class="position"><b id="step"></b><span id="total"></span><strong id="label"></strong></div>
+    <nav id="track"></nav>
+    <div class="actions">
+      <button id="restart" class="tool"><svg><use href="#reset"/></svg></button>
+      <button id="prev" class="btn"><svg class="left"><use href="#arrow"/></svg><span></span></button>
+      <button id="next" class="btn primary"><span></span><svg><use href="#arrow"/></svg></button>
+    </div>
+  </footer>
+  <div id="live" role="status" class="sr"></div>
+  <dialog aria-labelledby="editTitle">
+    <form novalidate>
+      <h2 id="editTitle"></h2>
+      <label><span id="headsLabel"></span><input name="heads" id="heads" inputmode="numeric" autocomplete="off" required></label>
+      <label><span id="legsLabel"></span><input name="legs" id="legs" inputmode="numeric" autocomplete="off" required></label>
+      <p id="error" role="alert"></p>
+      <div class="actions"><button type="button" class="btn" id="cancel"></button><button class="btn primary" id="apply"></button></div>
+    </form>
+  </dialog>
+  <script src="../../assets/lab-data.js?v=20261226"></script>
+  <script src="../../assets/lab-models.js?v=20261027"></script>
+  <script src="../../assets/lab-core.js"></script>
+  <script src="lesson.js?v=1"></script>
+</body>
+</html>

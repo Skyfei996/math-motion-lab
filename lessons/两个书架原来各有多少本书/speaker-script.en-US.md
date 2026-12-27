@@ -1,347 +1,297 @@
-# How Many Books Did Each Shelf Start With? — Teacher Script
+# Two Bookshelves · Teacher’s script
 
-- Grade: 4
-- Lesson path: `lessons/两个书架原来各有多少本书/index.html`
-- Suggested duration: 12–15 minutes
-- Default values: take 200 books from the first shelf, add 40 books to the second shelf, and the second shelf then has 3 times as many
-- Teacher controls: click the open stage or “Next”; Space, Arrow Right, and PageDown move forward; Arrow Left and PageUp move back
-- Teaching rule: Ask and pause before reading “Say.” Bold labels are teacher cues. After editing the problem, use the numbers currently shown on screen.
+Grade 4 · 12 to 15 minutes. Default values are 200 removed, 40 added and a final multiple of 3.
 
-## Stop 1: Read the whole problem
+Lesson path `lessons/两个书架原来各有多少本书/index.html`.
 
-**Action**
+The bold labels are teaching cues. Read the opening problem first. At each later stop, ask and wait before advancing. Explain what changed once the movement stops. Use **Previous** to review and **Restart** at the last stop to return to the beginning.
 
-Stay on the opening screen. Point to the two equal starting shelves, “Take out 200,” “Add 40,” and the 3-times relationship in the problem.
+## Changing the numbers
 
-**Ask**
+Select **Edit problem** and then **Apply and restart**. Replace the example numbers below with the values on screen. Use positive whole numbers, with a multiple of at least 2. If the sum of the changes does not divide by the multiple minus 1, use the message to revise the counts. With a multiple of 2 the gap is one part. When the drawing says it is not to scale, read the part labels rather than measuring lengths or counting spines.
 
-What facts do we know, and what must we find?
-
-**Pause**
-
-Wait for students to identify the equal start, both changes, the final multiple, and the unknown starting amount.
-
-**Say**
-
-The shelves start with the same number of books, but that number is unknown. The first shelf loses 200 books, and the second gains 40. After both changes, the second shelf has three times as many as the first. We will find the changed amounts first, then work backward.
-
-**Screen check**
-
-Two bookcases sit side by side with shells about 1.7 times as wide as they are high. Their starting counts are unknown. The numbers 240, 120, and 320 are not visible.
-
-## Stop 2: Take 200 from the first shelf
+## Stop 1: Find the starting point
 
 **Action**
 
-Click Next. Point to the hatched empty space that opens above the remaining books on the first shelf. Emphasize that the bookcase stays still while only the books change.
+Open the lesson. Read the problem and compare the two ends.
 
 **Ask**
 
-What changes when 200 books leave the first shelf?
+Tell a partner what you know and what you need to find.
 
 **Pause**
 
-Wait for students to describe a decrease and the empty space left behind.
+Ask when the two counts were equal.
 
 **Say**
 
-The shelves began equal. Removing 200 books makes the first shelf smaller by 200. The hatching marks the space left by the books that were removed.
+The shelves start with equal counts. We take books from one shelf and add books to the other. The multiple of three describes the result, not the starting point.
 
 **Screen check**
 
-The first bookcase shows hatched empty space, while the second keeps its starting amount. No answer is visible.
+Two shelves held equal numbers of books. We remove 200 from the first and add 40 to the second. The second now has 3 times as many as the first. How many were on each at the start?
 
-## Stop 3: Add 40 to the second shelf
+## Stop 2: Remove books
 
 **Action**
 
-Click Next. Point to the new gold books at the top of the second shelf, then to the 1-to-3 relationship in the middle.
+Select **Next**. Point to the space at the right of the first row.
 
 **Ask**
 
-How does adding 40 books to the second shelf change the gap?
+What gap appears when we take books from the first shelf?
 
 **Pause**
 
-Wait for students to explain that the gap grows again.
+Ask what the dashed line remembers.
 
 **Say**
 
-The first shelf has already lost 200 books. The second now gains 40 more. One side decreases while the other increases, so the distance between them grows from both directions.
+The second shelf has not changed. The first is short by two hundred books, so the gap is already two hundred.
 
 **Screen check**
 
-The first shelf keeps its hatched space, and a gold section appears at the top of the second shelf. Both bookcase shells remain fixed.
+The first shelf has 200 fewer books. The dashed line marks the original end of both rows.
 
-## Stop 4: Combine the changes into a 240-book gap
+## Stop 3: Add books
 
 **Action**
 
-Click Next. Point first to the removed section, then to the added section, and finally trace the middle brace.
+Select **Next**. Trace the gold spines past the dashed line.
 
 **Ask**
 
-What is the final difference, and why do we add 200 and 40?
+Does adding books to the second shelf widen or narrow the gap?
 
 **Pause**
 
-Let students state the calculation and explain that both changes widen the same gap.
+Let children predict whether to add or subtract.
 
 **Say**
 
-Removing 200 from the first shelf widens the gap by 200. Adding 40 to the second widens it by another 40. The final difference is 200 plus 40, or 240 books.
+One end moves left. The other moves right. Show with your hands what happens to the distance between them.
 
 **Screen check**
 
-The stage shows “240-book difference” and `200 + 40 = 240`, while both physical changes remain visible.
+The first loses 200. The second gains 40. Trace the gap from the end of one row to the end of the other.
 
-## Stop 5: Treat the first shelf as one part
+## Stop 4: Trace the difference
 
 **Action**
 
-Click Next. Point only to the books that remain on the first shelf.
+Select **Next**. Follow the bracket from end to end.
 
 **Ask**
 
-How many parts should the changed first shelf represent?
+Which two stretches make up the whole gap?
 
 **Pause**
 
-Wait for “one part.”
+Ask for the names of the two stretches.
 
 **Say**
 
-We do not need to guess the number of books yet. Treat all the books left on the first shelf as one part and use that as our comparison unit.
+First we pass the space for the two hundred missing books. Then we pass forty more books beyond the line. Together the gap is two hundred and forty.
 
 **Screen check**
 
-The remaining books on the first shelf are labeled “1 part.” The complete answer is still hidden.
+200 + 40 = 240 books Both changes pull the ends farther apart.
 
-## Stop 6: Build three equal parts on the second shelf
+## Stop 5: Identify one part
 
 **Action**
 
-Click Next. Point from bottom to top across the three equal rows on the second shelf.
+Select **Next**. Trace the bracket under the first row.
 
 **Ask**
 
-If the second shelf has three times as many, how many equal parts should it have?
+Which row should count as one part now?
 
 **Pause**
 
-Wait for students to describe three parts equal in size to the first shelf’s part.
+Check whether one part refers to before or after the changes.
 
 **Say**
 
-The first shelf is one part. Three times that amount is three equal parts, so each row on the second shelf represents one matching part.
+We compare with what remains on the first shelf. This entire row now counts as one part.
 
 **Screen check**
 
-The first shelf shows one part, the second shows three one-part labels, and the middle reads `1 : 3`. The shells do not move.
+What is left on the first shelf is 1 part.
 
-## Stop 7: Find the two extra parts
+## Stop 6: Mark three parts
 
 **Action**
 
-Click Next. Point to the one part both sides share, then to the two extra rows on the second shelf.
+Select **Next**. Point to the dividers in the lower row.
 
 **Ask**
 
-How many more parts does the second shelf have?
+How many matching parts fit on the second shelf?
 
 **Pause**
 
-Wait for `3 − 1 = 2`.
+Ask for a section matching the first row.
 
 **Say**
 
-The second shelf has three parts and the first has one. After matching the shared part, two extra parts remain. Those two parts make the difference.
+The second shelf has three times as many books as the first. Each of its three sections matches that whole first row.
 
 **Screen check**
 
-The two extra parts are highlighted, and the stage shows “2 extra parts” with `3 − 1 = 2`.
+The first has 1 part. The second has 3 parts.
 
-## Stop 8: Match two parts to 240 books
+## Stop 7: Find the extra parts
 
 **Action**
 
-Click Next. Connect the “2 parts = 240 books” brace to the highlighted extra rows.
+Select **Next**. Point beyond the matching section.
 
 **Ask**
 
-Which visible section matches the 240-book difference?
+After matching the first part, how many extra parts remain?
 
 **Pause**
 
-Wait for students to point to the two extra parts on the second shelf.
+Ask why we cannot divide the difference by three.
 
 **Say**
 
-The two changes gave us a 240-book difference, and the multiple gave us a two-part difference. These are two ways of describing the same gap.
+Both shelves have the first part in common. Three parts minus one part leaves two extra parts. Only those two account for the difference of two hundred and forty.
 
 **Screen check**
 
-The stage shows `2 parts = 240 books` and keeps the two extra parts highlighted.
+3 − 1 = 2 parts The extra parts contain 240 books.
 
-## Stop 9: Find 120 books in each part
+## Stop 8: Calculate one part
 
 **Action**
 
-Click Next. Point to `240 ÷ 2 = 120`, then to the “120 books” label in each part.
+Select **Next**. Point to the count on the first shelf.
 
 **Ask**
 
-If 240 books are shared equally between two parts, how many books are in one part?
+How many books are in one part on the first shelf?
 
 **Pause**
 
-Wait for the calculation and an explanation of what 240 and 2 represent.
+Ask what the two in the division represents.
 
 **Say**
 
-The 240-book difference contains two equal parts. Dividing 240 by 2 gives 120 books in each part. The first changed shelf has one part, or 120 books, and the second has three parts, or 360 books.
+Two equal extra parts hold two hundred and forty books. Each has one hundred and twenty. That is exactly what remains on the first shelf.
 
 **Screen check**
 
-Every part is labeled 120 books, and the equation is `240 ÷ 2 = 120`. The original count of 320 is still hidden.
+240 ÷ 2 = 120 books Divide the difference by the number of extra parts.
 
-## Stop 10: Restore the removed 200 books
+## Stop 9: Restore the first shelf
 
 **Action**
 
-Click Next. Watch the books fill the hatched space on the first shelf, then point to the reverse calculation.
+Select **Next**. Point to the books returning to the upper row.
 
 **Ask**
 
-The first shelf has 120 books after the change. How many did it have at first?
+How do we get the first shelf back to the dashed line?
 
 **Pause**
 
-Wait for students to add back the 200 removed books.
+Allow time to add one hundred and twenty and two hundred.
 
 **Say**
 
-The 120 books remain after 200 were removed. To return to the starting amount, restore those 200 books: 120 plus 200 is 320.
+We took two hundred books off this shelf. Putting them back brings the row to its original line.
 
 **Screen check**
 
-The first shelf returns to its starting height and the stage shows `120 + 200 = 320`. The second shelf still shows its changed amount.
+Put back the 200 books. The starting count is 120 + 200.
 
-## Stop 11: Restore the equal start
+## Stop 10: Restore the second shelf
 
 **Action**
 
-Click Next. Point to the two equal book amounts and the equality sign in the middle.
+Select **Next**. Watch the gold spines disappear.
 
 **Ask**
 
-If the first shelf started with 320 books, how many did the second shelf start with?
+How can the second shelf return to the same starting point?
 
 **Pause**
 
-Wait for students to use the given equal start.
+Let children work out a starting count privately.
 
 **Say**
 
-The problem says the shelves started equal. Since the first started with 320 books, the second also started with 320 books.
+Take away the forty books we added. The two rows now line up as they did at the start.
 
 **Screen check**
 
-Both shelves return to equal starting amounts, with “Equal at the start” and `320 = 320`. The final answer sentence is not yet visible.
+Take away the 40 books we added. Both ends line up again. Say the starting count aloud.
 
-## Stop 12: Check the first change
+## Stop 11: Check the removal
 
 **Action**
 
-Click Next. Point to the space created on the first shelf, then to the first check.
+Select **Next**. Point to the new gap on the first shelf.
 
 **Ask**
 
-Does removing 200 from 320 give 120?
+Repeat the removal. How many are left on the first shelf?
 
 **Pause**
 
-Let students calculate and confirm.
+Ask children to subtract two hundred from their starting count.
 
 **Say**
 
-320 minus 200 is 120, exactly the one-part amount we found. The first change checks out.
+Removing two hundred again should leave exactly one hundred and twenty. That matches one part.
 
 **Screen check**
 
-The stage shows `320 − 200 = 120` with the first green check. The other checks are not all complete.
+After removing 200, 120 remain.
 
-## Stop 13: Check the second change
+## Stop 12: Check the addition
 
 **Action**
 
-Click Next. Point to the gold books added to the second shelf, then to the second check.
+Select **Next**. Point beyond the line on the second shelf.
 
 **Ask**
 
-Does adding 40 to 320 give 360?
+Repeat the addition. How many are on the second shelf?
 
 **Pause**
 
-Let students calculate and confirm.
+Ask children to add forty to their starting count.
 
 **Say**
 
-320 plus 40 is 360, so the second change also checks out.
+We can also add the difference of two hundred and forty to the first shelf’s one hundred and twenty. That gives three hundred and sixty books. Do both ways agree?
 
 **Screen check**
 
-The stage shows `320 + 40 = 360` with the first two green checks. The final answer remains hidden.
+120 + 240 = 360 books Combine the first shelf’s share with the extra books.
 
-## Stop 14: Check the three-times relationship
+## Stop 13: Check the multiple
 
 **Action**
 
-Click Next. Point to `1 : 3`, then to the third check.
+Select **Next**. Compare the three sections and the final check.
 
 **Ask**
 
-How many times 120 is 360?
+Does the second shelf have the right multiple of the first?
 
 **Pause**
 
-Wait for `360 ÷ 120 = 3`.
+Ask children to distinguish the starting count from one part.
 
 **Say**
 
-360 divided by 120 is 3, so the second changed shelf really does have three times as many books. Every condition matches.
+Three hundred and sixty divided by one hundred and twenty is three. Putting the two hundred back gives three hundred and twenty. Each shelf held three hundred and twenty books at the start.
 
 **Screen check**
 
-All three checks are visible: `320 − 200 = 120`, `320 + 40 = 360`, and `360 ÷ 120 = 3`. The answer sentence is still hidden.
-
-## Stop 15: State the complete answer
-
-**Action**
-
-Click Next. Point to the full sentence above the green underline and remain on this screen to close the explanation.
-
-**Ask**
-
-All conditions match. What is the complete answer?
-
-**Pause**
-
-Invite students to answer in a complete sentence first.
-
-**Say**
-
-Answer: Each shelf originally had 320 books.
-
-**Screen check**
-
-The final answer appears only at this stop. The main button changes to “Replay,” and clicking the open stage does not restart the lesson.
-
-## Parameter branches
-
-Use this section only after clicking “Edit problem,” and read only the branch that matches the current screen.
-
-- **Valid whole-number branch:** The page adds “removed + added” to find the gap, subtracts 1 from the multiple to find the extra parts, then recomputes one part and the starting amount. Applying the values returns to Stop 1 without changing the 15-stop structure.
-- **No whole-number branch:** If the gap cannot be split evenly among “multiple minus 1” parts, the dialog explains that there is no whole-book answer and prevents misleading lesson steps.
-- **Large-multiple branch:** For a large multiple, the scene keeps the realistic bookcase shell and summarizes the number of parts instead of creating unreadably thin rows. Use the values shown on screen.
-- **Replay behavior:** Stop 15 returns to Stop 1 only through the explicit Replay button, preventing an accidental stage click from restarting the lesson.
+✓ 360 ÷ 120 = 3 Each shelf started with 120 + 200 = 320 books.
