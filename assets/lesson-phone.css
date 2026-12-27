@@ -1,0 +1,241 @@
+/* This stylesheet is loaded only at phone sizes. Use the lesson's axes even
+   when a teacher turns the page without unlocking the device orientation. */
+:root { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { margin: 0; height: 100dvh; container: phone / size; }
+body[data-rotated] {
+  --turn: 90deg;
+  position: fixed;
+  inset: 50% auto auto 50%;
+  width: 100dvh;
+  height: 100dvw;
+  transform: translate(-50%, -50%) rotate(var(--turn));
+  overflow: auto;
+}
+@media (orientation: landscape) {
+  body[data-rotated] { --turn: -90deg; }
+}
+[data-rotated] dialog {
+  inset: 50% auto auto 50%;
+  margin: 0;
+  transform: translate(-50%, -50%) rotate(var(--turn));
+}
+[data-rotated] input[type=range] { touch-action: none; }
+[data-phone] :is(button, a, select) { touch-action: manipulation; }
+[data-phone] [hidden] { display: none !important; }
+[data-phone] :is(body > main:not(#stage), .farm-class) {
+  display: grid;
+  width: 100%;
+  height: auto;
+  min-height: 100cqh;
+  padding: env(safe-area-inset-top) max(10px, env(safe-area-inset-right))
+           env(safe-area-inset-bottom) max(10px, env(safe-area-inset-left));
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(62px, auto) 1fr 68px;
+  overflow-wrap: anywhere;
+}
+header, header .tools, header #tools { gap: 5px; }
+header { padding: 6px 0; flex-wrap: wrap; }
+header h1 { font-size: 17px; line-height: 1.22; flex: 1 1 84px; text-wrap: pretty; }
+header h1:lang(en) { font-size: 15px; }
+header :is(#topic, #full, [data-action=fullscreen], #fullscreen), header > svg,
+header #edit svg, header #tools:empty { display: none; }
+header :is(button, a), header .tool, header #back {
+  padding: 0 6px;
+  min-width: 44px;
+  min-height: 44px;
+  font-size: 15px;
+  line-height: 1.2;
+}
+header :is(#edit, [data-action=edit]) { font-size: 0; margin: 0; gap: 0; }
+header :is(#edit, [data-action=edit])::after {
+  content: "";
+  width: 22px;
+  height: 22px;
+  background: center / contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23173450' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M3 7h3m5 0h10M3 17h10m5 0h3'/%3E%3Ccircle cx='8' cy='7' r='2.5'/%3E%3Ccircle cx='16' cy='17' r='2.5'/%3E%3C/svg%3E");
+}
+header #tools { order: 2; flex-basis: 100%; justify-content: center; }
+#phone-rotate, #phone-zoom[aria-pressed=true] {
+  background: #e6efff; color: #174eba; border: 1px solid #b7cff5;
+}
+#phone-zoom svg { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-width: 2; }
+#phone-zoom[aria-pressed=true] .plus { display: none; }
+#phone-rotate:hover, #phone-zoom:hover { background: #cfdef8; color: #12387d; }
+:is(main, .farm-class) > :is(nav, footer) {
+  gap: 6px;
+  justify-content: center;
+  position: sticky;
+  bottom: 0;
+  z-index: 3;
+  background: #f5f8fc;
+}
+:is(main, .farm-class) > :is(nav, footer) :is(#prev, #next, [data-action=prev], [data-action=next]) {
+  flex: 1;
+  width: auto;
+  min-width: 0;
+  max-width: 160px;
+  padding: 0 3px;
+  font-size: 16px;
+  line-height: 1.15;
+  height: 46px;
+  min-height: 44px;
+}
+:is(main, .farm-class) > :is(nav, footer) :is(svg, #count, #steps, #progress, .meter, .position, #track, #restart) { display: none; }
+.phone-picker {
+  position: relative; display: flex; align-items: center; justify-content: center;
+  min-width: 74px; height: 44px; font-size: 15px; font-weight: 700; color: #23405d;
+}
+.phone-picker::after { content: ""; width: 6px; height: 6px; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); margin: -4px 3px 0 7px; }
+.phone-picker:focus-within { outline: 2px solid #184cc7; border-radius: 8px; }
+.phone-picker select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; font-size: 16px; }
+dialog { width: min(94cqw, 510px); max-width: none; max-height: 92cqh; padding: 18px; overscroll-behavior: contain; }
+dialog :is(h2, #dialog-title) { font-size: 20px; }
+dialog #fields { gap: 10px; margin-block: 12px; }
+dialog :is(input, select) { font-size: 16px; min-width: 0; max-width: 100%; min-height: 44px; }
+dialog :is(footer, .actions) { gap: 6px; flex-wrap: wrap; }
+dialog :is(button, .btn) { padding: 4px 9px; font-size: 16px; min-height: 44px; }
+dialog label { gap: 6px; }
+[data-phone=transfer] input { width: 43%; }
+
+/* Give each part a real grid row, including long questions and proofs. */
+[data-phone] :is(#desk, #lesson-stage, #stage:where(section), #lesson) {
+  --art-height: clamp(140px, min(64cqw, 36cqh), 350px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "question" "graphic" "proof" "controls";
+  grid-template-rows: minmax(max-content, 1fr) var(--art-height) minmax(max-content, 1fr) auto;
+  align-content: center;
+  border-radius: 18px;
+  cursor: auto;
+  container-type: normal;
+  padding: 10px 0;
+}
+#desk::before, #desk::after, #pencil, #stage::before { display: none; }
+:is(#ask, #sky, #lesson-stage #question, #stage #question) {
+  grid-area: question; align-self: center; padding: 8px 12px; margin: 0;
+  font-size: clamp(20px, 5.3cqw, 24px); line-height: 1.38; text-align: center; text-wrap: pretty;
+}
+#problem, #lesson-stage.opening #question, main:has(#prev:disabled) #desk #ask { font-size: clamp(18px, 4.8cqw, 22px); line-height: 1.42; text-wrap: pretty; }
+#sky #question { padding: 0; font-size: 20px; }
+:is(#proof, #evidence, .proof) {
+  grid-area: proof; align-self: center; text-align: center;
+  min-width: 0; padding: 10px 12px; gap: 6px; text-wrap: pretty;
+}
+#proof, #hint, #note, #evidence p, #proof .small, #proof .ranges {
+  font-size: clamp(16px, 4.4cqw, 20px); line-height: 1.46;
+}
+#equation, #proof .formula, #evidence strong {
+  font-size: clamp(19px, 5cqw, 24px); line-height: 1.35; text-wrap: pretty;
+}
+#evidence strong:not(:empty) + p { margin-top: 8px; }
+#desk #tools, #notes #tools, #local {
+  grid-area: controls; position: static; flex-wrap: wrap; justify-content: center;
+  gap: 6px; padding: 0 8px 6px;
+}
+:is(#player, #local) { width: 100%; min-width: 0; max-width: 450px; gap: 6px; }
+:is(#tools, #local) button { min-height: 44px; padding: 5px 9px; line-height: 1.25; }
+#switch { font-size: 16px; min-height: 44px; }
+#seek { width: 0; flex: 1; min-width: 50px; min-height: 44px; margin: 0; }
+.phone-graphic {
+  grid-area: graphic; position: relative; height: 100%; min-width: 0; min-height: 0;
+  overflow: hidden; contain: size;
+}
+[data-phone] .phone-graphic > :is(#board, #drawing, #art, svg) {
+  display: block; width: 100%; height: 100%; min-width: 0; min-height: 0;
+}
+.phone-graphic.enlarged { overflow: auto; overscroll-behavior: contain; }
+[data-phone] .enlarged > :is(#board, #drawing, #art, svg) { min-width: 960px; min-height: 320px; }
+#scene { grid-area: graphic; }
+:is([data-layer="sum"], [data-layer="groups"], [data-layer="known"], [data-layer="rest"],
+    [data-layer="aside"], [data-layer="taken"], [data-layer="extra"]) text { font-size: 30px; }
+:is([data-layer="first-label"], [data-layer="second-label"]) text:lang(zh) { font-size: 28px; }
+:is([data-layer="tags"], [data-layer="parts"], [data-layer="one"], [data-layer="checked"],
+    [data-layer="labels"], [data-layer="gap"], [data-layer="same"], [data-layer="verified"]) text { font-size: 35px; }
+[data-layer="sum"] text + text { transform: translateY(8px); }
+[data-layer="tags"] text:nth-child(n+3) { transform: translateY(6px); }
+[data-layer="parts"] text:lang(en):last-child { font-size: 28px; }
+.lines #drawing text, .bakery #drawing text { font-size: 30px; }
+.tiles #drawing text { font-size: 28px; }
+#art [id^="qty-"]:not(#qty-source) { font-size: 36px; }
+#art #meter text { font-size: 33px; }
+#art :is(#row0, #row1) text { font-size: 30px; }
+#art :is(#gift, #bill, #try) text { font-size: 32px; }
+#art :is(#loose, #bundles) text { font-size: 28px; }
+@container phone (orientation: portrait) {
+  .lines #desk, .bakery #desk {
+    grid-template-rows: minmax(max-content, 1fr) min(102cqw, 43cqh) minmax(max-content, 1fr) auto;
+  }
+  .lines #drawing > path { display: none; }
+  .lines #drawing > g:last-child { transform: translate(10px, 380px); }
+  .bakery .chocolate { transform: translate(-567px, 379px); }
+  :is(.lines, .bakery) .enlarged #drawing { min-width: 560px; min-height: 752px; }
+}
+[data-phone=numbers] #stage {
+  grid-template-rows: minmax(max-content, 1fr) min(80cqw, 37cqh) minmax(max-content, 1fr) auto;
+}
+#notes { display: contents; }
+#notes #step { display: none; }
+[data-phone=numbers] .enlarged > #board { min-width: 600px; min-height: 600px; }
+@container phone (max-height: 720px) and (orientation: portrait) {
+  [data-phone] :is(body > main:not(#stage), .farm-class) { grid-template-rows: minmax(54px,auto) 1fr 60px; }
+  [data-phone] :is(#desk, #lesson-stage, #stage:where(section), #lesson) { padding-block: 4px; }
+  #notes #tools, #desk #tools, #local { padding-bottom: 4px; }
+  #proof, #evidence, #ask, #lesson-stage #question { padding-block: 5px; }
+}
+@container phone (orientation: landscape) {
+  [data-phone] :is(body > main:not(#stage), .farm-class) {
+    --columns: minmax(0, 1fr) min(44%, 390px);
+    grid-template-columns: var(--columns);
+    grid-template-rows: minmax(56px, auto) 1fr;
+    padding-bottom: max(8px, env(safe-area-inset-bottom));
+  }
+  header { padding-right: 8px; }
+  :is(main, .farm-class) > :is(nav, footer) { grid-area: 1 / 2; top: 0; bottom: auto; }
+  [data-phone] :is(#desk, #lesson-stage, #stage:where(section), #lesson) {
+    grid-column: 1 / -1;
+    grid-template-columns: var(--columns);
+    grid-template-areas: "graphic question" "graphic proof" "graphic controls";
+    grid-template-rows: minmax(max-content, 1fr) minmax(max-content, 1fr) auto;
+    min-height: 210px;
+    padding: 5px 0;
+  }
+  #sky, #lesson-stage #question, #desk #ask, #evidence, #proof, #stage #question {
+    padding: 5px 10px; text-align: left;
+  }
+  #sky { align-items: stretch; }
+  #sky #question { padding: 0; }
+  #ask, #sky #question, #stage #question, #lesson-stage #question { font-size: 20px; line-height: 1.26; }
+  #problem, #lesson-stage.opening #question, #hint, #note, #evidence p, #proof, #proof .small, #proof .ranges {
+    font-size: 16px; line-height: 1.3;
+  }
+  #equation, #proof .formula, #evidence strong { font-size: 18px; }
+  #desk #ask { font-size: 20px; }
+  main:has(#prev:disabled) #desk #ask { font-size: 16px; }
+  #desk #tools, #notes #tools, #local { justify-content: flex-start; }
+  #desk #tools { gap: 2px; padding-bottom: 0; }
+  #stage:has(#qty-source) #proof { padding-block: 0; }
+  header:has(#tools:not(:empty)) { gap: 4px; }
+  header #tools:has(button:only-child) { flex-basis: auto; }
+  header #tools button { padding: 3px 6px; font-size: 14px; }
+  [data-phone=numbers] #stage {
+    --columns: minmax(0, 45%) minmax(0, 1fr);
+    grid-template-rows: minmax(max-content, 1fr) minmax(max-content, 1fr) auto;
+  }
+  #notes #tools { padding-bottom: 0; gap: 4px; }
+  #notes #proof { gap: 3px; }
+  #notes #tools button { padding: 3px 6px; font-size: 15px; }
+}
+@container phone (orientation: portrait) and (max-height: 730px) {
+  [data-phone] :is(#desk, #lesson-stage, #stage:where(section), #lesson) {
+    --art-height: clamp(114px, 23cqh, 172px);
+  }
+  .lines #desk, .bakery #desk, [data-phone=numbers] #stage {
+    grid-template-rows: minmax(max-content, 1fr) 34cqh minmax(max-content, 1fr) auto;
+  }
+}
+@container phone (max-width: 375px) or ((orientation: landscape) and (max-width: 690px)) {
+  header, header .tools { gap: 3px; }
+  header h1, header h1:lang(en) { font-size: 14px; flex-basis: 54px; }
+  :is(main, .farm-class) > :is(nav, footer) { gap: 3px; }
+  :is(main, .farm-class) > :is(nav, footer) :is(#prev, #next, [data-action=prev], [data-action=next]) { font-size: 14px; }
+  .phone-picker { min-width: 60px; font-size: 14px; }
+}

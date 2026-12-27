@@ -6,6 +6,8 @@ Read the question aloud and pause before revealing the new evidence. Use **Next*
 
 Start with order 4. Use “Choose order” and “Apply” to restart. Orders 4, 8, 12 and 16 have 1, 4, 9 and 16 blocks. Each method swaps 4, 16, 36 or 64 pairs. Pair totals are 17, 65, 145 or 257 and magic sums are 34, 260, 870 or 2056. On larger boards, try a few pairs and use “Next” to see the completed arrangement.
 
+On a phone, use Previous and Next or tap the page number to choose an available step. Touching the diagram keeps the current step open. Tap Rotate to turn the layout, the sliders to choose the order, or the magnifier to zoom and pan.
+
 ## Stop 1: Read the task
 
 **Action**

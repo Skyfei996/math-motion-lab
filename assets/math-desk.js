@@ -46,6 +46,7 @@ const MathDesk = (() => {
       </dialog>`;
 
     const svg = $("#drawing");
+    const phone = lessonPhone("desk", svg, n => show(n));
     const dialog = $("dialog");
     const reduced = matchMedia("(prefers-reduced-motion: reduce)");
     let values = { ...config.defaults };
@@ -80,6 +81,7 @@ const MathDesk = (() => {
       const step = current();
       $("#ask").textContent = step[1];
       $("#count").textContent = `${n + 1} / ${lesson.steps.length}　${step[0]}`;
+      phone.update(n, lesson.steps.length);
       $("#track i").style.width = `${100 * (n + 1) / lesson.steps.length}%`;
       $("#prev").disabled = n === 0;
       $("#next").disabled = n === lesson.steps.length - 1;
@@ -155,7 +157,7 @@ const MathDesk = (() => {
     $("#prev").onclick = () => show(index - 1);
     $("#next").onclick = () => show(index + 1, true);
     $("#desk").onclick = event => {
-      if (!event.target.closest("#tools,[data-drag]") && !dragged && !getSelection().toString()) $("#next").click();
+      if (!phone.active && !event.target.closest("#tools,[data-drag]") && !dragged && !getSelection().toString()) $("#next").click();
       dragged = false;
     };
     let drag, dragged = false;
@@ -165,12 +167,15 @@ const MathDesk = (() => {
       dragged = true;
       svg.setPointerCapture(event.pointerId);
       player.setProgress(progress);
-      drag = { start: event.clientX, p: progress };
+      drag = { start: drawingX(event), p: progress };
     });
+    function drawingX(event) {
+      return new DOMPoint(event.clientX, event.clientY).matrixTransform(svg.getScreenCTM().inverse()).x;
+    }
     svg.addEventListener("pointermove", event => {
       if (!drag) return;
       dragged = true;
-      player.setProgress(drag.p - (event.clientX - drag.start) / (lesson.travel * svg.getScreenCTM().a));
+      player.setProgress(drag.p - (drawingX(event) - drag.start) / lesson.travel);
     });
     svg.addEventListener("lostpointercapture", () => { drag = null; });
     document.addEventListener("keydown", event => {

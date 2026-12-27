@@ -2,6 +2,23 @@
   'use strict';
   const M = window.PiModels;
   const $ = id => document.getElementById(id);
+  const phone = matchMedia($('phone-layout').media);
+  const figure = document.querySelector('.figure');
+  function enlarge(on) {
+    figure.classList.toggle('enlarged', on);
+    $('enlarge').setAttribute('aria-pressed', on);
+    $('enlarge').textContent = on ? '还原' : '放大';
+    figure.scrollLeft = on ? (figure.scrollWidth - figure.clientWidth) / 2 : 0;
+    figure.scrollTop = on ? (figure.scrollHeight - figure.clientHeight) / 2 : 0;
+  }
+  function phoneLayout() {
+    $('enlarge').hidden = !phone.matches;
+    $('fullscreen').hidden = phone.matches && !document.fullscreenEnabled;
+    enlarge(false);
+  }
+  phone.addEventListener('change', phoneLayout);
+  phoneLayout();
+  $('enlarge').onclick = () => enlarge(!figure.classList.contains('enlarged'));
   const chapters = ['到处都有圆', '一圈有多长', '让绳子帮忙', '三个多一点', '为什么量不准', '用直线接近圆', '办法在进步', '回到生活'];
   // Each entry is one teaching stop: question, completed observation, next action.
   const scenes = [
@@ -268,6 +285,11 @@
     text('chapter-number',String(c+1).padStart(2,'0'));text('chapter-label',chapters[c]);text('headline',content[0]);text('figure-description',content[1]);text('beat',`这一幕 ${s+1} / ${scenes[c].length}`);text('progress',`${index+1} / ${stops.length}`);text('next',`${content[2]} →`);
     text('scene-note',c===2||c===3||c===4?'我们来试试 · 动手演示':c===5?'历史中的办法 · 几何示意':c===6?'观察方法，不必记住公式':c===7&&s>=3?'理想圆轮 · 无打滑 · 距离按比例缩小':'');
     show('detail',c===6);document.querySelectorAll('[data-chapter]').forEach(el=>{if(Number(el.dataset.chapter)===c)el.setAttribute('aria-current','step');else el.removeAttribute('aria-current');});
+    if (phone.matches) {
+      enlarge(false);
+      const active = $('chapters').children[c];
+      $('chapters').scrollLeft = active.offsetLeft - ($('chapters').clientWidth - active.offsetWidth) / 2;
+    }
     if(!animate||reduced.matches){complete();return;}
     busy=true;$('next').disabled=true;$('replay').disabled=true;$('previous').disabled=index===0;attr('experience','aria-busy','true');text('story','');text('motion-status','正在演示…');
     const duration=c===2?(s===0||s===1?2200:s===3?2400:1000):c===7&&s===4?4000:c===6&&s===5?3500:c===0?1700:1400;
@@ -279,7 +301,7 @@
   $('chapters').innerHTML=chapters.map((name,c)=>`<button class="chapter" data-chapter="${c}"><b>${String(c+1).padStart(2,'0')}</b>${name}</button>`).join('');
   $('chapters').addEventListener('click',event=>{const button=event.target.closest('[data-chapter]');if(button)go(offsets[Number(button.dataset.chapter)]);});
   $('next').addEventListener('click',advance);$('previous').addEventListener('click',()=>go(index-1,false));$('replay').addEventListener('click',()=>go(index));
-  $('canvas').addEventListener('click',event=>{const target=event.target.closest('[role=button]');if(target){target.querySelector('.touch-ring').style.opacity=1;text('story',target.id==='moon'?'满月的外轮廓，看起来是圆的。':target.id==='plate'?'从正上方看盘子，它的边是一圈圆。':'沿着轮子的外边看，这里藏着一个圆。');}else advance();});
+  $('canvas').addEventListener('click',event=>{const target=event.target.closest('[role=button]');if(target){target.querySelector('.touch-ring').style.opacity=1;text('story',target.id==='moon'?'满月的外轮廓，看起来是圆的。':target.id==='plate'?'从正上方看盘子，它的边是一圈圆。':'沿着轮子的外边看，这里藏着一个圆。');}else if (!phone.matches) advance();});
   $('canvas').addEventListener('keydown',event=>{if((event.key==='Enter'||event.key===' ')&&event.target.matches('[role=button]')){event.preventDefault();event.target.dispatchEvent(new MouseEvent('click',{bubbles:true}));}});
   document.addEventListener('keydown',event=>{if(document.querySelector('dialog[open]')||event.target.closest('input,select,textarea')||event.ctrlKey||event.metaKey||event.altKey)return;if(event.key==='ArrowRight'){event.preventDefault();advance();}if(event.key==='ArrowLeft'){event.preventDefault();if(index>0)go(index-1,false);}});
   $('sources-button').addEventListener('click',()=>{if(busy)complete();$('information').showModal();});$('detail').addEventListener('click',()=>{if(busy)complete();$('formula-dialog').showModal();});

@@ -1,0 +1,79 @@
+:root { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+.exhibit {
+  padding: env(safe-area-inset-top) max(10px, env(safe-area-inset-right))
+    env(safe-area-inset-bottom) max(10px, env(safe-area-inset-left));
+  height: auto;
+  min-height: 100dvh;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: 56px 1fr auto;
+}
+.masthead { gap: 4px; }
+.wordmark { font-size: 16px; letter-spacing: 0; margin-right: auto; }
+.bookline, .wordmark span { display: none; }
+.quiet { min-width: 44px; padding: 5px; font-size: 14px; }
+#fullscreen { font-size: 22px; }
+#enlarge { color: var(--blue); border-color: var(--line); }
+.experience {
+  grid-template-rows: minmax(max-content, 1fr) clamp(205px, 40dvh, 360px) minmax(max-content, 1fr);
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "head" "art" "caption";
+}
+.scene-heading {
+  grid-area: head; grid-template-columns: 1fr auto; padding: 10px 6px;
+  align-content: center; gap: 10px;
+}
+.eyebrow { gap: 7px; }
+.eyebrow span:first-child { font-size: 24px; }
+h1 { grid-area: 2 / 1 / 3 / -1; font-size: 23px; text-wrap: balance; }
+.stage { grid-area: art; display: grid; grid-template-rows: auto 1fr auto; grid-template-columns: minmax(0,1fr); }
+.figure { grid-row: 2; display: block; height: 100%; overflow: hidden; contain: size; }
+#canvas { display: block; overflow: hidden; }
+.figure.enlarged { overflow: auto; overscroll-behavior: contain; }
+.enlarged #canvas { min-width: 920px; min-height: 380px; }
+#scene-note, #detail { position: static; justify-self: center; }
+#scene-note { grid-row: 1; text-align: center; }
+#detail { grid-row: 3; color: var(--blue); }
+.caption { grid-area: caption; flex-direction: column; margin: 0; padding: 10px 6px; gap: 8px; }
+#story { font-size: 17px; line-height: 1.5; text-wrap: pretty; }
+#motion-status { position: static; font-size: 13px; }
+footer {
+  grid-template-rows: auto auto; grid-template-columns: minmax(0, 1fr);
+  position: sticky; bottom: 0; background: var(--paper);
+}
+.playback { padding: 6px 0; gap: 5px; }
+.playback button { min-width: 0; min-height: 44px; padding: 5px 8px; font-size: 15px; }
+#next { flex: 1; }
+#progress { margin: 0 3px; white-space: nowrap; }
+#chapters { position: relative; overflow-x: auto; overscroll-behavior-x: contain; }
+.chapter { flex: 1 0 auto; padding: 0 9px; }
+.chapter b { margin-right: 5px; }
+dialog { width: 94vw; padding: 28px 16px 16px; max-height: 92dvh; overflow-wrap: anywhere; }
+dialog h2 { font-size: 22px; }
+.formula { font-size: 18px; }
+@media (max-width: 400px) {
+  #progress { position: absolute; right: 0; top: -18px; }
+  .caption { padding-bottom: 20px; }
+  .playback button { font-size: 14px; }
+}
+@media (orientation: landscape) {
+  .exhibit { grid-template-rows: 48px 1fr 54px; grid-template-columns: 1fr minmax(0, 60%); }
+  .experience {
+    grid-column: 1 / -1; grid-template-columns: minmax(0, 56%) 1fr;
+    grid-template-areas: "art head" "art caption"; grid-template-rows: 1fr 1fr;
+    min-height: 185px;
+  }
+  .scene-heading { padding-block: 4px; gap: 4px; }
+  h1 { font-size: 20px; }
+  .caption { padding: 4px; gap: 4px; }
+  #story { font-size: 16px; line-height: 1.3; }
+  footer { display: contents; }
+  .playback { grid-area: 1 / 2; padding: 0; }
+  #chapters { grid-column: 1 / -1; }
+  .masthead { padding-right: 6px; }
+}
+@media (orientation: landscape) and (max-width: 740px) {
+  .wordmark { font-size: 14px; }
+  #fullscreen { display: none; }
+  .playback button { font-size: 14px; padding: 3px 4px; }
+  #progress { font-size: 12px; }
+}

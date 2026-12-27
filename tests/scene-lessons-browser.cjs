@@ -131,7 +131,9 @@ async function run(browser) {
   const browser = await chromium.launch({ executablePath });
   try {
     await new Promise(resolve => server.listen(0, "127.0.0.1", resolve));
-    await run(browser);
+    if (process.argv.includes("--phone")) {
+      await require("./phone-lessons.cjs")(browser, `http://127.0.0.1:${server.address().port}/index.html`);
+    } else await run(browser);
   } finally {
     server.close();
     await browser.close();

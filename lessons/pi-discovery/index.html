@@ -6,7 +6,8 @@
   <meta name="theme-color" content="#f1f4f2">
   <title>一只车轮的数学旅行 · 圆周率</title>
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="styles.css?v=20260908-2">
+  <link rel="stylesheet" href="styles.css?v=20261227-phone">
+  <link id="phone-layout" rel="stylesheet" href="mobile.css?v=1" media="(max-width: 800px), (max-width: 1024px) and (max-height: 600px)">
 </head>
 <body>
   <a class="skip" href="#next">跳到下一步</a>
@@ -15,11 +16,13 @@
       <a class="wordmark" href="../../index.html">数学的探索之旅<span>DISCOVERING MATHEMATICS</span></a>
       <span class="bookline">吴军《给孩子的数学课》 · 第一课共读</span>
       <button id="sources-button" class="quiet">阅读说明 ↗</button>
+      <button id="enlarge" class="quiet" aria-pressed="false" hidden>放大</button>
       <button id="fullscreen" class="quiet icon-button" aria-label="全屏体验">⛶</button>
     </header>
     <section class="experience" id="experience" aria-label="一只车轮的数学旅行">
       <div class="scene-heading"><p class="eyebrow"><span id="chapter-number"></span><span id="chapter-label"></span></p><h1 id="headline"></h1><span id="beat"></span></div>
       <div class="stage">
+        <div class="figure">
         <svg id="canvas" viewBox="0 0 1120 460" role="group" aria-labelledby="figure-title figure-description">
           <title id="figure-title">一只车轮的数学旅行</title><desc id="figure-description"></desc>
           <defs>
@@ -28,6 +31,7 @@
           </defs>
           <g id="life-art"></g><g id="measure-art" hidden></g><g id="geometry-art" hidden></g><g id="methods-art" hidden></g><g id="return-art" hidden></g>
         </svg>
+        </div>
         <span id="scene-note"></span>
         <button id="detail" class="quiet" hidden>看看计算方法 ↗</button>
       </div>
@@ -64,6 +68,6 @@
     <p>每轮按公式加入一个修正量；计算机完成相同的重复步骤。有限次计算得到近似值，屏幕小数经过舍入，不能由此认定已经算出全部数字。</p>
   </dialog>
   <script src="models.js?v=20260908-2"></script>
-  <script src="lesson.js?v=20260908-2"></script>
+  <script src="lesson.js?v=20261227-phone"></script>
 </body>
 </html>

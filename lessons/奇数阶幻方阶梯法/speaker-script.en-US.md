@@ -6,6 +6,8 @@ Read the question aloud and pause before revealing the new evidence. Use **Next*
 
 Start with order 3. Use “Choose order” and “Apply” to restart with another board. For orders 3, 5, 7, 9, 11, 13, 15 and 17, the targets are 15, 65, 175, 369, 671, 1105, 1695 and 2465. Each label total is respectively 3, 10, 21, 36, 55, 78, 105 or 136. On large boards, demonstrate one group and choose “Next” to show the full board. Stops 9–11 check the chosen order, without claiming a proof for every order.
 
+On a phone, use Previous and Next or tap the page number to choose an available step. Touching the diagram keeps the current step open. Tap Rotate to turn the layout, the sliders to choose the order, or the magnifier to zoom and pan.
+
 ## Stop 1: Read the task
 
 **Action**

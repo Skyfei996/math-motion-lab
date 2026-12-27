@@ -62,11 +62,16 @@ appliedLesson({
       <path d="M0 162H948" stroke="#8ba0a9" stroke-width="3" stroke-dasharray="34 23"/>
       ${[true,false].map((large,i)=>{
         const y = 81+i*161;
-        return `<g transform="translate(0 ${y})">
+        const capacity = seats(large ? b : s), price = large ? bp : sp;
+        return `<g class="lane" transform="translate(0 ${y})">
           <path d="M105 0V55" stroke="#afbfcc" stroke-width="10"/>
           <rect x="2" y="-62" width="214" height="105" rx="12" stroke="#fff" stroke-width="4" fill="${large?'#075665':'#80370b'}"/>
           ${text(109,-18,large?big:small,26,'#fff')}
-          ${text(109,16,seats(large?b:s)+' · '+money(large?bp:sp),18,'#fff')}
+          ${text(109,16,capacity+' · '+money(price),18,'#fff')}
+          <g class="rates" display="none">
+            ${text(109,7,capacity,32,'#fff')}
+            ${text(109,49,'¥'+price,38,'#fff')}
+          </g>
           <g id="row${i}"></g>
         </g>`;
       }).join('')}

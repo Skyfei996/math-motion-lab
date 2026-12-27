@@ -6,6 +6,8 @@ Grade 3. Allow 8–10 minutes. There are 34 students. Notebooks cost 6 yuan each
 
 Teacher cues are silent. Read the opening problem first. From Stop 2, ask and wait before pressing Next. Say is the read-aloud text. Use Previous to revisit, Restart to repeat and Edit problem → Apply and restart to change the numbers. Read only the matching branch.
 
+On a phone, use Previous and Next or tap the page number to choose an available step. Touching the diagram keeps the current step open. Tap Rotate to turn the layout, the sliders to edit the problem, or the magnifier to zoom and pan.
+
 ## Stop 1: Read the order
 
 **Action**

@@ -8,7 +8,9 @@ The project is meant to stay simple and easy to inspect. It can run directly fro
 
 ## Current Direction
 
-- Desktop-first experience for parent- or teacher-led explanation.
+- All 20 catalog entries support desktop browsers and phones in portrait and landscape.
+- In the 18 step-by-step lessons, tap Previous or Next, or tap the page number to choose an available step. Tap Rotate to change layouts even when the phone's orientation is locked. Touching the scene keeps the current step open. Where a magnifier is shown, tap it and drag to inspect the diagram.
+- In [Geometry Lab](lessons/周长不变形状变/index.html), swipe either toolbar sideways for more tools. In the [pi exploration](lessons/pi-discovery/index.html), swipe the chapter list and tap 放大 to inspect the diagram. The pi interface is in Chinese.
 - New or redesigned lessons use one readable lesson folder containing the page, print scripts, and lesson-only assets.
 - Shared lab layout, language switching, math models, and visual style are reused across lessons.
 - The [catalog](index.html) has 20 illustrated entries covering geometry, equal sharing and fractions, word problems, number patterns, a drawing canvas and a separate exploration of pi.
@@ -53,6 +55,8 @@ canvas model tests passed
 
 Run `node tests/scene-lessons-browser.cjs` with Playwright and a local Chromium browser. It starts a loopback server and compares the 16 scene lessons against both sets of printed notes, checking the default steps and navigation at 1366×768 and 1440×900. Run `node tests/canvas-browser-tests.cjs` for Geometry Lab. Set `MATH_BROWSER_PATH` to select a browser executable.
 
+Run `node tests/scene-lessons-browser.cjs --phone` to check all 20 entries from the catalog at 390×844, 844×390, 320×568 and 568×320 with touch emulation and reduced motion.
+
 ## Current File Structure
 
 ```text
@@ -67,6 +71,7 @@ assets/
   lab-data.js
   lab-core.js
   lab-models.js
+  lesson-phone.js / .css
   math-desk.js / .css
   transfer-class.js / .css
   applied-scene.js / .css
@@ -93,6 +98,7 @@ tests/
   model-tests.js
   even-magic-model-tests.js
   scene-lessons-browser.cjs
+  phone-lessons.cjs
   perimeter-ui-tests.js
 docs/
   superpowers/

@@ -1,0 +1,44 @@
+body { display: block; padding: 0; }
+.brand, .divider, #lang svg, #back span { display: none; }
+header #back { margin: 0 auto 0 0; }
+h1::after { display: none; }
+:lang(en) h1 { padding-right: .12em; }
+header .tools { margin: 0; }
+#stage { grid-column: 1 / -1; container-type: normal; border-radius: 18px; cursor: auto; display: grid; }
+#intro, #lesson, .cover, .copy { position: static; }
+#intro { display: grid; grid-template-rows: 1fr auto; }
+.cover { grid-row: 2; width: 100%; height: min(38cqh, 72cqw); }
+.copy { align-self: center; padding: 14px 6%; transform: none; }
+h1, :lang(en) h1 { font-size: clamp(32px, 10cqw, 45px); }
+#story, :lang(en) #story { font-size: 18px; line-height: 1.55; }
+#prompt, :lang(en) #prompt { font-size: 17px; margin-top: 12px; }
+#prompt svg { flex: none; }
+[data-phone=farm] #lesson {
+  grid-template-areas: "given" "question" "graphic" "proof";
+  grid-template-rows: auto minmax(max-content, 1fr) var(--art-height) minmax(max-content, 1.2fr);
+}
+#given { grid-area: given; padding: 6px; font-size: 16px; }
+#given b:first-child { color: #075951; }
+#given b:last-child { color: #913415; }
+#marks text { font-size: 40px; }
+#marks text:lang(en) { font-size: 34px; }
+#formula { padding: 8px; font-size: 19px; border-radius: 12px; }
+#formula small { font-size: 16px; }
+footer .actions { display: contents; }
+footer #prev { order: -1; }
+dialog .actions { gap: 6px; }
+@container phone (orientation: landscape) {
+  #intro { grid-template-columns: 55% 45%; grid-template-rows: auto; }
+  .cover { grid-area: 1 / 2; height: 100%; min-height: 0; }
+  .copy { padding: 10px 6%; }
+  h1, :lang(en) h1 { font-size: 28px; margin: 4px 0 8px; }
+  #story, :lang(en) #story, #prompt, :lang(en) #prompt { font-size: 16px; line-height: 1.36; }
+  #prompt { margin-top: 6px; }
+  [data-phone=farm] #lesson {
+    grid-template-areas: "graphic given" "graphic question" "graphic proof";
+    grid-template-rows: auto minmax(max-content, 1fr) minmax(max-content, 1.5fr);
+  }
+  #given { text-align: left; padding: 8px 10px; }
+  #stage #question { align-self: center; }
+  #formula { font-size: 18px; }
+}

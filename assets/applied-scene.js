@@ -43,6 +43,7 @@ function appliedLesson({ fields, solve, build }) {
       <button class="primary" data-action="apply-settings" id="apply"></button></footer>
     </form></dialog>`;
   let values = fields.map(field => String(field[1]));
+  const phone = lessonPhone("applied", $('art'), i => go(i, true));
   let lesson, index = 0, proofTimer;
   const context = { $, t, text, many, layer, button, reduced, go, restart, models:MathLabModels.quantity };
   function restart(keep = false) {
@@ -73,6 +74,7 @@ function appliedLesson({ fields, solve, build }) {
     $('steps').max = total;
     $('steps').value = to + 1;
     $('count').textContent = `${to+1} / ${total}`;
+    phone.update(to, total);
     $('prev').disabled = to === 0;
     $('next').textContent = to + 1 === total ? t('重新讲解','Restart') : t('下一步 →','Next →');
     $('problem').textContent = to ? '' : lesson.problem;
@@ -121,7 +123,7 @@ function appliedLesson({ fields, solve, build }) {
       if (document.fullscreenElement) document.exitFullscreen();
       else document.documentElement.requestFullscreen?.().catch(() => {});
     } else if (action) lesson.action?.(action, index);
-    else if (event.target.closest('#stage') && !event.target.closest('button,input,form,#local') && !getSelection().toString()) go(index + 1);
+    else if (!phone.active && event.target.closest('#stage') && !event.target.closest('button,input,form,#local') && !getSelection().toString()) go(index + 1);
   });
   document.addEventListener('keydown', event => {
     if (document.querySelector('dialog[open]') || event.target.matches('input') || event.ctrlKey || event.metaKey || event.altKey) return;

@@ -6,6 +6,8 @@ Lesson path `lessons/甲乙两箱原来各有多少袋洗衣粉/index.html`.
 
 The bold labels are teaching cues. Read the opening problem first. At each later stop, ask and wait before advancing. Explain what changed once the movement stops. Use **Previous** to review and **Restart** at the last stop to return to the beginning.
 
+On a phone, use Previous and Next or tap the page number to choose an available step. Touching the diagram keeps the current step open. Tap Rotate to turn the layout, the sliders to edit the problem, or the magnifier to zoom and pan.
+
 ## Changing the numbers
 
 Select **Edit problem** and then **Apply and restart**. Replace the example numbers below with the values on screen. All three entries must be positive whole numbers. The difference must be smaller than the total and leave an even number. B must start with at least one bag, so move fewer bags than one equal share. When A starts with over 56 bags or the difference exceeds 18, follow the batch labels. One symbol then represents a batch.

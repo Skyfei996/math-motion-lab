@@ -6,6 +6,8 @@ Lesson path `lessons/数字换卡破案/index.html`.
 
 The bold labels are teaching cues. Read the opening problem first. At each later stop, ask and wait before advancing. Explain what changed once the movement stops. Use **Previous** to review and **Restart** at the last stop to return to the beginning.
 
+On a phone, use Previous and Next or tap the page number to choose an available step. Touching the diagram keeps the current step open. Tap Rotate to turn the layout, the sliders to edit the problem, or the magnifier to zoom and pan.
+
 ## Changing the numbers
 
 Select **Edit problem** and then **Apply and restart**. Replace the example numbers below with the values on screen. Use a positive whole quotient and total. The remainder can be zero. After subtracting the quotient and both remainders, the result must be positive and divide evenly into one more part than the quotient. The remainder must be less than the divisor. Follow the message if any check fails. For zero, say “the groups fit exactly” at Stop 2, trace both zeros at Stop 4 and read the last check as “remainder zero.” For more than 20 divisor cards or a divisor above 999, read the multiplier on the bundle instead of counting cards.

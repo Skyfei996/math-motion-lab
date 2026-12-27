@@ -8,6 +8,8 @@ The parallel pair comes first, 150 drawing units apart. The other pair meets at 
 
 Bold headings are teacher cues. Read the opening problem in full. At later stops ask first, wait for a prediction, then use the action and explain the result. Use Previous to revisit evidence. Choose Edit problem, then Apply and restart to change the example.
 
+On a phone, use Previous and Next or tap the page number to choose an available step. Touching the diagram keeps the current step open. Tap Rotate to turn the layout, the sliders to edit the problem, or the magnifier to zoom and pan.
+
 ## Stop 1: Read
 
 **Action**

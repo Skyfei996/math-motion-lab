@@ -6,6 +6,8 @@ Read the question aloud and pause before revealing the new evidence. Use **Next*
 
 Default problem: multiply 45 by a positive whole number to get at least two trailing zeros. Choose “Edit problem”, enter two integers from 1 to 1000 and choose “Apply”. Correct invalid input using the red message. Stops 5 and 6 use the default numbers. For one zero skip stop 6. For more, repeat its procedure for each new zero up to 12, then use one extra stop for the remaining rounds. The last two stops always combine and check. For targets over ten, the counter gives the exact progress and the dots stand for the omitted places.
 
+On a phone, use Previous and Next or tap the page number to choose an available step. Touching the diagram keeps the current step open. Tap Rotate to turn the layout, the sliders to edit the problem, or the magnifier to zoom and pan.
+
 ## Stop 1: The missing multiplier
 
 **Action**

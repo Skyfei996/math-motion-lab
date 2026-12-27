@@ -8,6 +8,8 @@ Start with 225 m². Divide the length by 5 and multiply the width by 5. At stop 
 
 Bold headings are teacher cues. Read the opening problem in full. At later stops ask first, wait for a prediction, then use the action and explain the result. Use Previous to revisit evidence. Choose Edit problem, then Apply and restart to change the example.
 
+On a phone, use Previous and Next or tap the page number to choose an available step. Touching the diagram keeps the current step open. Tap Rotate to turn the layout, the sliders to edit the problem, or the magnifier to zoom and pan.
+
 ## Stop 1: Read
 
 **Action**

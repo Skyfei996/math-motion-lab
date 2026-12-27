@@ -2,6 +2,8 @@
 
 Grade: 3–4. Lesson path: `lessons/周长不变形状变/index.html`. Suggested time: 12–18 minutes. The empty canvas offers seven shape shortcuts. Choose one to set its dimensions. The segment field starts at 4 cm. The top left arrow returns to the catalog. Use the top right button to switch languages. Any positive length can be entered, and there is no fixed limit on the number of segments. **Action** lines are teacher cues. There are no page steps; use these four stops at the child's pace.
 
+On a phone, swipe each toolbar sideways to find more tools. Tap a shape, enter its dimensions and drag it on the grid. The view fits new shapes or segments that would fall outside the canvas. Use Fit to see the whole drawing again.
+
 ## Stop 1: Set lengths and arrange segments
 
 **Action**

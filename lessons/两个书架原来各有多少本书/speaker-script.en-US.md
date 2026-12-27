@@ -6,6 +6,8 @@ Lesson path `lessons/两个书架原来各有多少本书/index.html`.
 
 The bold labels are teaching cues. Read the opening problem first. At each later stop, ask and wait before advancing. Explain what changed once the movement stops. Use **Previous** to review and **Restart** at the last stop to return to the beginning.
 
+On a phone, use Previous and Next or tap the page number to choose an available step. Touching the diagram keeps the current step open. Tap Rotate to turn the layout, the sliders to edit the problem, or the magnifier to zoom and pan.
+
 ## Changing the numbers
 
 Select **Edit problem** and then **Apply and restart**. Replace the example numbers below with the values on screen. Use positive whole numbers, with a multiple of at least 2. If the sum of the changes does not divide by the multiple minus 1, use the message to revise the counts. With a multiple of 2 the gap is one part. When the drawing says it is not to scale, read the part labels rather than measuring lengths or counting spines.

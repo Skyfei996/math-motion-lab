@@ -1,0 +1,42 @@
+[data-phone=applied] #stage {
+  background: linear-gradient(#425a71, #263d53);
+  padding-top: 0;
+  overflow: clip;
+}
+#stage #sky { background: linear-gradient(#ddf4ff, #eafaef); align-self: stretch; }
+.lane > rect { y: -77px; height: 150px; }
+.lane > text { font-size: 37px; transform: translateY(-23px); }
+.lane > text + text { display: none; }
+.lane .rates { display: inline; }
+.rates text:last-child { transform: translateY(7px); }
+:lang(zh) .rates text { font-size: 36px; }
+#art .lane :is(#row0, #row1) text { font-size: 38px; transform: translateX(66px); }
+#art:lang(en) .lane :is(#row0, #row1) text { font-size: 32px; }
+#scene { display: grid; grid-template-areas: "graphic" "ledger"; grid-template-rows: minmax(112px, 1fr) auto; gap: 6px; }
+#ledger { grid-area: ledger; position: static; width: 100%; height: auto; padding: 4px 8px; }
+.entry { font-size: 16px; min-height: 26px; }
+button.entry, .flip button { min-height: 44px; }
+.flip button { padding: 0 6px; }
+[data-phone] #stage:has(#ledger:not([hidden])) {
+  grid-template-rows: auto auto minmax(max-content,1fr);
+}
+#scene:has(#ledger:not([hidden])) .phone-graphic { height: 112px; }
+@container phone (orientation: landscape) {
+  [data-phone] #stage, [data-phone] #stage:has(#ledger:not([hidden])) {
+    grid-template-areas: "question question" "graphic proof";
+    grid-template-rows: auto 1fr;
+    grid-template-columns: 60% 40%;
+  }
+  #stage #sky { text-align: center; }
+  #sky #question { text-align: center; }
+  #scene:has(#ledger:not([hidden])) { display: contents; }
+  #ledger { gap: 2px; padding: 2px 6px; }
+  .entry { min-height: 22px; }
+  button.entry { min-height: 40px; }
+  .flip button { min-height: 40px; }
+  [data-phone] #stage:has(#ledger:not([hidden])) {
+    grid-template-areas: "ledger question" "ledger graphic" "ledger proof";
+    grid-template-columns: 44% 56%;
+    grid-template-rows: auto 1fr auto;
+  }
+}

@@ -6,6 +6,8 @@ Suggested duration: 15–25 minutes, optionally split after Stop 18 or Stop 26.
 Defaults: drawing radii 108 and 44; the measurement example uses diameter 10 cm; ideal rolling uses diameter 1 m and 1 or 10 turns.
 Teacher cues: bold labels are instructions. The page is in Chinese; quoted button labels below match it exactly. Each action stops for discussion. Arrow keys navigate; “再看一次” replays the current action.
 
+On a phone, swipe the chapter list sideways. Tap “放大” and drag to inspect the diagram, then tap “还原”. Use the navigation buttons to advance. Tapping the bike, plate or moon still highlights its circle.
+
 ## Stop 1: What comes to mind when you think of a circle?
 
 **Action**

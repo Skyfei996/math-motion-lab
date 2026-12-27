@@ -4,6 +4,7 @@
   const solve = MathLabModels.quantity.chickenRabbitState;
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   const dialog = $("dialog");
+  const phone = lessonPhone("farm", $("#board"), go);
   let problem = solve(10, 26);
   let english = MathLab.getLanguage() === "en-US";
   let index = 0;
@@ -67,6 +68,7 @@
     const split = l >= 1000n ? "<br>" : " ";
     document.title = steps[0].question + " · Math Motion Lab";
     $("#back span").textContent = t("课程目录", "Lessons");
+    $("#back").ariaLabel = $("#back span").textContent;
     $("#edit span").textContent = $("#editTitle").textContent = t("修改题目", "Edit problem");
     $("#lang span").textContent = t("EN", "中文");
     $("#headsLabel").textContent = t("头数（个）", "Heads");
@@ -292,6 +294,7 @@
     $("#stage").setAttribute("aria-labelledby", index ? "question" : "story");
     $("#question").textContent = question;
     $("#step").textContent = String(index + 1).padStart(2, "0");
+    phone.update(index, steps.length);
     $("#label").textContent = label;
     $("#prev").disabled = index === 0;
     $("#next span").textContent = final ? t("再讲一次", "Restart") : t("下一步", "Next");
@@ -319,7 +322,7 @@
   $("#prev").onclick = () => go(index - 1);
   $("#next").onclick = () => go((index + 1) % steps.length);
   $("#restart").onclick = () => go(0);
-  $("#stage").onclick = () => go(index + 1);
+  $("#stage").onclick = () => { if (!phone.active) go(index + 1); };
   document.addEventListener("keydown", event => {
     if (dialog.open || event.altKey || event.ctrlKey || event.metaKey || event.repeat) return;
     const activate = [" ", "Enter"].includes(event.key) && !event.target.closest("button,a");

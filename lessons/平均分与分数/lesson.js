@@ -91,7 +91,7 @@
         const parts = step >= 5 ? d : 1;
         const barWidth = 390, w = barWidth/parts;
         const lift = step === 6 ? p : end ? 1-p : 0;
-        art += `<rect x="706" y="108" width="410" height="151" rx="9" stroke="#c39b68" stroke-width="2" fill="#ffedc9"/>`;
+        art += `<g class="chocolate"><rect x="706" y="108" width="410" height="151" rx="9" stroke="#c39b68" stroke-width="2" fill="#ffedc9"/>`;
         art += repeat(parts,i => {
           const x = 716+i*w;
           const selected = i < n && step >= 6;
@@ -107,7 +107,7 @@
             tr(`等分成 ${d} 份`,`${plural(d,"equal part")}`),"teal");
         if (step === 6) art += label(911,33,tr(`取出 ${n} 份`,`${n} taken`),"gold");
         if (end) art += label(911,67,`${numerator} / ${denominator}`,"gold",38);
-        return art;
+        return art + "</g>";
       }
       return {
         topic: tr("点心时间","Snack time"), steps, draw,

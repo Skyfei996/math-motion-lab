@@ -21,6 +21,7 @@ window.TransferClass = (() => {
   function layer(key, content, x = 0, y = 0, visible = true) {
     if (!groups.has(key)) {
       const node = document.createElementNS(scene.namespaceURI, "g");
+      node.dataset.layer = key;
       scene.append(node);
       groups.set(key, {node});
     }
@@ -35,6 +36,7 @@ window.TransferClass = (() => {
   }
 
   function start({model, fields, build, errors}) {
+    const phone = lessonPhone("transfer", scene, i => show(i, false));
     let values = fields.map(field => field[1]);
     let lesson;
     let stop = 0;
@@ -53,6 +55,7 @@ window.TransferClass = (() => {
       action("prev").disabled = index === 0;
       action("next").textContent = last ? tr("重新讲解", "Restart") : tr("下一步 →", "Next →");
       select("#count").textContent = `${index + 1} / ${steps.length}`;
+      phone.update(index, steps.length);
       select("progress").max = steps.length;
       select("progress").value = index + 1;
       select("progress").setAttribute("aria-label", tr("讲解进度", "Lesson progress"));
@@ -104,7 +107,7 @@ window.TransferClass = (() => {
     const prev = () => { if (stop > 0) show(stop - 1); };
     action("prev").onclick = prev;
     action("next").onclick = () => stop === lesson.steps.length - 1 ? show(0) : next();
-    select("#lesson-stage").onclick = next;
+    select("#lesson-stage").onclick = () => { if (!phone.active) next(); };
     action("fullscreen").onclick = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
     document.addEventListener("fullscreenchange", fullscreenLabel);
     action("edit").onclick = () => {

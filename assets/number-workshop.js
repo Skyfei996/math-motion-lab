@@ -228,6 +228,7 @@ window.NumberWorkshop = (() => {
         <div class="actions"><button type="button" id="cancel"></button><button id="apply" class="primary"></button></div>
       </form></dialog>`);
     const dialog = $("dialog");
+    const phone = lessonPhone("numbers", $("#board"), go);
     let lesson, draw, index, counters, unlocked, settings, current;
     function start(values) {
       settings = values;
@@ -279,6 +280,7 @@ window.NumberWorkshop = (() => {
       button("#prev",t("← 上一步","← Previous"),index===0);
       button("#next",index+1===lesson.length?t("重新开始","Start over"):t("下一步 →","Next →"),frame.lock && k<frame.limit);
       $("#count").textContent = `${index+1} / ${lesson.length}`;
+      phone.update(index, lesson.length, config.gated ? unlocked : lesson.length - 1);
       Array.from($("#progress").children).forEach((el,i)=>{
         if (i===index) el.setAttribute("aria-current","step");
         else el.removeAttribute("aria-current");
@@ -307,7 +309,7 @@ window.NumberWorkshop = (() => {
     $("#prev").onclick = ()=>go(index-1);
     $("#full").onclick = ()=>document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
     document.addEventListener("fullscreenchange",()=>render(false));
-    $("#stage").onclick = (event)=>{ if(!event.target.closest("button") && !getSelection().toString()) advance(); };
+    $("#stage").onclick = (event)=>{ if(!phone.active && !event.target.closest("button") && !getSelection().toString()) advance(); };
     $("#edit").onclick = ()=>{
       $("#editTitle").textContent = $("#edit").textContent;
       $("#fields").innerHTML = config.orders ?

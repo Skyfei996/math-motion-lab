@@ -5,7 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>鸡兔同笼 · Math Motion Lab</title>
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="styles.css?v=1">
+  <link rel="stylesheet" href="styles.css?v=20261227-phone">
+  <link id="phone-layout" rel="stylesheet" href="../../assets/lesson-phone.css?v=1" media="(max-width: 800px), (max-width: 1024px) and (max-height: 600px)">
+  <link rel="stylesheet" href="mobile.css?v=1" media="(max-width: 800px), (max-width: 1024px) and (max-height: 600px)">
 </head>
 <body>
   <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -41,6 +43,7 @@
       </g>
     </defs>
   </svg>
+  <div class="farm-class">
   <header>
     <a class="tool" href="../../index.html" id="back"><svg class="left"><use href="#arrow"/></svg><span></span></a>
     <i class="divider"></i>
@@ -99,6 +102,7 @@
       <button id="next" class="btn primary"><span></span><svg><use href="#arrow"/></svg></button>
     </div>
   </footer>
+  </div>
   <div id="live" role="status" class="sr"></div>
   <dialog aria-labelledby="editTitle">
     <form novalidate>
@@ -112,6 +116,7 @@
   <script src="../../assets/lab-data.js?v=20261226"></script>
   <script src="../../assets/lab-models.js?v=20261027"></script>
   <script src="../../assets/lab-core.js"></script>
-  <script src="lesson.js?v=1"></script>
+  <script src="../../assets/lesson-phone.js?v=1"></script>
+  <script src="lesson.js?v=20261227-phone"></script>
 </body>
 </html>

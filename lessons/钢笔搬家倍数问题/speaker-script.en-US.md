@@ -6,6 +6,8 @@ Lesson path `lessons/钢笔搬家倍数问题/index.html`.
 
 The bold labels are teaching cues. Read the opening problem first. At each later stop, ask and wait before advancing. Explain what changed once the movement stops. Use **Previous** to review and **Restart** at the last stop to return to the beginning.
 
+On a phone, use Previous and Next or tap the page number to choose an available step. Touching the diagram keeps the current step open. Tap Rotate to turn the layout, the sliders to edit the problem, or the magnifier to zoom and pan.
+
 ## Changing the numbers
 
 Select **Edit problem** and then **Apply and restart**. Replace the example numbers below with the values on screen. Both counts must be positive whole numbers. Use a multiplier of at least 2. The total must split evenly into one more part than the multiplier, and Qing must start with more than one part. If no transfer is needed or Ning would have to give pens away, follow the message and change the numbers. Above 52 pens, read the bundle labels instead of counting icons.

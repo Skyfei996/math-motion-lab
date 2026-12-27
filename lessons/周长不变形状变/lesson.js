@@ -3,6 +3,7 @@
   const geometry = window.MathLabModels.geometry;
   const canvasModels = window.GeometryCanvasModels;
   const $ = (id) => document.getElementById(id);
+  const phone = window.matchMedia?.($("phone-layout").media);
   const ids = ["language-button", "length-label", "length-input",
     "add-button", "change-button", "shape-button", "single-mode", "group-mode", "rotate-mode", "connect-mode", "split-mode", "labels-button",
     "undo-button", "copy-button", "paste-button", "style-button", "style-panel", "more-button", "more-menu", "color-palette",
@@ -65,6 +66,7 @@
       total: "线段总长", unit: "厘米", approximate: "约",
       emptyTitle: "想画什么图形？", emptyCopy: "选一个图形设置尺寸，或用上方的线段自由拼搭。",
       emptyHint: "滚动平移画布，按住 Ctrl 滚动缩放。",
+      touchHint: "左右滑动上方两行工具栏，查看更多工具。",
       invalidLength: "请输入大于 0 的线段长度。",
       invalidShape: "请输入大于 0 的图形尺寸。",
       invalidSector: "半径须大于 0，圆心角须大于 0° 且不超过 360°。",
@@ -122,6 +124,7 @@
       total: "Segment total", unit: "cm", approximate: "About",
       emptyTitle: "What would you like to draw?", emptyCopy: "Choose a shape to set its size, or build your own with segments above.",
       emptyHint: "Scroll to pan. Hold Ctrl and scroll to zoom.",
+      touchHint: "Swipe either toolbar for more tools.",
       invalidLength: "Enter a segment length above zero.",
       invalidShape: "Enter shape dimensions above zero.",
       invalidSector: "Enter a radius above zero and a central angle above 0° and at most 360°.",
@@ -705,7 +708,8 @@
     ui["perimeter-value"].title = state.error ? "" : precisePerimeter;
     ui.formula.textContent = formula;
     ui.formula.title = formula;
-    ui.hint.textContent = state.error || (state.textMode ? w.textHint : state.cutMode ? w.cutHint : !count ? w.emptyHint : "");
+    const emptyHint = phone?.matches ? w.touchHint : w.emptyHint;
+    ui.hint.textContent = state.error || (state.textMode ? w.textHint : state.cutMode ? w.cutHint : !count ? emptyHint : "");
     ui.hint.classList.toggle("error", Boolean(state.error));
     syncViewport();
     renderCanvas();
@@ -792,6 +796,15 @@
     }
     return value;
   }
+  function revealNewDrawing() {
+    if (!phone?.matches) return;
+    const box = ui.canvas.getBoundingClientRect();
+    const points = scenePoints(state.segments, state.curves, state.objects);
+    if (points.some(p => {
+      const x = (p.x - state.pan.x) * state.zoom, y = (p.y - state.pan.y) * state.zoom;
+      return x < 24 || y < 24 || x > box.width - 24 || y > box.height - 24;
+    })) zoomFit();
+  }
   function addSegment() {
     const length = readLength();
     if (length === null) return;
@@ -804,6 +817,7 @@
     state.selected = new Set([key(id)]);
     state.error = null;
     render();
+    revealNewDrawing();
   }
   function shapeFieldMarkup(kind) {
     return shapeFields[kind].map(([name, value]) =>
@@ -902,6 +916,7 @@
     state.error = null;
     ui["shape-dialog"].close();
     render();
+    revealNewDrawing();
   }
   function changeLength() {
     const length = readLength();
@@ -1654,6 +1669,7 @@
       if (state.rotateScope === "group") expandSelectionToGroups();
     }
     render();
+    if (state.rotateMode && phone?.matches) ui["rotation-controls"].scrollIntoView({ inline: "start", block: "nearest" });
   }
   function rotationHandlePoint() {
     return { x: state.rotatePivot.x + Math.cos(state.rotateHandleAngle) * 90 / state.zoom,
@@ -1947,6 +1963,8 @@
     state.error = null; closePanels(); render();
   });
   window.addEventListener?.("resize", syncViewport);
+  phone?.addEventListener("change", render);
+  if (window.ResizeObserver) new ResizeObserver(syncViewport).observe(ui.canvas);
   window.addEventListener?.("blur", () => {
     if (state.spaceDown) { state.spaceDown = false; render(); }
   });

@@ -13,6 +13,8 @@ Start with order 6. Use “Choose order” and “Apply” to restart. Finish th
 |14|7|1379|1036, 1722|147, 49|3, 2|2–4|
 |18|9|2925|2196, 3654|243, 81|4, 3|2–5|
 
+On a phone, use Previous and Next or tap the page number to choose an available step. Touching the diagram keeps the current step open. Tap Rotate to turn the layout, the sliders to choose the order, or the magnifier to zoom and pan.
+
 ## Stop 1: Read the task
 
 **Action**

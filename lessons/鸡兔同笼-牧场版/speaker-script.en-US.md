@@ -3,8 +3,10 @@
 - Grade 4. Allow 8–12 minutes.
 - Lesson file: `lessons/鸡兔同笼-牧场版/index.html`.
 - Start with 10 heads and 26 legs. Select “EN” if the page opens in Chinese.
-- Teacher cues: Read the opening problem first. From Stop 2 on, ask and pause before doing the action. Read only the branch that fits. Use “Previous” to go back or pick a segment on the progress bar.
+- Teacher cues: Read the opening problem first. From Stop 2 on, ask and pause before doing the action. Read only the branch that fits. Use “Previous” to go back or, on a computer, pick a segment on the progress bar.
 - To change the numbers, choose “Edit problem”, enter positive whole numbers and select “Apply & restart”. Legs must be even and between twice and four times the heads. Correct any errors shown. Above 12 heads, a multiplier shows how many animals or pairs each symbol stands for. Read the updated numbers.
+
+On a phone, use Previous and Next or tap the page number to choose an available step. Touching the diagram keeps the current step open. Tap Rotate to turn the layout, the sliders to edit the problem, or, from Stop 2, the magnifier to zoom and pan.
 
 ## Stop 1: Read
 
