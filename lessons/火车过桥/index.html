@@ -6,7 +6,8 @@
     <meta name="theme-color" content="#f6f9fc" />
     <link rel="icon" href="data:," />
     <title>火车过桥 - Math Motion Lab</title>
-    <link rel="stylesheet" href="styles.css?v=20261227-1" />
+    <link rel="stylesheet" href="styles.css?v=20261227-3" />
+    <link id="mobile-layout" rel="stylesheet" href="mobile.css?v=20261227-2" media="(max-width: 800px), (max-width: 1024px) and (max-height: 600px)" />
   </head>
   <body>
     <a class="skip-link" href="#lesson-stage">跳到讲题舞台</a>
@@ -31,6 +32,10 @@
             <span data-copy="edit">修改题目</span>
           </button>
           <button type="button" data-language-toggle>EN</button>
+          <button type="button" data-action="rotate">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="5" width="10" height="14" rx="2" transform="rotate(-45 12 12)"/><path d="M14 2a9 9 0 0 1 8 8m-4-3 4 3V5M10 22a9 9 0 0 1-8-8m4 3-4-3v5"/></svg>
+            <span id="rotate-label"></span>
+          </button>
           <button class="icon-button" type="button" data-action="fullscreen" aria-label="全屏讲解">
             <svg viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></svg>
           </button>
@@ -76,6 +81,11 @@
           <svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg><span data-copy="prev">上一页</span>
         </button>
         <nav data-progress></nav>
+        <label class="step-picker">
+          <span id="step-number"></span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          <select id="step-select"></select>
+        </label>
         <button class="primary" type="button" data-action="next">
           <span data-next-label>下一页</span><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg>
         </button>
@@ -134,6 +144,6 @@
     <script src="../../assets/lab-models.js?v=20260715-2"></script>
     <script src="../../assets/lab-core.js"></script>
     <script src="scene.js?v=20261227-1"></script>
-    <script src="lesson.js?v=20261226-1"></script>
+    <script src="lesson.js?v=20261227-3"></script>
   </body>
 </html>

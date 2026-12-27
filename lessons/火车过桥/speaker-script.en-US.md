@@ -5,7 +5,9 @@
 - Suggested duration: 12–15 minutes
 - Default values: train length 800 m, bridge length 1600 m, distance travelled each second 40 m
 - Teacher cues: The **Action** notes are for the teacher and are not meant to be read aloud. Ask and pause before selecting **Next**. On motion pages, the teacher controls **Play motion / Pause / Replay**. The imaginary walker is only a speed model; 40 metres per second is not a realistic running speed.
-- Click the scene to advance or select a numbered stop to jump. On pages 3, 6 and 8, drag the slider to inspect a position. The demonstration compresses time, so read the on-screen clock.
+- On a computer, click the scene to advance or select a numbered stop to jump. On pages 3, 6 and 8, drag the slider to inspect a position. The demonstration compresses time, so read the on-screen clock.
+- On a phone, use **Previous** and **Next** or tap the page number between them to jump. The controls are at the bottom in portrait and at the top right in landscape. Touching the scene keeps the current page open. Tap the sliders icon to change values. In landscape, read the question and calculations on the right.
+- If the phone's orientation is locked, tap **Rotate** at the top to turn the lesson. Tap it again to switch back. The current step and playback position are preserved.
 - Select **Change values**, enter positive whole numbers and select **Apply and restart**. Read the updated values. If the scene says “Diagram not to scale,” use the labels for lengths.
 
 ## Stop 1: Read
@@ -194,13 +196,13 @@ Extra time grows from 0 s to 20 s and extra distance from 0 m to 800 m. The pale
 
 **Conditional branch: the extra distance is not a whole number of seconds**
 
-Read the whole seconds and remaining distance above the train. Then read the exact decimal or approximate time on the gold label.
+Read the whole seconds and remaining distance in the question area. Then read the exact decimal or approximate time on the gold label.
 
 ## Stop 9: Verify
 
 **Action**
 
-Select **Next** to open page 9, **Verify**. First point to the complete bridge and the train with its rear just beyond the far end. Then point to the teal bridge part, gold train part, complete distance, and answer area below.
+Select **Next** to open page 9, **Verify**. First point to the complete bridge and the train with its rear just beyond the far end. Then point to the teal bridge part, gold train part, complete distance, and answer.
 
 **Ask**
 

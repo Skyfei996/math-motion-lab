@@ -95,6 +95,8 @@
   const $ = id => document.getElementById(id);
   const number = MathLab.numberText;
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const mobile = window.matchMedia($("mobile-layout").media);
+  const portrait = window.matchMedia("(orientation: portrait)");
   let scene;
   let playing = false;
   let playback;
@@ -206,12 +208,14 @@
     const {start, end, length} = scene;
     const {trainLength: a, bridgeLength: b, speed: s} = state;
     const layer = $("evidence");
+    layer.style.setProperty("--bank", start / 13.6 + "cqw");
+    layer.classList.toggle("short-train", length < 270);
     const percent = x => x / 13.6 + "%";
     function mark(type, x, y, text, width) {
       const node = document.createElement("span");
       node.className = type;
-      node.style.left = percent(x);
-      node.style.top = y / 5.6 + "%";
+      node.style.setProperty("--x", percent(x));
+      node.style.setProperty("--y", y / 5.6 + "%");
       if (width) node.style.width = percent(width);
       node.innerHTML = text;
       layer.append(node);
@@ -286,6 +290,8 @@
 
   function renderProgress() {
     elements.progress.setAttribute("aria-label",tr("讲解进度","Lesson progress"));
+    $("step-number").textContent = `${state.slideIndex + 1} / ${state.slides.length}`;
+    $("step-select").selectedIndex = state.slideIndex;
     state.slides.forEach(({label},i) => {
       let button = elements.progress.children[i];
       if (!button) {
@@ -345,12 +351,28 @@
     }
   }
 
+  function updateOrientation() {
+    const toLandscape = portrait.matches !== document.body.hasAttribute("data-rotated");
+    $("rotate-label").textContent = tr(toLandscape ? "横屏" : "竖屏", "Rotate");
+    const button = app.querySelector('[data-action="rotate"]');
+    button.setAttribute("aria-label", toLandscape ? tr("切换到横屏", "Rotate to landscape") : tr("切换到竖屏", "Rotate to portrait"));
+  }
+
+  function followScreen() {
+    document.body.removeAttribute("data-rotated");
+    updateOrientation();
+  }
+  portrait.addEventListener("change", followScreen);
+  mobile.addEventListener("change", followScreen);
+
   function applyStaticCopy() {
+    updateOrientation();
     app.querySelectorAll("[data-copy]").forEach((node) => {
       const value = t(node.dataset.copy);
       if (typeof value === "string") node.textContent = value;
     });
     app.querySelector("[data-action='back']").setAttribute("aria-label", t("backLabel"));
+    app.querySelector("[data-action='edit']").setAttribute("aria-label", t("edit"));
     app.querySelector("[data-action='close-settings']").setAttribute("aria-label", t("closeLabel"));
     document.title = `${t("title")} - Math Motion Lab`;
   }
@@ -365,9 +387,12 @@
       scene = createCrossingScene($("valley"),state.values);
     }
     state.slides = buildSlides(state.values);
+    $("step-select").setAttribute("aria-label", tr("跳到指定步骤", "Jump to step"));
+    $("step-select").replaceChildren(...state.slides.map(({label}, i) => new Option(`${i+1} · ${label}`, i)));
     $("evidence").replaceChildren();
     applyStaticCopy();
     const fullscreen = app.querySelector('[data-action="fullscreen"]');
+    fullscreen.toggleAttribute("data-unsupported", !document.fullscreenEnabled);
     fullscreen.title = t("fullscreen");
     fullscreen.setAttribute("aria-label",t("fullscreen"));
     document.querySelector(".skip-link").textContent = tr("跳到讲题舞台","Skip to the lesson");
@@ -450,18 +475,39 @@
     if (action === "prev") goToSlide(state.slideIndex - 1);
     if (action === "next") goToSlide(state.slideIndex + 1);
     if (action === "edit") openSettings();
+    if (action === "rotate") {
+      document.body.toggleAttribute("data-rotated");
+      updateOrientation();
+    }
     if (action === "fullscreen") toggleFullscreen();
     if (action === "motion-toggle") toggleMotion();
     if (action === "close-settings" || action === "cancel-settings") closeSettings();
     if (action === "apply-settings") applySettings();
   });
 
-  $("seek").addEventListener("input", () => playback.setProgress($("seek").valueAsNumber / 1000));
+  $("step-select").addEventListener("change", event => goToSlide(event.target.selectedIndex));
+  const seek = $("seek");
+  seek.addEventListener("input", () => playback.setProgress(seek.valueAsNumber / 1000));
+  // A rotated horizontal range can still interpret touch as a horizontal swipe.
+  function seekRotated(event) {
+    if (!document.body.hasAttribute("data-rotated") || !event.isPrimary) return;
+    if (event.type === "pointerdown") {
+      seek.setPointerCapture(event.pointerId);
+    } else if (!seek.hasPointerCapture(event.pointerId)) return;
+    event.preventDefault();
+    const bounds = seek.getBoundingClientRect();
+    const distance = portrait.matches ? event.clientY - bounds.top : bounds.bottom - event.clientY;
+    const thumb = parseFloat(getComputedStyle(seek).getPropertyValue("--thumb-size"));
+    playback.setProgress((distance - thumb / 2) / (bounds.height - thumb));
+  }
+  seek.addEventListener("pointerdown", seekRotated);
+  seek.addEventListener("pointermove", seekRotated);
   elements.stage.addEventListener("click", event => {
+    if (mobile.matches) return;
     if (!event.target.closest("button,input,#player") && !window.getSelection().toString()) goToSlide(state.slideIndex+1);
   });
   document.addEventListener("keydown", event => {
-    if (elements.settingsDialog.open || event.target.matches("input") || event.altKey || event.ctrlKey || event.metaKey) return;
+    if (elements.settingsDialog.open || event.target.matches("input,select") || event.altKey || event.ctrlKey || event.metaKey) return;
     if (event.key === "ArrowLeft") goToSlide(state.slideIndex - 1);
     if (event.key === "ArrowRight" || (event.key === " " && !event.target.matches("button,a"))) {
       event.preventDefault();

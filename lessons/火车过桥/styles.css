@@ -100,6 +100,7 @@ h1 { font-size: 26px; letter-spacing: .03em; }
 .answer { color: #116742; }
 #scale-note { position: absolute; bottom: 10px; right: 12px; background: white; padding: 3px 8px; border-radius: 6px; }
 #evidence > * { position: absolute; }
+:where(#evidence) > * { left: var(--x); top: var(--y); }
 .measure {
   display: flex;
   align-items: center;
@@ -178,6 +179,7 @@ h1 { font-size: 26px; letter-spacing: .03em; }
 #player { gap: 26px; width: 90%; cursor: default; }
 #player button { min-width: 158px; border-color: #9dcaff; }
 #seek {
+  --thumb-size: 21px;
   flex: 1;
   cursor: pointer;
   appearance: none;
@@ -186,7 +188,7 @@ h1 { font-size: 26px; letter-spacing: .03em; }
   accent-color: var(--blue);
 }
 #seek::-webkit-slider-thumb {
-  appearance: none; border-radius: 50%; width: 21px; height: 21px;
+  appearance: none; border-radius: 50%; width: var(--thumb-size); height: var(--thumb-size);
   background: var(--blue); border: 3px solid white; box-shadow: 0 0 0 1px var(--blue);
 }
 .counter { min-width: 145px; display: grid; text-align: center; }
@@ -196,6 +198,7 @@ h1 { font-size: 26px; letter-spacing: .03em; }
 #proof { display: flex; width: 88%; justify-content: space-evenly; }
 #proof div { text-align: center; display: grid; gap: 2px; padding: 0 16px; }
 footer { justify-content: space-between; gap: 24px; }
+.step-picker, [data-action="rotate"] { display: none; }
 footer > button { height: 52px; min-width: 132px; font-size: 18px; }
 nav { flex: 1; max-width: 1140px; }
 nav button {
