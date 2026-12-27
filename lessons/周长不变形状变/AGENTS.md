@@ -1,4 +1,4 @@
-# Geometry Canvas
+# Geometry Lab
 
 ## Scope and structure
 

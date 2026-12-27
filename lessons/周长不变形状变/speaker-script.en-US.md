@@ -1,6 +1,6 @@
-# Geometry Canvas | Teacher Script
+# Geometry Lab | Teacher Script
 
-Grade: 3–4. Lesson path: `lessons/周长不变形状变/index.html`. Suggested time: 12–18 minutes. The canvas starts empty, with 4 cm in the segment field. Any positive length can be entered, and there is no fixed limit on the number of segments. **Action** lines are teacher cues. There are no page steps; use these four stops at the child's pace.
+Grade: 3–4. Lesson path: `lessons/周长不变形状变/index.html`. Suggested time: 12–18 minutes. The empty canvas offers seven shape shortcuts. Choose one to set its dimensions. The segment field starts at 4 cm. The top left arrow returns to the catalog. Use the top right button to switch languages. Any positive length can be entered, and there is no fixed limit on the number of segments. **Action** lines are teacher cues. There are no page steps; use these four stops at the child's pace.
 
 ## Stop 1: Set lengths and arrange segments
 
@@ -24,7 +24,7 @@ We are moving the segments, not stretching or cutting them. The outline is still
 
 **Screen check**
 
-All four pieces span four cells and display the number 4 without a unit. The slim status bar below the canvas shows a total of 16 cm; the perimeter line still says “Close the outline.” The numbers disappear and return with the toggle. Zero is rejected with a message in the status bar; a 50 cm segment spans 50 cells. Scroll on the canvas with a trackpad or mouse wheel to pan beyond the viewport. Hold Ctrl and scroll, or use the zoom controls in the lower-right corner, to zoom in and out; “Fit” frames all the content. Shapes do not shrink automatically.
+All four pieces span four cells and display the number 4 without a unit. Click one separate segment to see 4 cm. Ask the child to add all four lengths to get 16 cm. When the four segments form an open chain, the bar shows the total and “Close the outline.” No area appears yet. The numbers disappear and return with the toggle. Zero is rejected with a message in the status bar; a 50 cm segment spans 50 cells. Scroll on the canvas with a trackpad or mouse wheel to pan beyond the viewport. Hold Ctrl and scroll, or use the zoom controls in the lower-right corner, to zoom in and out; “Fit” frames all the content. Shapes do not shrink automatically.
 
 ## Stop 2: Close the outline
 
@@ -46,7 +46,11 @@ When the segments join end to end and close, the distance all the way around is 
 
 **Screen check**
 
-The selected closed shape shows its name and perimeter in the status bar. Each of the three squares with side 4 cm has a 16 cm perimeter; a 6 by 3 cm rectangle has an 18 cm perimeter. Circles and ellipses show approximate perimeters. Open segments show only their total length.
+Click inside a shape to see its name, perimeter and area. Each 4 cm square has a perimeter of 16 cm and an area of 16 cm². A 6 cm by 3 cm rectangle has a perimeter of 18 cm and an area of 18 cm². Circles and ellipses show approximate measurements.
+
+**Optional comparison**
+
+Point to a 4 cm square. Ask, “A 6 cm by 2 cm rectangle has the same perimeter. Will it cover just as many grid squares?” Wait for a prediction. Use “+ Shape” to add one such rectangle and click “Fit.” Count the cells, then click inside each shape to check. Both boundaries measure 16 cm. The square covers four rows of four cells, or 16 cm². The rectangle covers two rows of six cells, or 12 cm².
 
 ## Stop 3: Make another shape and compare
 
@@ -58,7 +62,7 @@ Select a 12 cm segment and choose “More → Split by length.” Split it equal
 
 Select a closed shape, open “Style,” and use the ten swatches under “Fill color” or the color input to fill it. “Clear fill” makes it transparent. Hold Ctrl while dragging a segment to move along the first dominant horizontal or vertical direction. Hold Ctrl while connecting to use whole centimetres; hold it while dragging an endpoint along a segment to change its length in 1 cm steps. Release Ctrl to arrange or rotate freely.
 
-If a new segment divides a square into left and right spaces, leave “Connect” mode and click inside each space to choose its own fill. The page shows the perimeter of the clicked space; without a space selected, it still shows the connected group's total segment length.
+If a new segment divides a square into left and right spaces, leave “Connect” mode and click inside each space to choose its own fill. The page shows the perimeter and area of the clicked space; without a space selected, it still shows the connected group's total segment length.
 
 **Ask**
 
@@ -102,4 +106,4 @@ A full turn is 360°. Angles of 90°, 180°, and 270° cover one quarter, one ha
 
 **Screen check**
 
-With a 3 cm radius, sectors of 90°, 180°, 270°, and 360° have perimeters of about 10.7124, 15.4248, 20.1372, and 18.8496 cm. The 360° circle has no internal radial edge. Blank, zero, negative, and over-360° angles are rejected; decimals such as 22.5° work. Moving and turning preserve the central angle and perimeter. The picture lines up when pieces stay in their original positions. Each piece keeps its area during movement and rotation, and all piece areas add up to the original area. A line that does not cross a selected piece's interior leaves it unchanged. Undo restores earlier cuts. Copying and reinserting saved material preserve text, sector central angles, rotation, and image-piece boundaries. Older semicircle library entries still work.
+With a 3 cm radius, sectors of 90°, 180°, 270°, and 360° have perimeters of about 10.7124, 15.4248, 20.1372, and 18.8496 cm. The 360° circle has no internal radial edge. Blank, zero, negative, and over-360° angles are rejected; decimals such as 22.5° work. Their areas are about 7.0686, 14.1372, 21.2058 and 28.2743 cm², respectively. Moving and turning preserve the central angle, perimeter and area. The picture lines up when pieces stay in their original positions. Clear the selection, then click each piece to read its area on the grid. Each piece keeps its area during movement and rotation, and all piece areas add up to the original area. A line that does not cross a selected piece's interior leaves it unchanged. Undo restores earlier cuts. Copying and reinserting saved material preserve text, sector central angles, rotation, and image-piece boundaries. Older semicircle library entries still work.

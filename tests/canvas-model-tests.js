@@ -6,7 +6,11 @@ close(model.semicirclePerimeter(3), 3 * Math.PI + 6);
 for (const [angle, perimeter] of [[90, 1.5 * Math.PI + 6], [180, 3 * Math.PI + 6],
   [270, 4.5 * Math.PI + 6], [360, 6 * Math.PI], [22.5, .375 * Math.PI + 6]]) {
   close(model.sectorPerimeter(3, angle), perimeter);
+  close(model.curveArea({ kind: "sector", rx: 3, ry: 3, sweepAngle: angle, angle: 45 }), 9 * Math.PI * angle / 360);
 }
+close(model.curveArea({ kind: "semicircle", rx: 3, ry: 3 }), 4.5 * Math.PI);
+close(model.curveArea({ kind: "ellipse", rx: 4, ry: 2, angle: 80 }), 8 * Math.PI);
+close(model.curveArea({ kind: "circle", rx: 3, ry: 3 }), 9 * Math.PI);
 close(model.polygonArea(rectangle), 20000);
 close(model.polygonPerimeter(rectangle), 600);
 for (const [start, end] of [

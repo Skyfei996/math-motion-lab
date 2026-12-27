@@ -10,7 +10,8 @@
     "width-label", "width-input", "dash-label", "dash-input", "handle-size-label", "handle-size-input",
     "delete-button", "clear-button", "save-shape-button", "library-button", "library-panel", "library-list",
     "save-canvas", "split-button", "merge-button", "back-link", "canvas-status", "shape-name",
-    "perimeter-value", "formula", "canvas", "shape-layer", "selection-box",
+    "perimeter-group", "perimeter-label", "perimeter-value", "area-group", "area-label", "area-value",
+    "grid-scale", "formula", "canvas", "shape-layer", "selection-box",
     "empty-state", "empty-title", "empty-copy", "hint", "segment-count", "shape-dialog",
     "shape-form", "dialog-title", "shape-type-label", "shape-type", "quantity-label", "quantity-input", "shape-fields",
     "shape-error", "cancel-shape", "create-shape", "zoom-in", "zoom-out", "zoom-reset", "zoom-fit",
@@ -29,7 +30,8 @@
   const gridOpacityLabel = $("grid-opacity-label");
   const words = {
     "zh-CN": {
-      title: "几何画布",
+      title: "几何实验室", tools: "绘图工具", skip: "跳到画布", canvas: "几何绘图画布", zoom: "画布缩放",
+      perimeter: "周长", area: "面积", squareUnit: "平方厘米", grid: "每格边长 1 厘米",
       layers: "图层 ▾", layerActions: { forward: "上移一层", backward: "下移一层", front: "置于顶层", back: "置于底层" },
       insertMenu: "插入 ▾", textTool: "文字 / 符号", imageButton: "插入图片…", cutTool: "切割图片",
       textHint: "点击画布任意位置输入文字或符号；双击已有文字可编辑。",
@@ -38,10 +40,9 @@
       storageError: "素材保存失败，本机存储空间不足或不可用。请减少图片大小后重试。",
       fontSize: "字号", invalidFontSize: "字号须为大于 0 的数字。", textContent: "内容",
       textRequired: "请输入文字或符号。", confirmText: "确定", symbols: "常用数学符号",
-      textObject: "文字", imageObject: "图片图形", objectCount: (n) => n + " 个文字 / 图片对象",
+      textObject: "文字", imageObject: "图片图形",
       lengthLabel: "线段长度", add: "＋ 添加线段", change: "修改长度",
       addShape: "＋ 添加图形", single: "移动线段", group: "移动图形", rotate: "旋转", gridOpacity: "背景网格",
-      rotateHint: "点击对象选中，设置旋转中心，再拖橙色手柄或输入角度旋转。",
       rotation: { target: "旋转对象", group: "整个图形", single: "一条线段", pivot: "设置旋转中心", picking: "请在画布点击旋转中心…", angle: "角度", clockwise: "顺时针旋转", counterclockwise: "逆时针旋转", select: "① 点击要旋转的对象", setPivot: "② 设置旋转中心", ready: "③ 拖橙色手柄，或点击旋转按钮", handle: "拖动旋转", invalid: "请输入有效的旋转角度。" },
       connect: "连线", splitMode: "点击拆分",
       splitButton: "按长度拆分…", mergeButton: "合并线段", splitTitle: "拆分线段", splitKind: "拆分方式",
@@ -62,8 +63,8 @@
       emptyShape: "还没有图形", openShape: "尚未围合", chooseShape: "请选择一个图形",
       waiting: "等待围合", emptyFormula: "添加线段或图形后显示",
       total: "线段总长", unit: "厘米", approximate: "约",
-      emptyTitle: "从一条线段开始", emptyCopy: "添加线段，或在弹窗中输入尺寸添加图形，然后自由拖动。",
-      emptyHint: "1 格 = 1 厘米；滚动画布可平移视野，按住 Ctrl 滚动可缩放。",
+      emptyTitle: "想画什么图形？", emptyCopy: "选一个图形设置尺寸，或用上方的线段自由拼搭。",
+      emptyHint: "滚动平移画布，按住 Ctrl 滚动缩放。",
       invalidLength: "请输入大于 0 的线段长度。",
       invalidShape: "请输入大于 0 的图形尺寸。",
       invalidSector: "半径须大于 0，圆心角须大于 0° 且不超过 360°。",
@@ -74,7 +75,7 @@
       invalidTrapezoid: "这四条边无法围成梯形；上底和下底也不能相等。",
       clearConfirm: "要清空当前画布吗？",
       dialogTitle: "添加图形", typeLabel: "图形", quantity: "创建数量", cancel: "取消", create: "添加到画布",
-      count: (segments, curves) => segments + " 条线段 · " + curves + " 个曲线图形",
+      count: ["条线段", "个曲线图形", "个图文对象"],
       manyTotal: (segments, value) => segments + " 条线段，总长：" + value + " 厘米",
       polygon: (n) => n + " 边形",
       items: (n) => "已选 " + n + " 个对象",
@@ -86,7 +87,8 @@
         radius: "半径", radiusX: "横半径", radiusY: "纵半径", sweepAngle: "圆心角" }
     },
     "en-US": {
-      title: "Geometry Canvas",
+      title: "Geometry Lab", tools: "Drawing tools", skip: "Skip to canvas", canvas: "Geometry canvas", zoom: "Canvas zoom",
+      perimeter: "Perimeter", area: "Area", squareUnit: "cm²", grid: "1 cm per grid square",
       layers: "Layers ▾", layerActions: { forward: "Bring forward", backward: "Send backward", front: "Bring to front", back: "Send to back" },
       insertMenu: "Insert ▾", textTool: "Text / symbols", imageButton: "Insert image…", cutTool: "Cut image",
       textHint: "Click anywhere to enter text or symbols. Double-click existing text to edit it.",
@@ -95,10 +97,9 @@
       storageError: "Could not save: local storage is full or unavailable. Try a smaller image.",
       fontSize: "Font size", invalidFontSize: "Enter a font size above zero.", textContent: "Content",
       textRequired: "Enter text or symbols.", confirmText: "Apply", symbols: "Common math symbols",
-      textObject: "Text", imageObject: "Image shape", objectCount: (n) => n + " text / image objects",
+      textObject: "Text", imageObject: "Image shape",
       lengthLabel: "Length", add: "+ Segment", change: "Change",
       addShape: "+ Shape", single: "Segment", group: "Shape", rotate: "Rotate", gridOpacity: "Grid contrast",
-      rotateHint: "Select an object, set a pivot, then drag the orange handle or enter an angle to rotate.",
       rotation: { target: "Target", group: "Whole shape", single: "One segment", pivot: "Set pivot", picking: "Click the pivot on the canvas…", angle: "Angle", clockwise: "Clockwise", counterclockwise: "Counterclockwise", select: "1. Click an object", setPivot: "2. Set the pivot", ready: "3. Drag the orange handle or apply an angle", handle: "Drag to rotate", invalid: "Enter a valid rotation angle." },
       connect: "Connect", splitMode: "Click to split",
       splitButton: "Split by length…", mergeButton: "Merge segments", splitTitle: "Split segment", splitKind: "Method",
@@ -119,8 +120,8 @@
       emptyShape: "No shapes yet", openShape: "Not closed yet", chooseShape: "Select a shape",
       waiting: "Close the outline", emptyFormula: "Add a segment or shape to begin",
       total: "Segment total", unit: "cm", approximate: "About",
-      emptyTitle: "Start with one segment", emptyCopy: "Add a segment, or enter dimensions to add a shape. Then arrange them yourself.",
-      emptyHint: "One cell = 1 cm. Scroll to pan the canvas; hold Ctrl and scroll to zoom.",
+      emptyTitle: "What would you like to draw?", emptyCopy: "Choose a shape to set its size, or build your own with segments above.",
+      emptyHint: "Scroll to pan. Hold Ctrl and scroll to zoom.",
       invalidLength: "Enter a segment length above zero.",
       invalidShape: "Enter shape dimensions above zero.",
       invalidSector: "Enter a radius above zero and a central angle above 0° and at most 360°.",
@@ -131,7 +132,7 @@
       invalidTrapezoid: "These four sides cannot make a trapezoid. The bases must also differ.",
       clearConfirm: "Clear the current canvas?",
       dialogTitle: "Add shape", typeLabel: "Shape", quantity: "Quantity", cancel: "Cancel", create: "Add to canvas",
-      count: (segments, curves) => segments + " segments · " + curves + " curved shapes",
+      count: ["segment", "curve", "text or image object"],
       manyTotal: (segments, value) => segments + " segments, total length: " + value + " cm",
       polygon: (n) => n + "-sided polygon",
       items: (n) => n + " objects selected",
@@ -178,6 +179,11 @@
   };
   const t = () => words[state.language];
   const fmt = (value) => String(Number(value.toPrecision(15)));
+  function measurement(value, unit, estimated = false) {
+    const rounded = Number(value.toFixed(4)) || value;
+    const prefix = estimated || Math.abs(rounded - value) > 1e-10 ? t().approximate + " " : "";
+    return prefix + fmt(rounded) + " " + unit;
+  }
   const key = (id) => String(id);
   const cloneSegments = (segments) => segments.map((s) => ({ ...s, a: { ...s.a }, b: { ...s.b } }));
   const cloneCurves = (curves) => curves.map((c) => ({ ...c }));
@@ -243,14 +249,16 @@
   const lengthIsValid = (value) => Number.isFinite(value) && value > 0 && Number.isFinite(value * SCALE);
   const validCoordinates = (segments, curves) => segments.every(({ a, b }) => [a, b].every(({ x, y }) => Number.isFinite(x) && Number.isFinite(y))) &&
     curves.every(({ cx, cy, rx, ry }) => [cx, cy, rx, ry].every(Number.isFinite));
+  // Align new objects to the same grid as the first, even after a fractional width.
+  const align = (value) => Math.ceil((value - 80) / SCALE) * SCALE + 80;
   function nextPosition(width, height) {
     if (state.layout.x > 80 && state.layout.x + width > 940) {
       state.layout.x = 80;
-      state.layout.y += state.layout.rowHeight + 48;
+      state.layout.y = align(state.layout.y + state.layout.rowHeight + 48);
       state.layout.rowHeight = 0;
     }
     const position = { x: state.layout.x, y: state.layout.y };
-    state.layout.x += width + 48;
+    state.layout.x = align(state.layout.x + width + 48);
     state.layout.rowHeight = Math.max(state.layout.rowHeight, height);
     return position;
   }
@@ -277,6 +285,7 @@
     state.pan.x = centerX - x / clamped;
     state.pan.y = centerY - y / clamped;
     syncViewport();
+    renderCanvas();
   }
   function zoomFit() {
     const points = scenePoints(state.segments, state.curves, state.objects);
@@ -290,6 +299,7 @@
     state.pan.x = (minX + maxX) / 2 - rect.width / next / 2;
     state.pan.y = (minY + maxY) / 2 - rect.height / next / 2;
     syncViewport();
+    renderCanvas();
   }
   ui.canvas.addEventListener("wheel", (event) => {
     event.preventDefault();
@@ -523,13 +533,18 @@
     const fillItem = fillTarget && (fillTarget.type === "face" ? { fill: faceFill(face) } :
       fillTarget.type === "curve" ? fillTarget.curve :
         { fill: state.faceFills.get(faceKey(fillTarget.segments.map((item) => item.id))) ?? fillTarget.segments[0].fill });
-    syncViewport();
     const selectedItem = state.segments.find((item) => state.selected.has(key(item.id))) ||
       state.curves.find((item) => state.selected.has(key(item.id))) || selectedObjects().find((item) => item.kind === "text");
     if (selectedItem?.kind === "text") state.drawStyle.color = selectedItem.color;
     else if (selectedItem) state.drawStyle = styleFor(selectedItem);
     document.documentElement.lang = state.language;
     document.title = w.title + " - Math Motion Lab";
+    $("lab-title").textContent = w.title;
+    $("skip-link").textContent = w.skip;
+    $("tools").setAttribute("aria-label", w.tools);
+    $("zoom-bar").setAttribute("aria-label", w.zoom);
+    ui.canvas.setAttribute("aria-label", w.canvas);
+    ui["language-button"].setAttribute("aria-label", state.language === "zh-CN" ? "切换到英文" : "Switch to Chinese");
     ui["language-button"].textContent = state.language === "zh-CN" ? "EN" : "中文";
     ui["length-label"].textContent = w.lengthLabel;
     ui["add-button"].textContent = w.add;
@@ -576,8 +591,8 @@
     ui["fill-hint"].hidden = Boolean(fillTarget);
     ui["handle-size-label"].textContent = w.handleSize;
     ui["handle-size-input"].value = String(state.handleSize);
-    ui["connect-mode"].textContent = w.connect;
-    ui["split-mode"].textContent = w.splitMode;
+    $("connect-label").textContent = w.connect;
+    $("split-label").textContent = w.splitMode;
     ui["split-button"].textContent = w.splitButton;
     ui["merge-button"].textContent = w.mergeButton;
     ui["undo-button"].textContent = w.undo;
@@ -599,9 +614,9 @@
     ui["width-input"].value = String(state.drawStyle.width);
     ui["dash-input"].value = state.drawStyle.dash;
     [...ui["dash-input"].options].forEach((option) => { option.textContent = w[option.value]; });
-    ui["single-mode"].textContent = w.single;
-    ui["group-mode"].textContent = w.group;
-    ui["rotate-mode"].textContent = w.rotate;
+    $("single-label").textContent = w.single;
+    $("group-label").textContent = w.group;
+    $("rotate-label").textContent = w.rotate;
     ui["rotate-mode"].classList.toggle("active", state.rotateMode);
     ui["rotate-mode"].setAttribute("aria-pressed", String(state.rotateMode));
     renderRotationControls();
@@ -618,13 +633,18 @@
     ui["library-button"].textContent = w.library;
     ui["save-canvas"].textContent = w.saveCanvas;
     ui["save-canvas"].disabled = count === 0;
-    ui["back-link"].textContent = w.backToCatalog;
+    ui["back-link"].setAttribute("aria-label", w.backToCatalog);
+    ui["back-link"].title = w.backToCatalog;
     renderLibrary();
     ui["empty-title"].textContent = w.emptyTitle;
-    ui["empty-copy"].textContent = w.emptyCopy + " " + w.emptyHint;
-    ui["segment-count"].textContent = w.count(state.segments.length, state.curves.length);
-    if (state.objects.length) ui["segment-count"].textContent += " · " + w.objectCount(state.objects.length);
-    ui["empty-state"].hidden = count > 0;
+    ui["empty-copy"].textContent = w.emptyCopy;
+    ui["grid-scale"].textContent = w.grid;
+    for (const kind of Object.keys(shapeFields)) $("quick-" + kind).textContent = w.shape[kind];
+    ui["segment-count"].hidden = count === 0;
+    ui["segment-count"].textContent = [state.segments, state.curves, state.objects]
+      .map(({ length }, i) => length && length + " " + w.count[i] + (state.language === "en-US" && length > 1 ? "s" : ""))
+      .filter(Boolean).join(" · ");
+    ui["empty-state"].hidden = count > 0 || state.textMode || state.rotateMode || state.spaceDown;
     ui["change-button"].disabled = selectedSegments().length !== 1 || state.selected.size !== 1;
     ui["split-button"].disabled = selectedSegments().length !== 1 || state.selected.size !== 1;
     ui["merge-button"].disabled = selectedSegments().length < 2 || selectedSegments().length !== state.selected.size;
@@ -635,17 +655,21 @@
       ui[mode + "-mode"].classList.toggle("active", activeMode);
       ui[mode + "-mode"].setAttribute("aria-pressed", String(activeMode));
     }
-    let name = w.chooseShape;
+    let name = count ? w.chooseShape : "";
+    let area = null;
     let perimeter = "";
+    let precisePerimeter = "";
     let formula = "";
     if (active && active.type === "segments") {
-      const model = groupState(active.segments);
-      name = model.closed ? shapeName(model.shape, active.segments.length) : w.openShape;
+      const boundary = face ? face.segmentIndexes.map((index) => face.group[index]) : active.segments;
+      const model = groupState(boundary);
+      name = model.closed ? shapeName(model.shape, boundary.length) : w.openShape;
+      if (model.closed) area = canvasModels.polygonArea(model.vertices) / SCALE ** 2;
       perimeter = model.closed ? fmt(model.perimeter) + " " + w.unit : w.waiting;
-      const lengths = active.segments.map(({ length }) => fmt(length));
-      formula = active.segments.length <= 12
-        ? (model.closed ? "" : w.total + "：") + lengths.join(" + ") + " = " + fmt(model.totalLength) + " " + w.unit
-        : w.manyTotal(active.segments.length, fmt(model.totalLength));
+      const lengths = boundary.map(({ length }) => fmt(length));
+      formula = boundary.length <= 12
+        ? (model.closed ? "" : w.total + " ") + (lengths.length > 1 ? lengths.join(" + ") + " = " : "") + fmt(model.totalLength) + " " + w.unit
+        : w.manyTotal(boundary.length, fmt(model.totalLength));
     } else if (active && active.type === "curve") {
       const curve = active.curve;
       const isSector = curve.kind === "sector" || curve.kind === "semicircle";
@@ -654,35 +678,36 @@
         : geometry.curvedPerimeter(curve.kind, curve.rx / SCALE, curve.ry / SCALE);
       name = shapeName(curve.kind, 0);
       if (curve.kind === "sector") name += " " + fmt(sweep) + "°";
-      perimeter = w.approximate + " " + fmt(length) + " " + w.unit;
+      area = canvasModels.curveArea(curve) / SCALE ** 2;
+      perimeter = measurement(length, w.unit, true);
+      precisePerimeter = w.approximate + " " + fmt(length) + " " + w.unit;
       formula = curve.kind === "circle" || (isSector && sweep === 360)
-        ? "2 × π × " + fmt(curve.rx / SCALE) + " ≈ " + fmt(length) + " " + w.unit
-        : isSector ? fmt(sweep) + " ÷ 360 × 2 × π × " + fmt(curve.rx / SCALE) + " + 2 × " + fmt(curve.rx / SCALE) + " ≈ " + fmt(length) + " " + w.unit
-          : w.approximate + " " + fmt(length) + " " + w.unit;
+        ? "2 × π × " + fmt(curve.rx / SCALE)
+        : isSector ? fmt(sweep) + " ÷ 360 × 2 × π × " + fmt(curve.rx / SCALE) + " + 2 × " + fmt(curve.rx / SCALE)
+          : "";
     } else if (active && active.type === "text") {
       name = w.textObject;
     } else if (active && active.type === "image") {
       name = w.imageObject;
-      perimeter = fmt(canvasModels.polygonPerimeter(active.object.points) / SCALE) + " " + w.unit;
+      area = canvasModels.polygonArea(active.object.points) / SCALE ** 2;
+      perimeter = measurement(canvasModels.polygonPerimeter(active.object.points) / SCALE, w.unit);
     } else if (state.selected.size > 1) {
       name = w.items(state.selected.size);
     }
-    if (face) {
-      const boundary = face.segmentIndexes.map((index) => face.group[index]);
-      const model = groupState(boundary);
-      if (model.closed) {
-        name = shapeName(model.shape, boundary.length);
-        perimeter = fmt(model.perimeter) + " " + w.unit;
-        formula = boundary.map(({ length }) => fmt(length)).join(" + ") + " = " + fmt(model.perimeter) + " " + w.unit;
-      }
-    }
-    if (state.error) { name = ""; perimeter = ""; formula = ""; }
+    if (state.error) { name = ""; perimeter = ""; formula = ""; area = null; }
+    ui["perimeter-group"].hidden = !perimeter;
+    ui["perimeter-label"].textContent = area === null ? "" : w.perimeter;
+    ui["area-group"].hidden = !Number.isFinite(area);
+    ui["area-label"].textContent = w.area;
+    ui["area-value"].textContent = Number.isFinite(area) ? measurement(area, w.squareUnit, active?.type === "curve") : "";
     ui["shape-name"].textContent = name;
     ui["perimeter-value"].textContent = perimeter;
+    ui["perimeter-value"].title = state.error ? "" : precisePerimeter;
     ui.formula.textContent = formula;
-    ui.hint.textContent = state.error || (state.textMode ? w.textHint : state.cutMode ? w.cutHint : state.rotateMode ? w.rotateHint : "");
+    ui.formula.title = formula;
+    ui.hint.textContent = state.error || (state.textMode ? w.textHint : state.cutMode ? w.cutHint : !count ? w.emptyHint : "");
     ui.hint.classList.toggle("error", Boolean(state.error));
-    ui["canvas-status"].hidden = !(state.error || active || state.textMode || state.cutMode || state.rotateMode);
+    syncViewport();
     renderCanvas();
   }
   function persistLibrary() {
@@ -786,14 +811,13 @@
       '<input name="' + name + '" type="number" min="' + (name === "sweepAngle" ? '0' : '0.01') + '"' + (name === "sweepAngle" ? ' max="360"' : '') + ' step="any" value="' + value + '" required /></label>'
     ).join("");
   }
-  function renderDialog() {
-    const kind = ui["shape-type"].value || "square";
+  function renderDialog(kind = ui["shape-type"].value || "square") {
     ui["dialog-title"].textContent = t().dialogTitle;
     ui["shape-type-label"].textContent = t().typeLabel;
     ui["quantity-label"].textContent = t().quantity;
     ui["cancel-shape"].textContent = t().cancel;
     ui["create-shape"].textContent = t().create;
-    ui["shape-type"].innerHTML = ["square", "rectangle", "triangle", "trapezoid", "ellipse", "circle", "sector"]
+    ui["shape-type"].innerHTML = Object.keys(shapeFields)
       .map((type) => '<option value="' + type + '"' + (type === kind ? ' selected' : '') + '>' + t().shape[type] + '</option>').join("");
     ui["shape-fields"].innerHTML = shapeFieldMarkup(kind);
     ui["shape-error"].textContent = "";
@@ -1371,8 +1395,12 @@
   });
   ui["add-button"].addEventListener("click", addSegment);
   ui["change-button"].addEventListener("click", changeLength);
-  function openShapeDialog() { renderDialog(); ui["shape-dialog"].showModal(); }
-  ui["shape-button"].addEventListener("click", openShapeDialog);
+  function openShapeDialog(kind) { closePanels(); renderDialog(kind); ui["shape-dialog"].showModal(); }
+  ui["shape-button"].addEventListener("click", () => openShapeDialog());
+  $("quick-shapes").addEventListener("click", (event) => {
+    const button = event.target.closest("[data-shape]");
+    if (button) openShapeDialog(button.dataset.shape);
+  });
   function openShortcuts() { closePanels(); renderShortcuts(); ui["shortcuts-dialog"].showModal(); }
   ui["shortcuts-button"].addEventListener("click", openShortcuts);
   ui["close-shortcuts"].addEventListener("click", () => ui["shortcuts-dialog"].close());

@@ -4,36 +4,28 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#f6f7f3" />
-  <title>几何画布</title>
-  <link rel="stylesheet" href="styles.css?v=20261020-rotation3" />
+  <title>几何实验室</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="styles.css?v=20261227-2" />
 </head>
 <body>
-  <a class="skip-link" href="#canvas">跳到画布</a>
+  <a class="skip-link" id="skip-link" href="#canvas">跳到画布</a>
   <main class="lab">
-    <section class="tool-strip" aria-label="画布工具">
-      <label class="length-field" for="length-input"><span id="length-label">线段长度</span><span class="input-wrap"><input id="length-input" type="number" min="0" step="any" value="4" /><span>cm</span></span></label>
-      <button type="button" class="button primary" id="add-button">＋ 添加线段</button>
-      <button type="button" class="button" id="change-button" disabled>修改长度</button>
-      <button type="button" class="button primary" id="shape-button">＋ 添加图形</button>
-      <div class="menu-wrap">
-        <button type="button" class="button" id="insert-button" aria-expanded="false" aria-controls="insert-menu">插入 ▾</button>
-        <div id="insert-menu" class="drop-panel menu-list" hidden>
-          <button type="button" class="button mode" id="text-mode" aria-pressed="false">文字 / 符号</button>
-          <button type="button" class="button" id="image-button">插入图片…</button>
-          <button type="button" class="button mode" id="cut-mode" aria-pressed="false" disabled>切割图片</button>
-        </div>
-      </div>
-      <input id="image-input" type="file" accept="image/png,image/jpeg,image/webp,image/gif" hidden />
+    <header class="appbar">
+      <a class="button" id="back-link" href="../../index.html" aria-label="返回目录">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>
+      </a>
       <span class="tool-divider" aria-hidden="true"></span>
-      <button type="button" class="button mode active" id="single-mode" aria-pressed="true">移动线段</button>
-      <button type="button" class="button mode" id="group-mode" aria-pressed="false">移动图形</button>
-      <button type="button" class="button mode" id="rotate-mode" aria-pressed="false">旋转</button>
-      <button type="button" class="button mode" id="connect-mode" aria-pressed="false">连线</button>
-      <button type="button" class="button mode" id="split-mode" aria-pressed="false">点击拆分</button>
-      <span class="tool-divider" aria-hidden="true"></span>
+      <svg class="lab-mark" viewBox="0 0 36 36" aria-hidden="true">
+        <path d="M3 30 17 4l15 26Z" fill="#c6eee6" stroke="#087f75" stroke-width="2.6" stroke-linejoin="round"/>
+        <circle cx="24" cy="21" r="9" fill="#ffda86" stroke="#995b0b" stroke-width="2.4"/>
+      </svg>
+      <h1 id="lab-title">几何实验室</h1>
+      <span id="segment-count"></span>
       <button type="button" class="button" id="undo-button" disabled>撤回</button>
       <button type="button" class="button" id="delete-button" disabled>删除选中</button>
       <button type="button" class="button" id="save-shape-button" disabled>保存图形</button>
+      <span class="tool-divider" aria-hidden="true"></span>
       <div class="menu-wrap">
         <button type="button" class="button" id="layer-button" aria-expanded="false" aria-controls="layer-menu">图层 ▾</button>
         <div id="layer-menu" class="drop-panel menu-list" hidden>
@@ -77,11 +69,31 @@
           <button type="button" class="button" id="merge-button" disabled>合并线段</button>
           <button type="button" class="button" id="save-canvas" disabled>保存整张画布</button>
           <button type="button" class="button" id="clear-button" disabled>清空画布</button>
-          <a class="button" id="back-link" href="../../index.html">返回目录</a>
-          <button type="button" class="button" id="language-button" aria-label="切换语言">EN</button>
         </div>
       </div>
       <button type="button" class="button" id="shortcuts-button" aria-keyshortcuts="?" aria-haspopup="dialog">快捷键 ?</button>
+      <button type="button" class="button" id="language-button" aria-label="切换语言">EN</button>
+    </header>
+    <section id="tools" class="tool-strip" aria-label="画布工具">
+      <label class="length-field" for="length-input"><span id="length-label">线段长度</span><span class="input-wrap"><input id="length-input" type="number" min="0" step="any" value="4" /><span>cm</span></span></label>
+      <button type="button" class="button" id="add-button">＋ 添加线段</button>
+      <button type="button" class="button" id="change-button" disabled>修改长度</button>
+      <button type="button" class="button primary" id="shape-button">＋ 添加图形</button>
+      <div class="menu-wrap">
+        <button type="button" class="button" id="insert-button" aria-expanded="false" aria-controls="insert-menu">插入 ▾</button>
+        <div id="insert-menu" class="drop-panel menu-list" hidden>
+          <button type="button" class="button mode" id="text-mode" aria-pressed="false">文字 / 符号</button>
+          <button type="button" class="button" id="image-button">插入图片…</button>
+          <button type="button" class="button mode" id="cut-mode" aria-pressed="false" disabled>切割图片</button>
+        </div>
+      </div>
+      <input id="image-input" type="file" accept="image/png,image/jpeg,image/webp,image/gif" hidden />
+      <span class="tool-divider" aria-hidden="true"></span>
+      <button type="button" class="button mode active" id="single-mode" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M3 17h4v4H3zM17 3h4v4h-4z"/></svg><span id="single-label">移动线段</span></button>
+      <button type="button" class="button mode" id="group-mode" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M2 12h20M9 5l3-3 3 3M5 9l-3 3 3 3M9 19l3 3 3-3M19 9l3 3-3 3"/></svg><span id="group-label">移动图形</span></button>
+      <button type="button" class="button mode" id="rotate-mode" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4v6h6M3 10a9 9 0 1 1 1 7"/></svg><span id="rotate-label">旋转</span></button>
+      <button type="button" class="button mode" id="connect-mode" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l9 12 9-12M1 4h4v4H1zM10 16h4v4h-4zM19 4h4v4h-4z"/></svg><span id="connect-label">连线</span></button>
+      <button type="button" class="button mode" id="split-mode" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h7m6 0h7M12 3v3m0 12v3M9 9h6v6H9z"/></svg><span id="split-label">点击拆分</span></button>
       <div id="rotation-controls" class="rotation-controls" role="group" aria-label="旋转操作" hidden>
         <label class="panel-row"><span id="rotate-target-label">旋转对象</span><select id="rotate-target"><option value="group">整个图形</option><option value="single">一条线段</option></select></label>
         <button type="button" class="button" id="rotate-pick-pivot">设置旋转中心</button>
@@ -91,24 +103,39 @@
         <span id="rotate-status" role="status" aria-live="polite"></span>
       </div>
     </section>
-    <section class="workspace" aria-label="自由拼线段画布">
+    <section class="workspace" aria-labelledby="lab-title">
       <div class="canvas-area">
-        <svg id="canvas" viewBox="0 0 1000 520" role="img" tabindex="0" aria-label="可拖动线段的自由画布"><g id="shape-layer"></g><rect id="selection-box" class="selection-box" hidden /></svg>
-        <div class="empty-state" id="empty-state"><div class="empty-mark" aria-hidden="true"><i></i><i></i><i></i></div><strong id="empty-title">从一条线段开始</strong><p id="empty-copy">输入长度并添加，或放入一个示例图形，再亲手拖动。</p></div>
-        <div class="count-chip" id="segment-count">0 条线段 · 0 个曲线图形</div>
-        <div class="zoom-bar" role="group" aria-label="画布缩放">
+        <svg id="canvas" viewBox="0 0 1000 520" role="img" tabindex="0" aria-label="几何绘图画布"><g id="shape-layer"></g><rect id="selection-box" class="selection-box" hidden /></svg>
+        <div class="empty-state" id="empty-state">
+          <strong id="empty-title"></strong>
+          <p id="empty-copy"></p>
+          <div class="quick-shapes" id="quick-shapes">
+            <button type="button" data-shape="square"><svg viewBox="0 0 68 60" aria-hidden="true"><path d="M14 10H54V50H14Z"/></svg><span id="quick-square"></span></button>
+            <button type="button" data-shape="rectangle"><svg viewBox="0 0 68 60" aria-hidden="true"><path d="M6 14H62V46H6Z"/></svg><span id="quick-rectangle"></span></button>
+            <button type="button" data-shape="triangle"><svg viewBox="0 0 68 60" aria-hidden="true"><path d="M6 50 34 8 62 50Z"/></svg><span id="quick-triangle"></span></button>
+            <button type="button" data-shape="trapezoid"><svg viewBox="0 0 68 60" aria-hidden="true"><path d="M5 49 19 11H49L63 49Z"/></svg><span id="quick-trapezoid"></span></button>
+            <button type="button" data-shape="circle"><svg viewBox="0 0 68 60" aria-hidden="true"><path d="M56 30a22 22 0 1 1-44 0 22 22 0 1 1 44 0Z"/></svg><span id="quick-circle"></span></button>
+            <button type="button" data-shape="ellipse"><svg viewBox="0 0 68 60" aria-hidden="true"><path d="M63 30a29 18 0 1 1-58 0 29 18 0 1 1 58 0Z"/></svg><span id="quick-ellipse"></span></button>
+            <button type="button" data-shape="sector"><svg viewBox="0 0 68 60" aria-hidden="true"><path d="M17 49V9a40 40 0 0 1 40 40Z"/></svg><span id="quick-sector"></span></button>
+          </div>
+        </div>
+      </div>
+      <footer class="canvas-footer">
+        <div class="canvas-status" id="canvas-status" role="status" aria-live="polite">
+          <strong id="shape-name"></strong>
+          <span class="measure" id="perimeter-group"><span id="perimeter-label"></span><strong id="perimeter-value"></strong></span>
+          <span id="formula"></span>
+          <span class="measure" id="area-group"><span id="area-label"></span><strong id="area-value"></strong></span>
+          <span id="hint"></span>
+        </div>
+        <span id="grid-scale"></span>
+        <div id="zoom-bar" class="zoom-bar" role="group" aria-label="画布缩放">
           <button type="button" id="zoom-out" aria-label="缩小">−</button>
           <button type="button" id="zoom-reset">100%</button>
           <button type="button" id="zoom-in" aria-label="放大">＋</button>
           <button type="button" id="zoom-fit">适应</button>
         </div>
-      </div>
-      <div class="canvas-status" id="canvas-status" role="status" aria-live="polite" hidden>
-        <strong id="shape-name"></strong>
-        <strong id="perimeter-value"></strong>
-        <span id="formula"></span>
-        <span id="hint"></span>
-      </div>
+      </footer>
     </section>
   </main>
   <dialog id="shape-dialog" class="shape-dialog" aria-labelledby="dialog-title">
@@ -154,7 +181,7 @@
       <div class="dialog-actions"><button type="button" class="button" id="cancel-text">取消</button><button type="submit" class="button primary" id="confirm-text">确定</button></div>
     </form>
   </dialog>
-  <script src="canvas-models.js?v=20261020-sectors1"></script>
-  <script src="lesson.js?v=20261020-sectors1"></script>
+  <script src="canvas-models.js?v=20261227-2"></script>
+  <script src="lesson.js?v=20261227-2"></script>
 </body>
 </html>

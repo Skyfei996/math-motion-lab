@@ -25,11 +25,13 @@ const model = require("../lessons/周长不变形状变/canvas-models.js");
   ].find((file) => fs.existsSync(file));
   const browser = await chromium.launch({ headless: true, ...(executablePath ? { executablePath } : {}) });
   try {
-    const page = await browser.newPage({ viewport: { width: 1366, height: 768 } });
+    const page = await browser.newPage({ viewport: { width: 1366, height: 768 }, reducedMotion: "reduce" });
     const errors = [];
     page.on("pageerror", (error) => errors.push(error.message));
+    page.on("console", (message) => { if (message.type() === "error") errors.push(message.text()); });
     const base = process.env.MATH_CANVAS_URL || "http://127.0.0.1:" + server.address().port;
-    await page.goto(base + "/lessons/" + encodeURIComponent("周长不变形状变") + "/index.html");
+    await page.goto(base + "/index.html");
+    await page.getByRole("link", { name: "几何实验室", exact: true }).click();
     const imageObjects = () => page.locator(".image-object");
     async function screen(point) {
       return page.locator("#canvas").evaluate((svg, p) => {
@@ -54,7 +56,7 @@ const model = require("../lessons/周长不变形状变/canvas-models.js");
       const issues = await target.evaluate(() => {
         const result = [];
         if (document.documentElement.scrollWidth > innerWidth + 1 || document.documentElement.scrollHeight > innerHeight + 1) result.push("page overflow");
-        for (const button of document.querySelectorAll(".tool-strip button, dialog[open], .drop-panel:not([hidden])")) {
+        for (const button of document.querySelectorAll(".appbar, .appbar button, .tool-strip button, .quick-shapes button, .canvas-footer, dialog[open], .drop-panel:not([hidden])")) {
           if (!button.getClientRects().length) continue;
           const r = button.getBoundingClientRect();
           if (r.left < 0 || r.top < 0 || r.right > innerWidth + 1 || r.bottom > innerHeight + 1) result.push(button.id + " outside viewport");
@@ -88,7 +90,47 @@ const model = require("../lessons/周长不变形状变/canvas-models.js");
       const file = path.join(os.tmpdir(), "math-canvas-" + name + ".png");
       await page.screenshot({ path: file }); console.log("Screenshot: " + file);
     };
-    await boundsCheck(); await contrastCheck(); await shot("initial");
+    for (const size of [{ width: 1366, height: 768 }, { width: 1440, height: 900 }]) {
+      await page.setViewportSize(size);
+      for (const lang of ["zh", "en"]) {
+        const title = lang === "zh" ? "几何实验室" : "Geometry Lab";
+        assert.equal(await page.locator("h1").textContent(), title);
+        assert.equal(await page.title(), title + " - Math Motion Lab");
+        await boundsCheck(); await contrastCheck(); await shot("initial-" + size.width + "-" + lang);
+        const frame = await page.locator("#canvas").boundingBox();
+        await page.locator('[data-shape="square"]').click();
+        assert.equal(await page.locator("#shape-type").inputValue(), "square");
+        await page.locator("#create-shape").click();
+        assert.equal(await page.locator("#area-value").textContent(), lang === "zh" ? "16 平方厘米" : "16 cm²");
+        await page.locator("#shape-button").click();
+        await page.locator("#shape-type").selectOption("rectangle");
+        await page.locator('[name="height"]').fill("2");
+        await page.locator("#create-shape").click();
+        assert.equal(await page.locator("#perimeter-value").textContent(), lang === "zh" ? "16 厘米" : "16 cm");
+        assert.equal(await page.locator("#area-value").textContent(), lang === "zh" ? "12 平方厘米" : "12 cm²");
+        assert.deepEqual(await page.locator("#canvas").boundingBox(), frame);
+        await boundsCheck(); await shot("compare-" + size.width + "-" + lang);
+        const labelHeight = () => page.locator(".edge-label").first().evaluate((el) => el.getBoundingClientRect().height);
+        const height = await labelHeight();
+        await page.locator("#zoom-fit").click();
+        assert(Math.abs(await labelHeight() - height) < 1, "Fit should preserve edge label size");
+        await shot("fit-" + size.width + "-" + lang);
+        await key("Control+z"); await key("Control+z");
+        for (const kind of ["triangle", "rectangle", "trapezoid", "circle", "ellipse", "sector"]) {
+          await page.locator('[data-shape="' + kind + '"]').click();
+          assert.equal(await page.locator("#shape-type").inputValue(), kind);
+          await page.locator("#cancel-shape").click();
+        }
+        await page.locator("#language-button").click();
+      }
+    }
+    await page.locator("#back-link").click();
+    await page.locator("[data-language-toggle]").click();
+    await page.getByRole("link", { name: "Geometry Lab", exact: true }).click();
+    assert.equal(await page.locator("h1").textContent(), "Geometry Lab");
+    await page.locator("#language-button").click();
+    await page.emulateMedia({ reducedMotion: "no-preference" });
+    await page.setViewportSize({ width: 1366, height: 768 });
     // The new insertion entry and its tools retain contrast across button states.
     await page.locator("#insert-button").hover(); await contrastCheck();
     await page.mouse.down(); await contrastCheck(); await page.mouse.up();
@@ -128,7 +170,12 @@ const model = require("../lessons/周长不变形状变/canvas-models.js");
     assert.equal(await page.locator("path.curve").count(), 1);
     assert.match(await page.locator("path.curve").getAttribute("d"), /Z$/);
     assert.match(await page.locator("#formula").textContent(), /180 ÷ 360 × 2 × π × 3 \+ 2 × 3/);
-    assert(Math.abs(parseFloat((await page.locator("#perimeter-value").textContent()).replace(/[^\d.]/g, "")) - model.semicirclePerimeter(3)) < 1e-7);
+    async function checkCurveLength(target, expected) {
+      const readout = target.locator("#perimeter-value");
+      assert.equal(await readout.textContent(), "约 " + Number(expected.toFixed(4)) + " 厘米");
+      assert(Math.abs(parseFloat((await readout.getAttribute("title")).replace(/[^\d.]/g, "")) - expected) < 1e-7);
+    }
+    await checkCurveLength(page, model.semicirclePerimeter(3));
     await page.locator("#style-button").click(); await page.locator('#fill-palette [data-color="#f2c94c"]').click();
     await page.keyboard.press("Escape");
     assert.match(await page.locator("path.curve").getAttribute("style"), /fill:#f2c94c/);
@@ -148,6 +195,7 @@ const model = require("../lessons/周长不变形状变/canvas-models.js");
     await imageObjects().waitFor();
     let scene = await saved();
     const original = scene.objects.find((object) => object.kind === "image");
+    assert.equal(await page.locator("#area-value").textContent(), "62.5 平方厘米");
     const imageOrigin = await page.locator(".image-object").evaluate((el) => {
       const matrix = el.transform.baseVal.consolidate().matrix; return { x: matrix.e, y: matrix.f };
     });
@@ -157,6 +205,7 @@ const model = require("../lessons/周长不变形状变/canvas-models.js");
     assert.equal(await imageObjects().count(), 2);
     await drag({ x: center.x - 190, y: center.y }, { x: center.x + 190, y: center.y });
     assert.equal(await imageObjects().count(), 4);
+    assert.equal(await page.locator("#area-group").isVisible(), false);
     scene = await saved();
     let pieces = scene.objects.filter((object) => object.kind === "image");
     assert(Math.abs(pieces.reduce((sum, piece) => sum + model.polygonArea(piece.points), 0) - original.width * original.height) < 1e-6);
@@ -290,7 +339,8 @@ const model = require("../lessons/周长不变形状变/canvas-models.js");
       assert.equal(sector.kind, "sector");
       assert.match(await sectorPage.locator("#shape-name").textContent(), new RegExp(sweep + "°"));
       const expected = sweep === 360 ? 6 * Math.PI : sweep / 180 * 3 * Math.PI + 6;
-      assert(Math.abs(parseFloat((await sectorPage.locator("#perimeter-value").textContent()).replace(/[^\d.]/g, "")) - expected) < 1e-7);
+      await checkCurveLength(sectorPage, expected);
+      assert.equal(await sectorPage.locator("#area-value").textContent(), "约 " + Number((9 * Math.PI * sweep / 360).toFixed(4)) + " 平方厘米");
       if (sweep === 360) {
         assert.equal(await sectorPage.locator("ellipse.curve").count(), 1);
         assert.equal(await sectorPage.locator("path.curve").count(), 0, "full circles have no radial seam");
@@ -380,8 +430,7 @@ const model = require("../lessons/周长不变形状变/canvas-models.js");
     await sectorPage.reload(); await sectorPage.locator("#library-button").click(); await sectorPage.locator('[data-insert="0"]').click();
     assert.equal(await sectorPage.locator("path.curve").count(), 1);
     assert.match(await sectorPage.locator(".curve").getAttribute("transform"), /rotate\(37 /);
-    const oldPerimeter = parseFloat((await sectorPage.locator("#perimeter-value").textContent()).replace(/[^\d.]/g, ""));
-    assert(Math.abs(oldPerimeter - (3 * Math.PI + 6)) < 1e-7);
+    await checkCurveLength(sectorPage, 3 * Math.PI + 6);
     await sectorPage.close();
 
     // A mixed scene exercises actual SVG paint order and native pointer hit testing.

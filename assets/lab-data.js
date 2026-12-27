@@ -29,10 +29,10 @@
       },
       lessons: {
         perimeterShape: {
-          title: "几何画布：周长实验",
-          summary: "自由添加线段与图形，拖动、旋转并改变边长；按网格比较形状和周长。",
+          title: "几何实验室",
+          summary: "在方格纸上拼图形、转动和拆分，比较周长与面积。还可以标注文字、切割图片。",
           grade: "三至四年级",
-          interaction: "添加线段 / 自由拖动"
+          interaction: "画图 / 变换 / 测量"
         },
         parallel: {
           title: "\u5e73\u884c\u7ebf\u4e0e\u76f8\u4ea4\u7ebf",
@@ -225,10 +225,10 @@
       },
       lessons: {
         perimeterShape: {
-          title: "Geometry Canvas: Perimeter Lab",
-          summary: "Add segments and shapes freely, then move, turn, and resize sides on a grid to compare their perimeters.",
+          title: "Geometry Lab",
+          summary: "Build, turn and split shapes on grid paper. Compare perimeter and area, add labels or cut pictures into pieces.",
           grade: "Grades 3–4",
-          interaction: "Add segments / free drag"
+          interaction: "Draw / transform / measure"
         },
         parallel: {
           title: "Parallel and Intersecting Lines",

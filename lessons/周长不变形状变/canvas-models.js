@@ -31,6 +31,10 @@
   function sectorPerimeter(radius, sweepAngle) {
     return sweepAngle / 360 * 2 * Math.PI * radius + (sweepAngle === 360 ? 0 : 2 * radius);
   }
+  function curveArea(curve) {
+    const degrees = curve.kind === "semicircle" ? 180 : curve.kind === "sector" ? curve.sweepAngle : 360;
+    return Math.PI * curve.rx * curve.ry * (degrees / 360);
+  }
   function polygonArea(points) {
     return Math.abs(points.reduce((sum, p, i) => {
       const q = points[(i + 1) % points.length];
@@ -86,7 +90,7 @@
     }
     return result;
   }
-  const api = { toWorld, toLocal, objectPoints, curvePoints, sectorPerimeter, polygonArea, polygonPerimeter, moveLayers,
+  const api = { toWorld, toLocal, objectPoints, curvePoints, sectorPerimeter, curveArea, polygonArea, polygonPerimeter, moveLayers,
     splitConvexPolygon, splitImage, semicirclePerimeter: (radius) => (Math.PI + 2) * radius };
   if (typeof module === "object" && module.exports) module.exports = api;
   else root.GeometryCanvasModels = api;

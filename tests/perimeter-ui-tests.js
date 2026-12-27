@@ -74,6 +74,7 @@ assert.equal(el("shape-dialog").open, false);
 assert.equal((el("shape-layer").innerHTML.match(/class="stick/g) || []).length, 14);
 assert.equal(el("shape-name").textContent, "正方形");
 assert.equal(el("perimeter-value").textContent, "16 厘米");
+assert.equal(el("area-value").textContent, "16 平方厘米");
 assert.equal(el("hint").textContent, "");
 assert.equal(el("canvas-status").hidden, false);
 
@@ -115,6 +116,7 @@ el("shape-type").fire("change");
 el("shape-form").fire("submit");
 assert.match(el("shape-layer").innerHTML, /class="curve selected"/);
 assert.match(el("perimeter-value").textContent, /约/);
+assert.equal(el("area-value").textContent, "约 25.1327 平方厘米");
 
 el("clear-button").fire("click");
 for (const [kind, expected] of [["triangle", "等边三角形"], ["trapezoid", "梯形"], ["circle", "圆形"]]) {
@@ -146,6 +148,8 @@ canvas.fire("pointerup", { pointerId: 4 });
 el("delete-button").fire("click");
 assert.equal((el("shape-layer").innerHTML.match(/class="stick/g) || []).length, 3);
 assert.equal(el("perimeter-value").textContent, "等待围合");
+assert.equal(el("area-group").hidden, true);
+assert.equal(el("area-value").textContent, "");
 
 el("clear-button").fire("click");
 el("length-input").value = "100.25";
@@ -643,6 +647,7 @@ canvas.fire("pointerdown", { target: { dataset: { face: leftFace } }, clientX: 1
 canvas.fire("pointerup", { pointerId: 73 });
 assert.equal(el("fill-input").disabled, false);
 assert.equal(el("perimeter-value").textContent, "12 厘米");
+assert.equal(el("area-value").textContent, "8 平方厘米");
 el("fill-palette").fire("click", { target: { dataset: { color: "#d52a1e" } } });
 canvas.fire("pointerdown", { target: { dataset: { face: rightFace } }, clientX: 180, clientY: 140, pointerId: 74 });
 canvas.fire("pointerup", { pointerId: 74 });
@@ -752,6 +757,7 @@ wholeIds.forEach((id,i)=>{
   assertLineNear(readRotationLine(id),[px-(b[1]-py),py+(b[0]-px),px-(b[3]-py),py+(b[2]-px)]);
 });
 assert.equal(el("perimeter-value").textContent, "16 厘米");
+assert.equal(el("area-value").textContent, "16 平方厘米");
 el("grid-opacity-input").value = "42";
 el("grid-opacity-input").fire("input");
 assert.equal(storage.get("geometry-canvas-grid-opacity"), "42");

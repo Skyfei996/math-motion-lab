@@ -25,7 +25,7 @@ Open these files directly in a browser:
 - [A rectangle becomes a square](lessons/长方形连续变成正方形/index.html)
 - `lessons/鸡兔同笼-牧场版/index.html` (12 teacher-paced steps, editable head and leg counts, Chinese and English)
 - `lessons/租车怎样最省钱/index.html`
-- `lessons/周长不变形状变/index.html`
+- [Geometry Lab](lessons/周长不变形状变/index.html) lets you draw on a centimeter grid, compare perimeter and area, rotate shapes, add labels and cut pictures. The original URL and locally saved library still work.
 
 The catalog and [course manager](courses.html) show one version per lesson. On GitHub Pages, earlier chicken-and-rabbit and rectangle links open the current lessons.
 
@@ -39,6 +39,7 @@ Run the model tests with Node:
 node tests/model-tests.js
 node tests/even-magic-model-tests.js
 node tests/perimeter-ui-tests.js
+node tests/canvas-model-tests.js
 ```
 
 Expected output:
@@ -47,9 +48,10 @@ Expected output:
 model tests passed
 Even magic-square model checks passed.
 perimeter UI tests passed
+canvas model tests passed
 ```
 
-Run `node tests/scene-lessons-browser.cjs` with Playwright and a local Chromium browser. It starts a loopback server and compares the 16 scene lessons against both sets of printed notes, checking the default steps and navigation at 1366×768 and 1440×900. Set `MATH_BROWSER_PATH` to select a browser executable.
+Run `node tests/scene-lessons-browser.cjs` with Playwright and a local Chromium browser. It starts a loopback server and compares the 16 scene lessons against both sets of printed notes, checking the default steps and navigation at 1366×768 and 1440×900. Run `node tests/canvas-browser-tests.cjs` for Geometry Lab. Set `MATH_BROWSER_PATH` to select a browser executable.
 
 ## Current File Structure
 
